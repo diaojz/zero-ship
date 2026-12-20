@@ -117,6 +117,8 @@ my-product/
 │   ├── design.md        ← 第 2 关：设计规范
 │   ├── plan.md          ← 第 3 关：方案与模块清单
 │   ├── specs/<模块>.md  ← 第 4 关：每个模块的小规格
+│   ├── test-report.md   ← 第 5 关：测试报告
+│   ├── launch.md        ← 第 6 关：上线清单
 │   ├── runbook.md       ← 第 7 关：运维手册
 │   └── lessons.md       ← 第 8 关：本项目踩坑
 ├── app/                 ← 网页（整个 Next.js 项目）
@@ -157,7 +159,7 @@ my-product/
 | 手机 App | Expo + Supabase，网页后台用 Next.js |
 | AI 功能（对话、生图、语音） | 在默认全套上，由后端调用模型 API；密钥只放在服务端 |
 
-**国内上线分支**（学员在第 3 关选择）：需要 ICP 备案，通常要几周。改用国内云服务器 + Docker + 云数据库 Postgres；Supabase 可以自建，代码基本不用改。**默认推荐海外**：免备案，当天就能上线。
+**国内上线分支**（学员在第 3 关选择）：需要 ICP 备案，通常要几周。改用国内云服务器 + Docker + 云数据库 Postgres；Supabase 可以自建，代码基本不用改。**默认推荐海外**：免备案，当天就能上线。国内方案详见 `docs/standards/china-deploy.md`。
 
 ### 2.3 Git 规范
 
@@ -300,7 +302,7 @@ flowchart LR
   2. ✋⑤ 学员确认发布（如果要买域名，买之前先确认价格）。
   3. 发布，然后回查：线上地址可以访问，关键流程在线上跑一遍，截图留证。
 - **学员做**：确认发布；第一次上线时，在 Cloudflare 里买域名。
-- **产出**：线上地址；README 写好部署方式。
+- **产出**：线上地址；`docs/launch.md`；版本标签 `v1.0.0`；README 写好部署和回退方式。
 - **通关标准**：用正式域名能打开，关键流程在线上走通；回退方法写进 README。
 - **工具**：`ship-launch`、Vercel、Cloudflare。
 
