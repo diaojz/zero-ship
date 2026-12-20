@@ -8,5 +8,6 @@ AI 遇到技术问题按这里的规范自己决定，不问学员（workflow 1.
 | [structure.md](structure.md) | 文件放哪、怎么命名 |
 | [git.md](git.md) | 分支、提交、合并、回退 |
 | [security.md](security.md) | 密钥、数据库权限、上线前安全检查 |
+| [confirm-card.md](confirm-card.md) | 确认卡怎么写，五个固定卡点的模板 |
 
 设计规范（配色、字体、组件风格）每个项目不同，在第 2 关写进项目的 `docs/design.md`。

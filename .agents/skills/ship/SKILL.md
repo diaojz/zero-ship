@@ -65,14 +65,16 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 | 关卡 | Skill | 状态 |
 |---|---|---|
 | 0 装备 | `ship-setup` | 可用 |
-| 1 想清楚 | `ship-prd` | 建设中，按 workflow 执行 |
-| 2 看得见 | `ship-design` | 建设中，按 workflow 执行 |
-| 3 拆得开 | `ship-plan` | 建设中，按 workflow 执行 |
+| 1 想清楚 | `ship-prd` | 可用 |
+| 2 看得见 | `ship-design` | 可用 |
+| 3 拆得开 | `ship-plan` | 可用 |
 | 4 造出来 | `ship-build` | 建设中，按 workflow 执行 |
 | 5 验得住 | `ship-test` | 建设中，按 workflow 执行 |
 | 6 上线 | `ship-launch` | 建设中，按 workflow 执行 |
 | 7 守得住 | `ship-ops` | 建设中，按 workflow 执行 |
 | 8 沉淀 | `ship-learn` | 建设中，按 workflow 执行 |
+
+任何关卡要批量生成图片、视频、配音、文案时，调用 `ship-media`（先样后批）。确认卡的写法和五个固定卡点模板见 `$ZS/docs/standards/confirm-card.md`。
 
 ## C. 更新 Zero Ship
 
