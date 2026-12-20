@@ -1,16 +1,16 @@
-# Gate · 通关式 AI 开发流程
+# Zero Ship · 通关式 AI 开发流程
 
 > 不会写代码，也能用 AI 把想法做成一个拿得出手的完整产品。
 > 前端、后端、数据库、上线、运维，按关卡一关一关打通，每一关都有标准、有存档、有人把关。
 
 **状态**：`v0.1 设计稿`。流程和规范已经定稿，关卡 Skill 正在逐个实现，进度见 [docs/roadmap.md](docs/roadmap.md)。
-**作者**：Diaoye · 站点（规划中）：gate.diaoye.org
+**作者**：Diaoye · 站点（规划中）：ship.diaoye.org
 
 ---
 
 ## 这是什么
 
-Gate 是一套放进 AI 里就能用的**开发流程**。把它克隆到电脑上，用 Claude 打开，说一句「我想做一个 ××」，AI 会带着你一关一关往下走：
+Zero Ship 是一套放进 AI 里就能用的**开发流程**。把它克隆到电脑上，用 Claude 打开，说一句「我想做一个 ××」，AI 会带着你一关一关往下走：
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ flowchart LR
 | 第二章 进阶 | 带登录和数据库的小工具（如报名表、预约系统） | 数据库、账号体系、安全规则、按模块开发 |
 | 第三章 毕业 | 你自己的真实产品（可含付费、多模态、手机 App） | 模块拆分、多 AI 协作、监控运维、经验沉淀 |
 
-每通过一关，进度都会写进项目里的 `.gate/progress.md`。关掉窗口、换一台电脑，说一句「继续」就能接着做。
+每通过一关，进度都会写进项目里的 `.ship/progress.md`。关掉窗口、换一台电脑，说一句「继续」就能接着做。
 
 ---
 
@@ -59,7 +59,7 @@ flowchart LR
 
 1. 在 Claude 桌面 App 里打开 **Code** 页，新建一个会话，把下面这段话发给它：
    ```
-   帮我把 https://github.com/<占位>/diao-gate 克隆到 ~/Documents/gate，然后打开这个文件夹，按 README 开始第 0 关。
+   帮我把 https://github.com/<占位>/zero-ship 克隆到 ~/Documents/zero-ship，然后打开这个文件夹，按 README 开始第 0 关。
    ```
 2. AI 会先做环境体检：检查 Git、Node.js、GitHub 账号等，缺什么它就带你装什么。
 3. 体检通过后说「我想做一个 ××」，正式开始第 1 关。
@@ -96,7 +96,7 @@ flowchart LR
 ## 仓库结构
 
 ```
-diao-gate/
+zero-ship/
 ├── README.md              ← 你正在看的这份
 ├── AGENTS.md              ← 给 AI 看的总规则（CLAUDE.md / GEMINI.md 指向它）
 ├── docs/
@@ -104,13 +104,13 @@ diao-gate/
 │   ├── research.md        ← 调研依据：为什么这样设计，参考了谁
 │   ├── roadmap.md         ← 本仓库的建设进度
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全、设计（建设中）
-├── .agents/skills/        ← 关卡 Skill：gate（总入口）、gate-prd、gate-design…（建设中）
+├── .agents/skills/        ← 关卡 Skill：gate（总入口）、ship-prd、ship-design…（建设中）
 ├── templates/             ← 新项目骨架：AGENTS.md、README、.gitignore、docs/（建设中）
 ├── playbook/              ← 参考工作流与成功案例（建设中）
 └── my/                    ← 你自己的经验库。更新本仓库时不会被覆盖
 ```
 
-**更新**：在 Claude 里说「更新 Gate」，AI 会拉取最新版本。你在 `my/` 里沉淀的东西不会被覆盖。
+**更新**：在 Claude 里说「更新 Zero Ship」，AI 会拉取最新版本。你在 `my/` 里沉淀的东西不会被覆盖。
 
 ---
 

@@ -1,6 +1,6 @@
-# 标准开发流程（Gate Workflow）
+# 标准开发流程（Zero Ship Workflow）
 
-> 本文是 Gate 的核心规范，AI 和学员都以它为准。
+> 本文是 Zero Ship 的核心规范，AI 和学员都以它为准。
 > 关卡 Skill 都按这里写的执行；两边对不上时，以本文为准，并修正 Skill。
 
 ---
@@ -68,12 +68,12 @@ AI 遇到技术问题**不问学员**，按 `docs/standards/` 里的规范和最
 AI 的上下文窗口像一张操作台，东西堆多了就会变慢、忘事。规则如下：
 
 - **每关的产出必须写进文件**，不能只留在聊天记录里。下一关只读文件，不靠记忆。
-- **每关结束**时，AI 先更新 `.gate/progress.md`，然后提示学员：「本关已存档，请开一个新窗口，说『继续』。」
-- **关卡中途**也要换窗：上下文用到一半左右，或者明显变慢、开始重复犯错时，AI 主动写交接（写进 `.gate/progress.md` 的「当前进行中」一节），然后提示换窗。不要等系统自动压缩。
+- **每关结束**时，AI 先更新 `.ship/progress.md`，然后提示学员：「本关已存档，请开一个新窗口，说『继续』。」
+- **关卡中途**也要换窗：上下文用到一半左右，或者明显变慢、开始重复犯错时，AI 主动写交接（写进 `.ship/progress.md` 的「当前进行中」一节），然后提示换窗。不要等系统自动压缩。
 - **第 4 关**每个模块单独一个窗口。
-- 新窗口开工时，AI 第一步就是读 `.gate/progress.md` 和 `git status`，核对实际状态，再说明现在在哪一步。
+- 新窗口开工时，AI 第一步就是读 `.ship/progress.md` 和 `git status`，核对实际状态，再说明现在在哪一步。
 
-`.gate/progress.md` 的格式：
+`.ship/progress.md` 的格式：
 
 ```markdown
 # 进度
@@ -111,7 +111,7 @@ my-product/
 ├── README.md            ← 人看的说明：是什么、怎么跑、怎么部署
 ├── .gitignore
 ├── .env.example         ← 列出需要哪些密钥，不写真实值
-├── .gate/progress.md    ← 关卡进度与交接
+├── .ship/progress.md    ← 关卡进度与交接
 ├── docs/
 │   ├── prd.md           ← 第 1 关
 │   ├── design.md        ← 第 2 关：设计规范
@@ -204,7 +204,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
   - 安装 Skill：gstack 官方版（只装核心包）、Figma 官方插件、本仓库的关卡 Skill。
   - 写全局规则，统一 Codex、Gemini 读取规则和 Skill 的路径。
 - **学员做**：注册或登录 GitHub、Vercel、Supabase、Cloudflare；安装 Fork、Figma；在弹出的授权窗口里点「允许」。
-- **产出**：`.gate/env-check.md`（每一项打勾）。
+- **产出**：`.ship/env-check.md`（每一项打勾）。
 - **通关标准**：AI 能自己完成「建一个空项目 → 推到 GitHub → Vercel 部署出一个 Hello 页面」。
 - **工具**：Claude Code 桌面版、Homebrew、gh。
 
@@ -219,7 +219,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **学员做**：回答问题。✋① 确认 PRD 摘要。
 - **产出**：`docs/prd.md`（开头附一页纸摘要）。
 - **通关标准**：P0 功能每条都写了「怎么算做对」；不做清单不是空的。
-- **工具**：`gate-prd`（基于 gstack `/office-hours` 改编）、Gemini 深度调研。
+- **工具**：`ship-prd`（基于 gstack `/office-hours` 改编）、Gemini 深度调研。
 
 ### 第 2 关 · 看得见（设计与原型）
 
@@ -233,7 +233,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **学员做**：选风格，点原型。✋② 确认设计。
 - **产出**：`docs/design.md`、`prototype/` 或 Figma 链接、`assets/_refs/`。
 - **通关标准**：P0 页面在原型里都能点到；学员在手机上看过一遍。
-- **工具**：`gate-design`、Figma 官方插件（写入画布）、gstack 设计类 Skill（可选）、Codex 生图。
+- **工具**：`ship-design`、Figma 官方插件（写入画布）、gstack 设计类 Skill（可选）、Codex 生图。
 
 ### 第 3 关 · 拆得开（方案与计划）
 
@@ -248,7 +248,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **学员做**：✋③ 确认模块清单、先后顺序、费用和部署地区（海外或国内）。
 - **产出**：`docs/plan.md`（含模块清单和每个模块的验收标准）。
 - **通关标准**：每个模块都有验收标准；不做清单与 PRD 一致。
-- **工具**：`gate-plan`（基于 gstack `/plan-eng-review` 改编）、Codex 第二意见。
+- **工具**：`ship-plan`（基于 gstack `/plan-eng-review` 改编）、Codex 第二意见。
 
 ### 第 4 关 · 造出来（逐模块开发）
 
@@ -273,10 +273,10 @@ flowchart LR
   - 让 Codex 审查代码差异，自己再按 gstack `/review` 的清单自查一遍。
   - 推送到 GitHub，Vercel 自动生成预览链接。
 - **学员做**：在手机或电脑上打开预览链接，按验收标准点一遍。✋④ 通过，或者说哪里不对。
-- **产出**：代码；`main` 上新增一条提交；`.gate/progress.md` 更新。
+- **产出**：代码；`main` 上新增一条提交；`.ship/progress.md` 更新。
 - **通关标准**：所有模块验收通过，`main` 上每个模块对应一条提交。
 - **出错时**：先复现问题，再定位根因，最后修复并补上回归测试。连续修 2 次还没好，就停下来写交接、开新窗口，换个思路处理。
-- **工具**：`gate-build`、agent-browser、Codex 审查、Chrome 开发者工具（复杂问题用 Chrome DevTools MCP）。
+- **工具**：`ship-build`、agent-browser、Codex 审查、Chrome 开发者工具（复杂问题用 Chrome DevTools MCP）。
 
 ### 第 5 关 · 验得住（测试与安全）
 
@@ -289,7 +289,7 @@ flowchart LR
 - **学员做**：看测试报告摘要；可以拉一两个朋友试用。
 - **产出**：`docs/test-report.md`（截图、问题清单、修复情况）。
 - **通关标准**：P0 问题全部修复；安全六条全部打勾。
-- **工具**：`gate-test`（基于 gstack `/qa` 改编）、agent-browser、Supabase Security Advisor。
+- **工具**：`ship-test`（基于 gstack `/qa` 改编）、agent-browser、Supabase Security Advisor。
 
 ### 第 6 关 · 上线
 
@@ -301,7 +301,7 @@ flowchart LR
 - **学员做**：确认发布；第一次上线时，在 Cloudflare 里买域名。
 - **产出**：线上地址；README 写好部署方式。
 - **通关标准**：用正式域名能打开，关键流程在线上走通；回退方法写进 README。
-- **工具**：`gate-ship`、Vercel、Cloudflare。
+- **工具**：`ship-launch`、Vercel、Cloudflare。
 
 ### 第 7 关 · 守得住（运维）
 
@@ -322,10 +322,10 @@ flowchart LR
   1. 回顾本项目：哪里返工了、哪里卡住了、哪个提示词特别好用、学员纠正过 AI 什么。
   2. 分成三类整理：
      - **项目内**：写进 `docs/lessons.md`。
-     - **跨项目通用**：写进 Gate 的 `my/`。例如 `my/rules.md`（个人规则）、`my/style-library/`（风格库）、`my/prompts/`（好用的提示词）、`my/cases/`（案例）。
+     - **跨项目通用**：写进 Zero Ship 的 `my/`。例如 `my/rules.md`（个人规则）、`my/style-library/`（风格库）、`my/prompts/`（好用的提示词）、`my/cases/`（案例）。
      - **重复做过 2 次以上的流程**：做成 Skill，放进 `my/skills/`。
   3. 列出建议清单，✋ 学员勾选后才写入。
-- **产出**：`my/` 更新；Gate 本身的流程问题写成「改进建议」，反馈给维护者。
+- **产出**：`my/` 更新；Zero Ship 本身的流程问题写成「改进建议」，反馈给维护者。
 - **通关标准**：至少沉淀一条规则或一个案例。
 
 ```mermaid
@@ -334,7 +334,7 @@ flowchart LR
   L --> M["my/ 规则·风格·提示词·Skill"]
   M --> N["下一个项目<br/>AI 开工先读 my/"]
   N --> P
-  M -.->|"通用的"| U["反馈给 Gate 维护者<br/>合进主线"]
+  M -.->|"通用的"| U["反馈给 Zero Ship 维护者<br/>合进主线"]
 ```
 
 ---
@@ -353,7 +353,7 @@ flowchart LR
 | 调试 | Chrome 开发者工具 / Chrome DevTools MCP | 4 | |
 | 操作 App 与桌面 | Claude Computer Use | 0、需要点界面时 | 优先用接口或命令，点界面是最后手段 |
 | 可视化 Git | Fork | 全程 | |
-| 技能包 | gstack 官方版（核心包）+ Gate 关卡 Skill | 全程 | 见 research.md |
+| 技能包 | gstack 官方版（核心包）+ Zero Ship 关卡 Skill | 全程 | 见 research.md |
 
 ---
 
@@ -367,4 +367,4 @@ flowchart LR
 | 「加个功能」 | 先回第 1 关补 PRD，再到第 3 关加模块，不直接写代码 |
 | 「网站打不开了」 | 按 runbook 排查 |
 | 「回到昨天那版」 | 在 Fork 里找到那条提交，解释回退会影响什么，✋确认后回退 |
-| 「更新 Gate」 | 拉取最新版，不覆盖 `my/` |
+| 「更新 Zero Ship」 | 拉取最新版，不覆盖 `my/` |
