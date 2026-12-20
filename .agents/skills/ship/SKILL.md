@@ -68,8 +68,8 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 | 1 想清楚 | `ship-prd` | 可用 |
 | 2 看得见 | `ship-design` | 可用 |
 | 3 拆得开 | `ship-plan` | 可用 |
-| 4 造出来 | `ship-build` | 建设中，按 workflow 执行 |
-| 5 验得住 | `ship-test` | 建设中，按 workflow 执行 |
+| 4 造出来 | `ship-build` | 可用 |
+| 5 验得住 | `ship-test` | 可用 |
 | 6 上线 | `ship-launch` | 建设中，按 workflow 执行 |
 | 7 守得住 | `ship-ops` | 建设中，按 workflow 执行 |
 | 8 沉淀 | `ship-learn` | 建设中，按 workflow 执行 |
