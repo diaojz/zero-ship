@@ -50,17 +50,23 @@ else row no "GitHub CLI" "未装" 1; row no "GitHub 登录" "未登录" 1; fi
 
 if has agent-browser; then row ok "agent-browser" "$(ver agent-browser --version)" 1; else row no "agent-browser" "未装" 1; fi
 
-if [ -d "$HOME/.claude/skills/gstack" ]; then row ok "gstack" "已装（~/.claude/skills/gstack）" 1; else row no "gstack" "未装" 1; fi
+. "$(dirname "$0")/ais.sh"
+ais=$(installed_ais)
+if [ -n "$ais" ]; then row ok "主力 AI" "检测到：$ais" 1; else row no "主力 AI" "Claude Code、Codex、Gemini CLI 至少装一个" 1; fi
+for ai in $ais; do
+  sd=$(ai_skill_dir "$ai"); rf=$(ai_rules_file "$ai"); zs_ok=1
+  for s in ship ship-setup; do [ -e "$sd/$s/SKILL.md" ] || zs_ok=0; done
+  if [ $zs_ok = 1 ]; then row ok "关卡 Skill（$ai）" "已链接到 ${sd/#$HOME/~}" 1; else row no "关卡 Skill（$ai）" "未链接：link-skills.sh" 1; fi
+  if grep -q 'zero-ship:begin' "$rf" 2>/dev/null; then row ok "全局规则（$ai）" "已写入 ${rf/#$HOME/~}" 1; else row no "全局规则（$ai）" "未写入：write-global-rules.sh" 1; fi
+done
 
-zs_ok=1
-for s in ship ship-setup; do [ -e "$HOME/.claude/skills/$s/SKILL.md" ] || zs_ok=0; done
-if [ $zs_ok = 1 ]; then row ok "Zero Ship 关卡 Skill" "已链接到 ~/.claude/skills" 1; else row no "Zero Ship 关卡 Skill" "未链接：link-skills.sh" 1; fi
-
-if grep -q 'zero-ship:begin' "$HOME/.claude/CLAUDE.md" 2>/dev/null; then row ok "全局规则" "已写入 ~/.claude/CLAUDE.md" 1; else row no "全局规则" "未写入：write-global-rules.sh" 1; fi
+gs=""
+for p in "$HOME/.claude/skills/gstack" "$HOME/.agents/skills/gstack" "$HOME/.codex/skills/gstack"; do [ -d "$p" ] && gs=$p; done
+if [ -n "$gs" ]; then row ok "gstack" "已装（${gs/#$HOME/~}）" 0; else row no "gstack" "可选：额外的决策、审查类 Skill，关卡 Skill 不依赖它" 0; fi
 
 vauth=""
-for p in "$HOME/Library/Application Support/com.vercel.cli/auth.json" "$HOME/.local/share/com.vercel.cli/auth.json"; do [ -f "$p" ] && vauth=1; done
-if [ -n "$vauth" ]; then row ok "Vercel 登录" "本机有登录记录" 1; else row no "Vercel 登录" "未登录：Hello 演练时登录" 1; fi
+for p in "$HOME/Library/Application Support/com.vercel.cli/auth.json" "$HOME/.local/share/com.vercel.cli/auth.json"; do grep -q '"token"' "$p" 2>/dev/null && vauth=1; done   # 退出登录后文件还在，内容是 {}
+if [ -n "$vauth" ]; then row ok "Vercel 登录" "本机有登录凭据" 1; else row no "Vercel 登录" "未登录：Hello 演练时登录" 1; fi
 
 app() { # 项 App名 说明 必需
   if [ -d "/Applications/$2.app" ] || [ -d "$HOME/Applications/$2.app" ]; then row ok "$1" "已装" "$4"; else row no "$1" "$3" "$4"; fi

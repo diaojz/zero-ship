@@ -3,14 +3,14 @@
 > 不会写代码，也能用 AI 把想法做成一个拿得出手的完整产品。
 > 前端、后端、数据库、上线、运维，按关卡一关一关打通，每一关都有标准、有存档、有人把关。
 
-**状态**：`v0.1 设计稿`。流程和规范已经定稿，关卡 Skill 正在逐个实现，进度见 [docs/roadmap.md](docs/roadmap.md)。
+**状态**：`v0.9 实战验收中`。流程、规范和 0 到 8 关的 Skill 都已完成，正在用一个真实项目把全部关卡跑一遍，进度见 [docs/roadmap.md](docs/roadmap.md)。
 **作者**：Diaoye · 站点（规划中）：ship.diaoye.org
 
 ---
 
 ## 这是什么
 
-Zero Ship 是一套放进 AI 里就能用的**开发流程**。把它克隆到电脑上，用 Claude 打开，说一句「我想做一个 ××」，AI 会带着你一关一关往下走：
+Zero Ship 是一套放进 AI 里就能用的**开发流程**。把它克隆到电脑上，用你常用的 AI（Claude Code、Codex、Gemini CLI 都行）打开，说一句「我想做一个 ××」，AI 会带着你一关一关往下走：
 
 ```mermaid
 flowchart LR
@@ -55,31 +55,39 @@ flowchart LR
 
 ## 快速开始
 
-> 前提：已经装好 **Claude 桌面 App** 并能正常使用。其他准备工作交给第 0 关。
+> 前提：一台 Mac，装好下面任意一个 AI 并能正常使用：**Claude**（桌面 App 或 Claude Code）、**Codex**（App 或命令行）、**Gemini CLI**。其他准备工作交给第 0 关。
 
-1. 在 Claude 桌面 App 里打开 **Code** 页，新建一个会话，把下面这段话发给它：
+1. 打开你的 AI，新建一个会话，把下面这段话发给它：
    ```
-   帮我把 https://github.com/diaojz/zero-ship 克隆到 ~/Documents/zero-ship，然后打开这个文件夹，按 README 开始第 0 关。
+   帮我把 https://github.com/diaojz/zero-ship 克隆到 ~/Documents/zero-ship。克隆好后告诉我怎么用这个文件夹开新会话。
    ```
-2. AI 会先做环境体检：检查 Git、Node.js、GitHub 账号等，缺什么它就带你装什么。
-3. 体检通过后说「我想做一个 ××」，正式开始第 1 关。
+2. 按下表用 `~/Documents/zero-ship` 这个文件夹开一个新会话，说「开始第 0 关」：
 
-以后每次开工，在项目窗口里说「继续」，AI 会读取进度，告诉你现在在第几关、下一步做什么。
+   | 你用的 AI | 怎么用一个文件夹开新会话 |
+   |---|---|
+   | Claude 桌面 App | Code 页 → 新建会话 → 选这个文件夹（Worktree 开关保持关闭） |
+   | Codex App | 新建任务 → 选这个文件夹 → 选 Local 模式（不选 Worktree） |
+   | 命令行（Claude Code / Codex / Gemini CLI） | 打开「终端」，输入 `cd ~/Documents/zero-ship` 回车，再输入 `claude`、`codex` 或 `gemini` 回车 |
+
+3. AI 会先做环境体检：检查 Git、Node.js、GitHub 账号等，缺什么它就带你装什么。
+4. 体检通过后说「我想做一个 ××」，正式开始第 1 关。
+
+以后每次开工，用项目文件夹开新会话（做法同上表），说「继续」，AI 会读取进度，告诉你现在在第几关、下一步做什么。
 
 ---
 
 ## 四个 AI 怎么分工
 
-主线只需要 Claude 一个。其他三个按需加入，各干自己最擅长的事：
+主线只需要一个主力 AI。其他的按需加入，各干自己最擅长的事：
 
 | 角色 | 谁来当 | 什么时候用 |
 |---|---|---|
-| **主力**：规划、写代码、操作电脑 | Claude（桌面 App 的 Code 页） | 全程 |
-| **第二意见**：交叉审查、出图 | Codex（ChatGPT 桌面 App 里的 Codex） | 第 3 关审方案、第 4 关审代码、第 2 关出图 |
-| **调研员**：查最新资料、读超长文档 | Gemini | 第 1 关查竞品、第 3 关查选型 |
+| **主力**：规划、写代码、操作电脑 | Claude Code、Codex、Gemini CLI 任选一个，用你最顺手的 | 全程 |
+| **第二意见**：交叉审查、出图 | 主力之外的另一个 AI（常用 Codex）；没有的话，主力会开一个只读的「分身」来审 | 第 3 关审方案、第 4 关审代码、第 2 关出图 |
+| **调研员**：查最新资料、读超长文档 | Gemini（或主力自己联网查） | 第 1 关查竞品、第 3 关查选型 |
 | **视听**：视频、配音、音效 | Grok Imagine | 产品需要视频或音频素材时 |
 
-规则只写一份：项目里的 `AGENTS.md` 是正本，`CLAUDE.md` 和 `GEMINI.md` 都指向它，Skill 放在 `.agents/skills/`。这样四个 AI 读到的是同一套规矩。
+规则只写一份：项目里的 `AGENTS.md` 是正本，`CLAUDE.md` 和 `GEMINI.md` 都指向它；Skill 放在 `.agents/skills/`，`.claude/skills` 链接到它（Codex、Gemini CLI 直接读 `.agents/skills`）。这样几个 AI 读到的是同一套规矩。
 
 ---
 
@@ -104,13 +112,13 @@ zero-ship/
 │   ├── research.md        ← 调研依据：为什么这样设计，参考了谁
 │   ├── roadmap.md         ← 本仓库的建设进度
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全
-├── .agents/skills/        ← 关卡 Skill：ship（总入口）、ship-setup（第 0 关）、ship-prd…（建设中）
+├── .agents/skills/        ← 关卡 Skill：ship（总入口）、ship-setup（第 0 关）… ship-learn（第 8 关）、ship-media（先样后批）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考库：程序员视角工作流、案例
 └── my/                    ← 你自己的经验库。更新本仓库时不会被覆盖
 ```
 
-**更新**：在 Claude 里说「更新 Zero Ship」，AI 会拉取最新版本。你在 `my/` 里沉淀的东西不会被覆盖。
+**更新**：对 AI 说「更新 Zero Ship」，AI 会拉取最新版本。你在 `my/` 里沉淀的东西不会被覆盖。
 
 ---
 

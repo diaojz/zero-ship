@@ -42,9 +42,9 @@ mkdir -p "$ZS/.ship" && bash "$S/check.sh" | tee "$ZS/.ship/env-check.md"
 | GitHub 登录 | 先问学员有没有 GitHub 账号，没有就带着注册（github.com，用常用邮箱）。然后 `gh auth login --hostname github.com --git-protocol https --web`：把屏幕上的 8 位验证码告诉学员，学员在弹出的网页里粘贴并点「Authorize」。命令卡住等输入时，改请学员在「终端」里执行。最后 `gh auth setup-git` | 学员点授权 |
 | Git 提交身份 | 名字问学员（中英文都行）；邮箱用 GitHub 提供的隐私邮箱，不暴露真实邮箱：`git config --global user.name "<名字>"`，`git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"`，再加 `git config --global init.defaultBranch main` | AI |
 | agent-browser（让 AI 自己打开网页检查） | `npm i -g agent-browser && agent-browser install` | AI |
-| gstack 核心包（决策、审查、测试类 Skill） | `git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup -y`。只装默认的核心包，不加 `--pack`。学员用 Codex 时再执行 `./setup --host codex` | AI |
-| Zero Ship 关卡 Skill | `bash "$S/link-skills.sh"`：把 `.agents/skills/` 下每个 Skill 链接到 `~/.claude/skills/`（Claude 读）和 `~/.agents/skills/`（Codex、Gemini 读）。已存在的同名项只报告、不覆盖 | AI |
-| 全局规则 | `bash "$S/write-global-rules.sh"`：把 `templates/global/rules.md` 写进 Claude、Codex、Gemini 的全局规则文件，用标记包起来，重复执行只会替换这一段，不动学员原有内容 | AI |
+| Zero Ship 关卡 Skill | `bash "$S/link-skills.sh"`：自动识别这台电脑装了哪些 AI，把 `.agents/skills/` 下每个 Skill 链接到它们各自读 Skill 的位置——Claude 读 `~/.claude/skills/`，Codex 和 Gemini CLI 读 `~/.agents/skills/`。已存在的同名项只报告、不覆盖。以后新装了一个 AI，重跑一次即可 | AI |
+| 全局规则 | `bash "$S/write-global-rules.sh"`：把 `templates/global/rules.md` 写进每个已装 AI 的全局规则文件（`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md`），用标记包起来，重复执行只会替换这一段，不动学员原有内容 | AI |
+| gstack 核心包（可选：额外的决策、审查、测试类 Skill，关卡 Skill 不依赖它） | 用 Claude 时：`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup -y`，只装默认的核心包，不加 `--pack`；用 Codex 时再执行 `./setup --host codex` | AI |
 | Fork（看 Git 历史的图形界面） | `brew install --cask fork` | AI |
 | ChatGPT（里面的 Codex 做第二意见、出图） | `brew install --cask chatgpt`，学员登录自己的账号 | 可选，学员登录 |
 | Figma | `brew install --cask figma`；Figma 官方插件到第 2 关需要时再装 | 可选 |
@@ -62,12 +62,12 @@ mkdir -p ~/Documents/projects/ship-hello && cd ~/Documents/projects/ship-hello
 # 写一个最简单的 index.html：标题「Hello, Zero Ship」+ 今天日期
 git init -q -b main && git add -A && git commit -q -m "Hello 页面"
 gh repo create ship-hello --private --source . --push
-npx vercel@latest login          # 浏览器里登录 Vercel；卡住等输入就请学员在「终端」里执行
+npx vercel@latest login          # 放到后台运行：它会打印一个授权链接，发给学员点「授权」，学员点完它自动结束
 npx vercel@latest deploy --prod --yes
-curl -sI <返回的网址> | head -1   # 要看到 200
+curl -s -o /dev/null -w '%{http_code}\n' <返回的网址>   # 要看到 200（不用 curl -sI，开了代理时会看到代理的 200）
 ```
 
-再用 agent-browser 打开这个网址截一张图给学员看。演练项目留着当练习，不要删（删除是红线动作）；`.vercel/` 文件夹不入库（先写进 `.gitignore`）。
+再用 agent-browser 打开这个网址截一张图给学员看。演练项目留着当练习，不要删（删除是红线动作）；`.vercel` 文件夹不入库：部署前先在 `.gitignore` 写一行 `.vercel`（不带斜杠，否则 Vercel 认不出，会自己再追加一行，让工作区多出一处没提交的改动）。
 
 ## 通关
 
