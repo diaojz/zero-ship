@@ -328,8 +328,9 @@ flowchart LR
      - **跨项目通用**：写进 Zero Ship 的 `my/`。例如 `my/rules.md`（个人规则）、`my/style-library/`（风格库）、`my/prompts/`（好用的提示词）、`my/cases/`（案例）。
      - **重复做过 2 次以上的流程**：做成 Skill，放进 `my/skills/`。
   3. 列出建议清单，✋ 学员勾选后才写入。
-- **产出**：`my/` 更新；Zero Ship 本身的流程问题写成「改进建议」，反馈给维护者。
+- **产出**：`docs/lessons.md`、`my/cases/<项目名>.md` 等 `my/` 更新；Zero Ship 本身的流程问题写成 `my/feedback/` 里的改进建议，反馈给维护者。
 - **通关标准**：至少沉淀一条规则或一个案例。
+- **工具**：`ship-learn`。
 
 ```mermaid
 flowchart LR
