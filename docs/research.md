@@ -1,12 +1,12 @@
 # 调研依据与取舍（2026-12）
 
-> 记录 Gate 为什么这样设计：参考了哪些做法、纠正了哪些最初的设想、哪些东西明确不用。
+> 记录 Zero Ship 为什么这样设计：参考了哪些做法、纠正了哪些最初的设想、哪些东西明确不用。
 
 ## 一、行业现状：从「随便聊」到「先写规格」
 
 2026 年的主流共识是，随手聊天式的 vibe coding 正在被**规格驱动开发**（Spec-Driven Development，SDD）取代。先把要做什么写成文件、确认之后再生成代码；决策落在文件里，不留在聊天记录里。Thoughtworks 技术雷达在 2025 年 11 月把它列为新兴最佳实践。几种做法的共同点如下：
 
-| 做法 | 来源 | Gate 里怎么落地 |
+| 做法 | 来源 | Zero Ship 里怎么落地 |
 |---|---|---|
 | 让 AI 采访你，再写规格 | Anthropic Claude Code 最佳实践 | 第 1 关一问一答写 PRD |
 | 规格写完后开新会话执行 | Anthropic 最佳实践 | 一关一窗 |
@@ -14,16 +14,16 @@
 | 用干净的上下文做审查 | 社区 SDD 实践 | 交给 Codex 或子 agent 审查 |
 | 规则文件短而精（200 行以内，删掉不影响结果的就删） | Anthropic 最佳实践 | AGENTS.md 保持精简，细节放进 Skill |
 | 把经验写进 `docs/solutions/`，下次规划时读取 | Compound Engineering | 第 8 关飞轮、`my/` |
-| 上下文用到一半左右就主动交接，不等自动压缩 | 社区上下文管理实践 | `.gate/progress.md` 交接 |
+| 上下文用到一半左右就主动交接，不等自动压缩 | 社区上下文管理实践 | `.ship/progress.md` 交接 |
 
-也有人提醒不要过度：改一个按钮颜色不需要写 200 行规格。Gate 的规格粒度按模块定，小改动直接做。
+也有人提醒不要过度：改一个按钮颜色不需要写 200 行规格。Zero Ship 的规格粒度按模块定，小改动直接做。
 
 ## 二、对最初设想的纠正
 
 | 最初的说法 | 调研结论 | 调整 |
 |---|---|---|
 | 用 Open Interpreter 操作页面和 App | 2026 年 7 月它用 Rust 彻底重写，变成了基于 Codex 的编码 agent，主打驱动开源模型。原来那种「让模型在本机执行代码、操作电脑」的 Python 版已经转给社区维护 | **不用**。操作网页用 agent-browser，操作桌面 App 用 Claude Computer Use |
-| 把 gstack、Superpowers 等全家桶都装上 | 三大技能包的定位不同：gstack 管决策和 QA，Superpowers 管开发纪律，Compound Engineering 管经验沉淀，三者有 6 项功能重叠。Superpowers 把 `using-git-worktrees` 列为必经步骤 | **只装 gstack 官方核心包**（通过 `--pack` 选择性安装，方便以后升级）；不装 Superpowers；借鉴 Compound 的沉淀思路，由 Gate 自己实现 |
+| 把 gstack、Superpowers 等全家桶都装上 | 三大技能包的定位不同：gstack 管决策和 QA，Superpowers 管开发纪律，Compound Engineering 管经验沉淀，三者有 6 项功能重叠。Superpowers 把 `using-git-worktrees` 列为必经步骤 | **只装 gstack 官方核心包**（通过 `--pack` 选择性安装，方便以后升级）；不装 Superpowers；借鉴 Compound 的沉淀思路，由 Zero Ship 自己实现 |
 | 用 Claude Code 的命令行 | 学员习惯用 App。Claude 桌面 App 的 Code 页就是 Claude Code，支持 Skill、插件、终端、差异查看；Codex 已经并入 ChatGPT 桌面 App | **全程用 App**，命令由 AI 在后台执行 |
 | Skill 分别给每个 AI 写一份 | Agent Skills（SKILL.md）在 2025 年 12 月成为开放标准，2026 年 10 月捐给 Linux 基金会。Codex、Gemini CLI、Cursor 都读 `.agents/skills/` | **只写一份**，放在 `.agents/skills/`，Claude 通过链接读取 |
 | 避开 worktree | 正确。Claude 桌面 App 的 Worktree 开关默认关闭，但 Codex、Superpowers 默认会用 | 在 workflow 2.3 写明关掉的方法 |
@@ -41,7 +41,7 @@
 | Figma 官方插件 | 安装 | `figma-use` 等 |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | 不装 | 思路和第 1、3 关一致，但对新手来说太重 |
 
-Gate 的关卡 Skill 只负责**串流程、定卡点、管进度**，具体的专业动作调用上面这些现成 Skill。上游一更新，Gate 直接受益。
+Zero Ship 的关卡 Skill 只负责**串流程、定卡点、管进度**，具体的专业动作调用上面这些现成 Skill。上游一更新，Zero Ship 直接受益。
 
 ## 四、多模态工具与费用（2026-12 价格，以官网为准）
 
