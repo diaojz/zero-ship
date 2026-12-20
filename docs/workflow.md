@@ -175,8 +175,9 @@ my-product/
 **不用 worktree**：worktree 是给同时开好几个 AI、并行改同一个仓库准备的。新手同一时间只做一个功能，用不上它，反而容易搞不清「我现在在哪个文件夹」。具体做法：
 - Claude 桌面 App 新建会话时，Worktree 开关**保持关闭**（默认就是关）。
 - Codex 里选 **Local** 模式，不选 Worktree 模式。
+- 命令行（Claude Code、Codex、Gemini CLI）直接在项目文件夹里启动，本来就不用 worktree。
 - 不装会强制使用 worktree 的 Skill（例如 Superpowers 的 `using-git-worktrees`）。
-- 需要并行时，让 Claude 开只读的子 agent 去查资料、做审查，只读不写；写代码始终只在一处进行。
+- 需要并行时，让主力 AI 开只读的子 agent 去查资料、做审查，只读不写；写代码始终只在一处进行。
 
 **可视化**：第 0 关安装 **Fork**（免费的 Git 图形界面）。学员不用敲命令，在 Fork 里就能看到每次提交改了什么，点一下就能回到任意版本。
 
@@ -204,7 +205,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **目标**：环境、账号、工具一次配齐，之后不再因为环境问题卡住。
 - **AI 做**：
   - 体检：检查 macOS、Git、Node.js、GitHub CLI 有没有装、能不能用，缺什么装什么。
-  - 安装 Skill：gstack 官方版（只装核心包）、本仓库的关卡 Skill；Figma 官方插件到第 2 关需要时再装。
+  - 安装 Skill：本仓库的关卡 Skill（链接到每个已装 AI 读 Skill 的位置）、gstack 官方版核心包（可选）；Figma 官方插件到第 2 关需要时再装。
   - 写全局规则，统一 Codex、Gemini 读取规则和 Skill 的路径。
 - **学员做**：注册或登录 GitHub、Vercel（Supabase 到第二章、Cloudflare 到第 6 关再注册）；输入开机密码装 Homebrew；在弹出的授权窗口里点「允许」。
 - **产出**：Zero Ship 仓库里的 `.ship/env-check.md`（本机体检记录，必需项全部打勾，不入库）。
@@ -316,7 +317,7 @@ flowchart LR
   - 写 `docs/runbook.md`：网站打不开、数据错了、密钥泄露时，分别怎么处理。
 - **学员做**：收到告警时，把告警内容转给 AI，由 AI 按 runbook 排查；遇到需要拍板的事由学员决定。
 - **产出**：`docs/runbook.md`。
-- **通关标准**：故意制造一次报错，监控能收到告警。
+- **通关标准**：故意制造一次报错，监控能收到告警。第一章的纯静态网页没有后台，不接 Sentry、不做备份，改为让可用性监控去查一个不存在的地址来演练告警（见 `ship-ops`）。
 
 ### 第 8 关 · 沉淀（飞轮）
 
@@ -347,15 +348,15 @@ flowchart LR
 
 | 能力 | 工具 | 用在哪一关 | 备注 |
 |---|---|---|---|
-| 主力编码与执行 | Claude Code（桌面 App 的 Code 页） | 全程 | 学员不用碰命令行 |
-| 交叉审查、生图 | Codex（ChatGPT 桌面 App） | 2、3、4 | 进阶后由 Claude 自动调用 Codex |
+| 主力编码与执行 | Claude Code、Codex、Gemini CLI 任选一个 | 全程 | 用桌面 App 时学员不用碰命令行 |
+| 交叉审查、生图 | 主力之外的另一个 AI（常用 Codex） | 2、3、4 | 装了对方的命令行时由主力自动调用；没有就用只读子 agent |
 | 深度调研、长文档 | Gemini | 1、3 | |
 | 视频、音频 | Grok Imagine | 素材、产品功能 | 必须先样后批，按秒计费 |
 | 产品内的语音合成与识别（TTS / ASR） | 第 3 关按需求选型 | 产品功能 | 密钥只放在服务端 |
 | 设计稿 | Figma 官方 MCP（可写入画布） | 2 | 官方插件自带 Skill |
 | 页面测试与自动化 | agent-browser | 4、5、6 | 回归测试、截图证据 |
 | 调试 | Chrome 开发者工具 / Chrome DevTools MCP | 4 | |
-| 操作 App 与桌面 | Claude Computer Use | 0、需要点界面时 | 优先用接口或命令，点界面是最后手段 |
+| 操作 App 与桌面 | 主力 AI 自带的电脑操作能力（如 Claude Computer Use） | 0、需要点界面时 | 优先用接口或命令，点界面是最后手段 |
 | 可视化 Git | Fork | 全程 | |
 | 技能包 | gstack 官方版（核心包）+ Zero Ship 关卡 Skill | 全程 | 见 research.md |
 
