@@ -103,9 +103,9 @@ zero-ship/
 │   ├── workflow.md        ← 标准开发流程：每一关的细则（核心文档）
 │   ├── research.md        ← 调研依据：为什么这样设计，参考了谁
 │   ├── roadmap.md         ← 本仓库的建设进度
-│   └── standards/         ← 规范：技术选型、目录结构、Git、安全、设计（建设中）
-├── .agents/skills/        ← 关卡 Skill：gate（总入口）、ship-prd、ship-design…（建设中）
-├── templates/             ← 新项目骨架：AGENTS.md、README、.gitignore、docs/（建设中）
+│   └── standards/         ← 规范：技术选型、目录结构、Git、安全
+├── .agents/skills/        ← 关卡 Skill：ship（总入口）、ship-setup（第 0 关）、ship-prd…（建设中）
+├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考工作流与成功案例（建设中）
 └── my/                    ← 你自己的经验库。更新本仓库时不会被覆盖
 ```

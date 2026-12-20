@@ -1,0 +1,73 @@
+#!/bin/bash
+# Zero Ship 第 0 关体检：只读检查，不安装任何东西。输出 Markdown，可直接写进 .ship/env-check.md。
+# 兼容 macOS 自带的 bash 3.2。
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+miss=0; opt=0
+row() { # 状态 项 说明 是否必需(1/0)
+  local mark="✅"
+  if [ "$1" != ok ]; then
+    if [ "$4" = 1 ]; then mark="❌"; miss=$((miss+1)); else mark="⬜"; opt=$((opt+1)); fi
+  fi
+  printf '| %s | %s | %s |\n' "$mark" "$2" "$3"
+}
+has() { command -v "$1" >/dev/null 2>&1; }
+ver() { "$@" 2>/dev/null | head -1; }
+
+echo "# 环境体检"
+echo
+echo "体检时间：$(date '+%F %H:%M')　❌ 必需未就绪　⬜ 可选未装"
+echo
+echo "| 状态 | 项 | 说明 |"
+echo "|---|---|---|"
+
+if [ "$(uname)" = Darwin ]; then
+  row ok "系统" "macOS $(sw_vers -productVersion) · $(uname -m)" 1
+  if xcode-select -p >/dev/null 2>&1; then row ok "命令行工具" "已装" 1; else row no "命令行工具" "未装：xcode-select --install" 1; fi
+else
+  row no "系统" "$(uname -s)：Zero Ship 目前只按 macOS 写，其他系统需要自己对照调整" 1
+fi
+
+if has brew; then row ok "Homebrew" "$(ver brew --version)" 1; else row no "Homebrew" "未装" 1; fi
+
+if has git; then
+  row ok "Git" "$(ver git --version)" 1
+  if [ -n "$(git config --global user.name)" ] && [ -n "$(git config --global user.email)" ]; then
+    row ok "Git 提交身份" "已设置" 1
+  else row no "Git 提交身份" "未设置 user.name / user.email" 1; fi
+else row no "Git" "未装" 1; row no "Git 提交身份" "未设置" 1; fi
+
+if has node; then
+  nv=$(node -v | sed 's/^v//'); major=${nv%%.*}; rest=${nv#*.}; minor=${rest%%.*}
+  if [ "$major" -gt 20 ] || { [ "$major" -eq 20 ] && [ "$minor" -ge 9 ]; }; then
+    row ok "Node.js" "v$nv · npm $(ver npm -v)" 1
+  else row no "Node.js" "v$nv 太旧，Next.js 需要 20.9 以上：brew upgrade node" 1; fi
+else row no "Node.js" "未装" 1; fi
+
+if has gh; then
+  row ok "GitHub CLI" "$(ver gh --version)" 1
+  if gh auth status >/dev/null 2>&1; then row ok "GitHub 登录" "已登录" 1; else row no "GitHub 登录" "未登录：gh auth login" 1; fi
+else row no "GitHub CLI" "未装" 1; row no "GitHub 登录" "未登录" 1; fi
+
+if has agent-browser; then row ok "agent-browser" "$(ver agent-browser --version)" 1; else row no "agent-browser" "未装" 1; fi
+
+if [ -d "$HOME/.claude/skills/gstack" ]; then row ok "gstack" "已装（~/.claude/skills/gstack）" 1; else row no "gstack" "未装" 1; fi
+
+zs_ok=1
+for s in ship ship-setup; do [ -e "$HOME/.claude/skills/$s/SKILL.md" ] || zs_ok=0; done
+if [ $zs_ok = 1 ]; then row ok "Zero Ship 关卡 Skill" "已链接到 ~/.claude/skills" 1; else row no "Zero Ship 关卡 Skill" "未链接：link-skills.sh" 1; fi
+
+if grep -q 'zero-ship:begin' "$HOME/.claude/CLAUDE.md" 2>/dev/null; then row ok "全局规则" "已写入 ~/.claude/CLAUDE.md" 1; else row no "全局规则" "未写入：write-global-rules.sh" 1; fi
+
+vauth=""
+for p in "$HOME/Library/Application Support/com.vercel.cli/auth.json" "$HOME/.local/share/com.vercel.cli/auth.json"; do [ -f "$p" ] && vauth=1; done
+if [ -n "$vauth" ]; then row ok "Vercel 登录" "本机有登录记录" 1; else row no "Vercel 登录" "未登录：Hello 演练时登录" 1; fi
+
+app() { # 项 App名 说明 必需
+  if [ -d "/Applications/$2.app" ] || [ -d "$HOME/Applications/$2.app" ]; then row ok "$1" "已装" "$4"; else row no "$1" "$3" "$4"; fi
+}
+app "Fork" "Fork" "未装：brew install --cask fork" 1
+app "ChatGPT（Codex）" "ChatGPT" "可选：第 2 到 4 关做第二意见、出图" 0
+app "Figma" "Figma" "可选：第 2 关需要精细设计稿时" 0
+
+echo
+if [ $miss = 0 ]; then echo "**结论：必需项全部就绪**（可选未装 $opt 项）"; else echo "**结论：必需项还差 $miss 项**（可选未装 $opt 项）"; fi

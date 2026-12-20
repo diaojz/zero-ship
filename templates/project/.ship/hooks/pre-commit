@@ -1,0 +1,32 @@
+#!/bin/bash
+# Zero Ship 提交前检查：拦住密钥文件、疑似密钥、本机绝对路径。
+# 只报告文件名，不把疑似密钥打印出来（避免密钥出现在聊天记录里）。
+fail=0
+report() { echo "✋ $1：$2"; fail=1; }
+
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  case "$f" in
+    .env.example|*/.env.example) ;;
+    .env|.env.*|*/.env|*/.env.*) report "密钥文件不能提交" "$f"; continue ;;
+    .ship/hooks/*) continue ;;   # 检查脚本本身含有匹配规则，跳过
+  esac
+  added=$(git diff --cached -U0 -- "$f" | grep '^+' | grep -v '^+++')
+  [ -n "$added" ] || continue
+  hit() { printf '%s\n' "$added" | grep -Eq -- "$1"; }
+  hit '-----BEGIN [A-Z ]*PRIVATE KEY-----'                              && report "疑似私钥" "$f"
+  hit 'sk-[A-Za-z0-9_-]{20,}'                                           && report "疑似 AI 服务密钥（sk-…）" "$f"
+  hit 'gh[pousr]_[A-Za-z0-9]{30,}'                                      && report "疑似 GitHub 令牌" "$f"
+  hit 'AKIA[0-9A-Z]{16}'                                                && report "疑似 AWS 密钥" "$f"
+  hit '(sk|rk)_live_[A-Za-z0-9]{20,}'                                   && report "疑似 Stripe 正式密钥" "$f"
+  hit 'sb_secret_[A-Za-z0-9_-]{10,}'                                    && report "疑似 Supabase 服务端密钥" "$f"
+  hit '(SECRET|SERVICE_ROLE|PRIVATE_KEY|API_KEY)[A-Z_]*[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_./+-]{20,}' && report "疑似把密钥直接写进代码" "$f"
+  hit '/Users/[^/[:space:]]+/'                                          && report "本机绝对路径（含用户名）" "$f"
+done <<< "$(git diff --cached --name-only --diff-filter=ACMR)"
+
+if [ $fail = 1 ]; then
+  echo
+  echo "提交已拦下。密钥移到 .env.local 并改用环境变量读取；本机路径改成相对路径。"
+  echo "如果密钥已经出现在聊天、截图或提交里，立即到对应平台作废并换新的。"
+  exit 1
+fi
