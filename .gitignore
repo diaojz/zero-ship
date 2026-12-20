@@ -5,3 +5,10 @@
 node_modules/
 .private/
 .claude/settings.local.json
+
+# 本机体检记录
+/.ship/
+
+# 学员的私有经验库：只跟踪说明文件，更新 Zero Ship 时不会碰到里面的内容
+/my/*
+!/my/README.md

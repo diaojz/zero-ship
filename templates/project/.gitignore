@@ -1,0 +1,28 @@
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# 密钥：只提交 .env.example
+.env
+.env.*
+!.env.example
+
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# 部署工具的本机配置
+.vercel/
+supabase/.temp/
+
+# 个人与本机设置
+.private/
+.claude/settings.local.json

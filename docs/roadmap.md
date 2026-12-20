@@ -5,7 +5,7 @@
 | # | 里程碑 | 内容 | 状态 |
 |---|---|---|---|
 | W1 | 顶层设计 | README、`docs/workflow.md`、`docs/research.md`、本路线图、AGENTS.md | ✅ 2026-12-20 |
-| W2 | 第 0 关 + 总入口 | `ship` 总入口 Skill（新建项目 / 继续 / 更新 Zero Ship / 进度管理）；`ship-setup` 环境体检与工具安装；`templates/` 项目骨架；`docs/standards/`（技术栈、目录、Git、安全） | 待做 |
+| W2 | 第 0 关 + 总入口 | `ship` 总入口 Skill（新建项目 / 继续 / 更新 Zero Ship / 进度管理）；`ship-setup` 环境体检与工具安装；`templates/` 项目骨架；`docs/standards/`（技术栈、目录、Git、安全） | ✅ 2026-12-20 |
 | W3 | 第 1 到 3 关 | `ship-prd`、`ship-design`、`ship-plan`；确认卡模板；`my/style-library/` 结构；先样后批的通用流程（`ship-media`） | 待做 |
 | W4 | 第 4、5 关 | `ship-build`（模块循环、Codex 交叉审查）、`ship-test`（agent-browser 回归、安全六条） | 待做 |
 | W5 | 第 6、7 关 | `ship-launch`（Vercel、Cloudflare、上线回查）、`ship-ops`（监控、备份、runbook）；国内上线分支说明 | 待做 |

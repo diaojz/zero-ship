@@ -119,9 +119,9 @@ my-product/
 │   ├── specs/<模块>.md  ← 第 4 关：每个模块的小规格
 │   ├── runbook.md       ← 第 7 关：运维手册
 │   └── lessons.md       ← 第 8 关：本项目踩坑
-├── app/                 ← 前端（网页）
-├── server/              ← 后端逻辑（单体 Next.js 项目可不单独建）
-├── db/migrations/       ← 数据库变更，每次变更一个文件
+├── app/                 ← 网页（整个 Next.js 项目）
+├── server/              ← 独立后台服务（需要时才建，一般写在 Next.js 里）
+├── supabase/migrations/ ← 数据库变更，每次变更一个文件
 ├── mobile/              ← 手机 App（需要时才建）
 ├── assets/              ← 素材：图片、视频、音频
 │   ├── _refs/           ← 风格参考
@@ -129,7 +129,7 @@ my-product/
 └── tests/               ← 自动化测试
 ```
 
-具体目录随技术栈微调，以 `templates/` 里的骨架为准。
+具体目录随技术栈微调，以 `templates/project/` 骨架和 `docs/standards/structure.md` 为准。
 
 ### 2.2 技术选型（默认方案）
 
@@ -201,12 +201,12 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **目标**：环境、账号、工具一次配齐，之后不再因为环境问题卡住。
 - **AI 做**：
   - 体检：检查 macOS、Git、Node.js、GitHub CLI 有没有装、能不能用，缺什么装什么。
-  - 安装 Skill：gstack 官方版（只装核心包）、Figma 官方插件、本仓库的关卡 Skill。
+  - 安装 Skill：gstack 官方版（只装核心包）、本仓库的关卡 Skill；Figma 官方插件到第 2 关需要时再装。
   - 写全局规则，统一 Codex、Gemini 读取规则和 Skill 的路径。
-- **学员做**：注册或登录 GitHub、Vercel、Supabase、Cloudflare；安装 Fork、Figma；在弹出的授权窗口里点「允许」。
-- **产出**：`.ship/env-check.md`（每一项打勾）。
+- **学员做**：注册或登录 GitHub、Vercel（Supabase 到第二章、Cloudflare 到第 6 关再注册）；输入开机密码装 Homebrew；在弹出的授权窗口里点「允许」。
+- **产出**：Zero Ship 仓库里的 `.ship/env-check.md`（本机体检记录，必需项全部打勾，不入库）。
 - **通关标准**：AI 能自己完成「建一个空项目 → 推到 GitHub → Vercel 部署出一个 Hello 页面」。
-- **工具**：Claude Code 桌面版、Homebrew、gh。
+- **工具**：`ship-setup`、Homebrew、gh、Vercel CLI。
 
 ### 第 1 关 · 想清楚（需求）
 
