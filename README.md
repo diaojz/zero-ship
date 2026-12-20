@@ -106,7 +106,7 @@ zero-ship/
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全
 ├── .agents/skills/        ← 关卡 Skill：ship（总入口）、ship-setup（第 0 关）、ship-prd…（建设中）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
-├── playbook/              ← 参考工作流与成功案例（建设中）
+├── playbook/              ← 参考库：程序员视角工作流、案例
 └── my/                    ← 你自己的经验库。更新本仓库时不会被覆盖
 ```
 
