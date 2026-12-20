@@ -1,0 +1,98 @@
+---
+name: ship
+description: Zero Ship 总入口。学员说「我想做一个 ××」「新建项目」「继续」「现在到哪了」「看进度」「更新 Zero Ship」时使用：新建项目、读进度接着做、更新 Zero Ship、维护 .ship/progress.md。也是每个新窗口开工的第一步。
+---
+
+# ship · 总入口
+
+流程正本是 Zero Ship 仓库的 `docs/workflow.md`，规范在 `docs/standards/`。本 Skill 只负责「从哪开始、接着做什么、进度怎么记」。
+
+## 先定位两个地方
+
+```bash
+ZS=$(bash <本 Skill 目录>/scripts/zs-home.sh)   # Zero Ship 仓库（Skill 是链接过来的，脚本会解析真实位置）
+ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一个 Zero Ship 项目
+```
+
+- 学员的项目默认放在 `~/Documents/projects/<项目名>/`，每个项目一个文件夹、一个 Git 仓库。
+- 本机体检记录在 `$ZS/.ship/env-check.md`（不入库）。没有这个文件，或里面有必需项没打勾，说明第 0 关没过：先调用 `ship-setup`。
+
+## 学员说什么 → 做什么
+
+| 学员说 | 走哪一节 |
+|---|---|
+| 「我想做一个 ××」「新建项目」 | A. 新建项目 |
+| 「继续」「现在到哪了」「看进度」 | B. 继续 |
+| 「更新 Zero Ship」 | C. 更新 |
+| 「这里不对」「加个功能」「网站打不开了」「回到昨天那版」 | 按 workflow 第五节「常见场景速查」 |
+
+## A. 新建项目
+
+1. **查第 0 关**：读 `$ZS/.ship/env-check.md`。没过就先调用 `ship-setup`，体检通过后再回来。
+2. **问两件事**（一次问一个，给选项）：
+   - 项目叫什么：AI 根据想法起 2 到 3 个英文小写短名（如 `yoga-booking`），学员选一个。这个名字会成为文件夹名、GitHub 仓库名和默认网址的一部分。
+   - 第几章：第一次用 Zero Ship 推荐「第一章 新手村」（纯前端展示页）；想法明显需要登录或数据库时推荐第二章。
+3. **建骨架**：
+   ```bash
+   bash "$ZS/.agents/skills/ship/scripts/new-project.sh" <项目名> "<一句话想法>" <1|2|3>
+   ```
+   脚本会复制 `templates/project/`、填好项目名、装上提交前检查（`.ship/hooks/pre-commit`）、在 `main` 上做第一个提交。
+4. **建 GitHub 仓库（私有）**：
+   ```bash
+   cd ~/Documents/projects/<项目名> && gh repo create <项目名> --private --source . --push
+   ```
+   私有仓库不算「对外」，不用确认；改成公开属于红线动作，要先确认。
+5. **交接给新窗口**：告诉学员——
+   > 项目建好了：`~/Documents/projects/<项目名>`。请在 Claude App 的 Code 页新建一个会话，选这个文件夹（Worktree 开关保持关闭），然后说「继续」，我们从第 1 关开始。
+
+   一关一窗：第 1 关不在当前窗口做。
+
+## B. 继续
+
+1. **找项目**：当前文件夹有 `.ship/progress.md` 就是它。没有的话列出 `~/Documents/projects/*/.ship/progress.md` 里每个项目的「当前：」那一行，让学员选，并提醒学员用那个文件夹开新会话。
+2. **核对实际状态**，不只信进度文件：
+   ```bash
+   cat .ship/progress.md; git status -s; git branch --show-current; git log --oneline -5
+   git config core.hooksPath || git config core.hooksPath .ship/hooks   # 换了电脑要重新挂上提交前检查
+   ```
+   进度说「模块 3 已合并」但 `main` 上没有对应提交、有没提交的改动、停在 feat 分支上——这些都要先说出来，问清楚再继续。
+3. **用三行话汇报**：
+   > 现在在：第 N 关 · <关名>（<模块 x/y>）
+   > 上次做到：<一句>
+   > 下一步：<第一个动作>
+4. **接着做**：调用这一关的 Skill（见下表）；Skill 还没做好的关卡，按 `$ZS/docs/workflow.md` 第三节对应关卡执行。开工前如果 `$ZS/my/rules.md` 存在，先读一遍（学员的个人规则，优先于默认做法）。
+
+| 关卡 | Skill | 状态 |
+|---|---|---|
+| 0 装备 | `ship-setup` | 可用 |
+| 1 想清楚 | `ship-prd` | 建设中，按 workflow 执行 |
+| 2 看得见 | `ship-design` | 建设中，按 workflow 执行 |
+| 3 拆得开 | `ship-plan` | 建设中，按 workflow 执行 |
+| 4 造出来 | `ship-build` | 建设中，按 workflow 执行 |
+| 5 验得住 | `ship-test` | 建设中，按 workflow 执行 |
+| 6 上线 | `ship-launch` | 建设中，按 workflow 执行 |
+| 7 守得住 | `ship-ops` | 建设中，按 workflow 执行 |
+| 8 沉淀 | `ship-learn` | 建设中，按 workflow 执行 |
+
+## C. 更新 Zero Ship
+
+```bash
+cd "$ZS" && git status --porcelain && git fetch && git log --oneline HEAD..@{u}
+```
+
+1. `my/` 和 `.ship/` 不入库，更新碰不到。除此之外如果有学员改过的文件，列出来，用确认卡问：A. 先存一份到 `my/backup-<日期>/` 再还原后更新（推荐）；B. 放弃这些改动；C. 先不更新。
+2. `git pull --ff-only`，然后重跑 `bash "$ZS/.agents/skills/ship-setup/scripts/link-skills.sh"`（新增的关卡 Skill 要链接过去）。
+3. 用人话总结这次更新了什么（看上面的提交列表），不贴提交编号以外的技术细节。
+
+## 进度怎么记（`.ship/progress.md`）
+
+格式见 workflow 1.5。由 AI 维护，学员不用手改。下面这些时刻必须写：
+
+| 时刻 | 写什么 |
+|---|---|
+| 学员在 ✋ 卡点给出答复 | 「已完成」加一行：关卡、卡点、日期、对应文件；学员的选择和理由写进「决策记录」 |
+| 一关结束 | 「当前：」改成下一关；清空「当前进行中」；提交（`更新进度：第 N 关完成`）并推送；然后对学员说「本关已存档，请开一个新窗口，说『继续』。」 |
+| 中途要换窗口（上下文用了一半左右、明显变慢、同一个错修了 2 次还没好） | 「当前进行中」写：目标 / 已做 / 未做 / 卡在哪 / 下一步第一个动作。写完提交，再提示换窗 |
+| 学员改了主意 | 决策记录加一行：日期、改成什么、为什么 |
+
+日期一律写绝对日期（`2027-01-04`），不写「昨天」「下周」。
