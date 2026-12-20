@@ -127,7 +127,7 @@ my-product/
 ├── assets/              ← 素材：图片、视频、音频
 │   ├── _refs/           ← 风格参考
 │   └── _prompts/        ← 生成提示词与样张
-└── tests/               ← 自动化测试
+└── .ship/shots/         ← 测试截图（不入库；自动化测试在 app/tests/）
 ```
 
 具体目录随技术栈微调，以 `templates/project/` 骨架和 `docs/standards/structure.md` 为准。

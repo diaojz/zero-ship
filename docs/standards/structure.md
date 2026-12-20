@@ -17,9 +17,9 @@
 | `supabase/` | 数据库配置和迁移文件（`supabase/migrations/`，Supabase CLI 的默认位置） | 第 4 关，用到数据库时 |
 | `mobile/` | 手机 App（Expo） | 需要时 |
 | `assets/` | 素材原件：`_refs/` 风格参考，`_prompts/` 提示词与样张 | 第 2 关起 |
-| `tests/` | 跨模块的端到端测试（用 agent-browser 或 Playwright 走主流程） | 第 4、5 关 |
+| `.ship/shots/` | 自测和测试截图（不入库，报告里只写文件名） | 第 4、5 关 |
 
-网页里直接用到的图片放 `app/public/`；`assets/` 放原件和生成记录，不直接被网页引用。
+自动化测试放在网页项目里：`app/tests/e2e/`（Playwright 端到端测试，按验收标准写），和 `app/package.json` 共用依赖。网页里直接用到的图片放 `app/public/`；`assets/` 放原件和生成记录，不直接被网页引用。
 
 ## 二、网页项目放在 `app/` 里
 
