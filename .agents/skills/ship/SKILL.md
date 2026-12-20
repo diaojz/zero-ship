@@ -43,7 +43,15 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
    ```
    私有仓库不算「对外」，不用确认；改成公开属于红线动作，要先确认。
 5. **交接给新窗口**：告诉学员——
-   > 项目建好了：`~/Documents/projects/<项目名>`。请在 Claude App 的 Code 页新建一个会话，选这个文件夹（Worktree 开关保持关闭），然后说「继续」，我们从第 1 关开始。
+   > 项目建好了：`~/Documents/projects/<项目名>`。请用这个文件夹开一个新会话，然后说「继续」，我们从第 1 关开始。
+
+   怎么「用这个文件夹开新会话」，按学员当前用的 AI 只说对应的一种（Zero Ship README「快速开始」里有同一张表）：
+
+   | AI | 做法 |
+   |---|---|
+   | Claude 桌面 App | Code 页 → 新建会话 → 选这个文件夹（Worktree 开关保持关闭） |
+   | Codex App | 新建任务 → 选这个文件夹 → 选 Local 模式（不选 Worktree） |
+   | Claude Code / Codex / Gemini CLI（终端） | 打开「终端」，输入 `cd ~/Documents/projects/<项目名>` 回车，再输入 `claude`、`codex` 或 `gemini` 回车 |
 
    一关一窗：第 1 关不在当前窗口做。
 

@@ -7,7 +7,7 @@
 - `main`：永远能跑、能上线。不直接在 `main` 上写功能。
 - `feat/<功能名>`：每个功能一条，名字和 `docs/specs/<功能名>.md` 一致。做完合回 `main` 后删除（本地和 GitHub 上都删）。
 - 例外：项目骨架、文档、进度更新这类不改代码的提交，可以直接提交到 `main`。
-- 不用 worktree：Claude App 新建会话时 Worktree 开关保持关闭，Codex 选 Local 模式。
+- 不用 worktree：Claude App 新建会话时 Worktree 开关保持关闭，Codex 选 Local 模式；命令行直接在项目文件夹里启动。
 
 ## 二、提交
 

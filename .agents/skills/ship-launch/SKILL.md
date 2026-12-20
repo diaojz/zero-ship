@@ -74,10 +74,12 @@ gh release create v1.0.0 --title "v1.0.0 首次上线" --notes "<用人话写：
 ## 第五步：上线后回查
 
 ```bash
-curl -sI https://<域名> | head -1            # 200
-curl -sI https://www.<域名> | head -3        # 跳转到主域名
-curl -sI http://<域名> | head -3             # 跳转到 https
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://<域名>       # 200
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.<域名>   # 301/308 跳到主域名
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://<域名>        # 301/308 跳到 https
 ```
+
+不用 `curl -sI | head -1`：电脑开了代理时，第一行是代理的「200 Connection established」，不是网站的状态码。
 
 - 用 agent-browser 在正式域名上把主流程走一遍（桌面和手机），截图存到 `.ship/shots/launch/`。
 - 对正式域名重跑 `security.md` 第六节的「敏感文件」和「HTTPS」两项。
