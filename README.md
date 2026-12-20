@@ -6,7 +6,6 @@
 **状态**：`v0.1 设计稿`。流程和规范已经定稿，关卡 Skill 正在逐个实现，进度见 [docs/roadmap.md](docs/roadmap.md)。
 **作者**：Diaoye · 站点（规划中）：ship.diaoye.org
 
-
 ---
 
 ## 这是什么
