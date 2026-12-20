@@ -1,10 +1,11 @@
-# Zero Ship · 通关式 AI 开发流程
+# Zero Ship · 从零上线
 
 > 不会写代码，也能用 AI 把想法做成一个拿得出手的完整产品。
 > 前端、后端、数据库、上线、运维，按关卡一关一关打通，每一关都有标准、有存档、有人把关。
 
 **状态**：`v0.1 设计稿`。流程和规范已经定稿，关卡 Skill 正在逐个实现，进度见 [docs/roadmap.md](docs/roadmap.md)。
 **作者**：Diaoye · 站点（规划中）：ship.diaoye.org
+
 
 ---
 
@@ -59,7 +60,7 @@ flowchart LR
 
 1. 在 Claude 桌面 App 里打开 **Code** 页，新建一个会话，把下面这段话发给它：
    ```
-   帮我把 https://github.com/<占位>/zero-ship 克隆到 ~/Documents/zero-ship，然后打开这个文件夹，按 README 开始第 0 关。
+   帮我把 https://github.com/diaojz/zero-ship 克隆到 ~/Documents/zero-ship，然后打开这个文件夹，按 README 开始第 0 关。
    ```
 2. AI 会先做环境体检：检查 Git、Node.js、GitHub 账号等，缺什么它就带你装什么。
 3. 体检通过后说「我想做一个 ××」，正式开始第 1 关。
