@@ -70,8 +70,8 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 | 3 拆得开 | `ship-plan` | 可用 |
 | 4 造出来 | `ship-build` | 可用 |
 | 5 验得住 | `ship-test` | 可用 |
-| 6 上线 | `ship-launch` | 建设中，按 workflow 执行 |
-| 7 守得住 | `ship-ops` | 建设中，按 workflow 执行 |
+| 6 上线 | `ship-launch` | 可用 |
+| 7 守得住 | `ship-ops` | 可用 |
 | 8 沉淀 | `ship-learn` | 建设中，按 workflow 执行 |
 
 任何关卡要批量生成图片、视频、配音、文案时，调用 `ship-media`（先样后批）。确认卡的写法和五个固定卡点模板见 `$ZS/docs/standards/confirm-card.md`。

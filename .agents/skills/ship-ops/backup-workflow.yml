@@ -1,0 +1,30 @@
+# 数据库定期备份：每周一次，也可以手动触发（gh workflow run backup.yml）
+# 需要仓库 Secret：SUPABASE_DB_URL（Supabase 后台 Connect 里的 Session pooler 连接串）
+# 备份文件只保存在本仓库的 Actions 产物里，不提交进仓库。
+name: 数据库备份
+
+on:
+  schedule:
+    - cron: "0 19 * * 0" # 每周日 19:00 UTC，即北京时间周一 3:00
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: 导出数据库
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f data.sql --use-copy --data-only
+          ls -lh *.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-backup-${{ github.run_number }}
+          path: "*.sql"
+          retention-days: 90
