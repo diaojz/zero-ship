@@ -24,6 +24,21 @@ description: Zero Ship 设计辅助 Skill：把「能用」的界面打磨到「
 - 打开控制台：不能有报错；检查没有横向滚动、文字溢出、图片变形。
 - 先花 3 秒只看首屏，问自己：**「像不像一个认真做过的产品？第一眼记住什么？」** 不像就先查 `references/anti-ai-slop.md`。
 
+## 开工前：用好自带的高星开源检查工具
+
+Zero Ship 在 `.agents/design-kit/` 放了一套开源设计资料，这个 Skill 直接调用（不用学员另外安装）：
+
+| 工具 | 来源（星标） | 怎么用 |
+|---|---|---|
+| `ui-ux-pro-max` | nextlevelbuilder（166k，MIT） | 查 UX 规则：`python3 <kit>/ui-ux-pro-max/scripts/search.py "<具体问题>" --domain ux`；查 `--domain style|color|typography` 对照设计是否踩坑；读 `references/pro-rules.md` 交付前清单 |
+| `unslop` | heydamir（32k，CC-BY-4.0） | 读 `references/signs.md` 找 AI 味症状；`references/tokens.md` 拿间距/颜色/字体/图标/动效的精确数值；中文页面先读 `references/cjk.md`（中文字体、行高、标点、断行） |
+| `hallmark` | Nutlope（72k，MIT） | 自动扫描：`node <kit>/hallmark/scripts/sloplint.mjs <文件或目录> --render`（HTML/CSS/JSX/TSX/Vue/Svelte/Astro）；读 `references/gates.md` 的 Floor 规则、`references/craft.md`、`references/interaction-and-states.md` |
+| `web-design-guidelines` | Vercel（36k 仓库，MIT 规则） | 逐条对照 `references/command.md` 的 191 行 UI/UX/无障碍/性能规则 |
+| `taste-skill` | Leonxlnx（132k，MIT） | 读 `references/craft-checklist.json`、`references/copy-tells.md`、`references/interactions.md` 补齐细节 |
+| `huashu-design` | 花叔（33k，MIT） | 读 `references/critique-guide.md`、`references/polish-loop.md` 做评审与打磨轮次 |
+
+`<kit>` 指 Zero Ship 仓库里的 `.agents/design-kit`。这些工具的规则与 Zero Ship 本 Skill 的评分表冲突时，以本 Skill 的 80/90 门槛和学员确认过的 `docs/design.md` 为准。
+
 ## 第二步：按 10 个维度打分
 
 按 `references/visual-rubric.md` 给每项 0–10 分（10 分制，平均分 ×10 就是百分制），写进 `docs/design-review.md`：
@@ -46,7 +61,7 @@ description: Zero Ship 设计辅助 Skill：把「能用」的界面打磨到「
 ## 第三步：按优先级修
 
 1. 先修**拖平均分最多、最显眼**的问题（通常是层级、配色、留白、默认表单、缺状态），不要先抠 1px。
-2. 对照 `references/anti-ai-slop.md` 逐条排雷：这 15 个「AI 味」特征中一条都不能留。
+2. 对照 `references/anti-ai-slop.md` 逐条排雷：这 15 个「AI 味」特征中一条都不能留；有 HTML/CSS 原型或代码时跑一次 `hallmark/scripts/sloplint.mjs`，FAIL 全部修完。
 3. 对照 `references/interaction-states.md` 补齐控件状态和文案；动效细则见 `../ship-motion/SKILL.md`。
 4. 配色对比度用脚本验证（不要目测）：
 
@@ -76,6 +91,7 @@ description: Zero Ship 设计辅助 Skill：把「能用」的界面打磨到「
 - 不要把真实文案和内容留成 Lorem ipsum /「示例文本」。
 - 不要用 emoji 代替图标，不要用纯色块冒充图片。
 - 不要为了好看牺牲可读性（浅灰小字、白字压在浅色图上）或可点性（按钮太小、对比太弱）。
+- 中文页面特别检查：`lang="zh-CN"`、中文字体有真实字重、正文行高 1.5–1.7、标题 `text-wrap: balance`、中文标点和全角空格不混用（见 `unslop/references/cjk.md`）。
 - 不要在没重新截图的情况下宣称「已修复」。
 
 参考文档：

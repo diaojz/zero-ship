@@ -178,7 +178,7 @@ Zero Ship 把规矩放在 AI 每次都读得到的地方，把进度写进文件
 
 ### 架构与调用流程
 
-**14 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再调用对应的关卡 Skill 干活；需要图片、视频或配音时，按需调用 `ship-media`；想把界面做到好看、顺手，用设计三件套 `ship-style`（找风格）、`ship-polish`（视觉打分与打磨）、`ship-motion`（交互与动效）。
+**14 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再调用对应的关卡 Skill 干活；需要图片、视频或配音时，按需调用 `ship-media`；想把界面做到好看、顺手，用设计三件套 `ship-style`（找风格）、`ship-polish`（视觉打分与打磨）、`ship-motion`（交互与动效）；它们背后是 `.agents/design-kit/` 里六个高星开源设计库（166k / 132k / 72k / 36k / 32k / 32k 星，均为允许再分发的开源许可）。
 
 ![Skill 关系图：总入口连接 0 到 8 关，ship-media 按需调用](docs/images/skill-map.svg)
 
@@ -228,6 +228,7 @@ zero-ship/
 │   ├── ship-style/        ← 设计辅助：品味访谈、风格种子、高完成度样张
 │   ├── ship-polish/       ← 设计辅助：100 分制视觉验收与打磨（80 及格 / 90 目标）
 │   ├── ship-motion/       ← 设计辅助：交互手感与动效（默认 L1/L2）
+│   ├── design-kit/        ← 开源设计资料：ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines（各带来源与许可）
 │   ├── ship-plan/         ← 第 3 关 拆得开：技术方案、模块清单、费用
 │   ├── ship-build/        ← 第 4 关 造出来：逐模块开发、自测、提交
 │   ├── ship-test/         ← 第 5 关 验得住：回归测试、安全清单
@@ -259,6 +260,6 @@ zero-ship/
 
 ## 致谢与许可
 
-设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分参考了 Anthropic 官方 `frontend-design`（Apache-2.0）与 `web-design`（MIT）等开源 Skill，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分吸收了 Anthropic 官方 `frontend-design`（Apache-2.0）与 ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、Vercel web-design-guidelines 等高星开源项目，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 作者：Diaoye · [MIT License](LICENSE)

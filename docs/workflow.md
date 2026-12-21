@@ -258,7 +258,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **学员做**：挑风格；点原型、在手机上看一遍；直接说哪里好看、哪里别扭、哪里不像自己想要的。✋② 确认设计。
 - **产出**：`docs/design.md`、`docs/design-review.md`、`prototype/`（含 `_styles/` 样张和 `_shots/` 截图）或 Figma 链接、`assets/_refs/`。
 - **通关标准**：P0 页面在原型里都能点到并操作；学员在手机上看过一遍；视觉自检平均 ≥ 80 且没有单项 ≤ 6；学员确认「这就是我想要的感觉」。
-- **工具**：`ship-design`、`ship-style`、`ship-polish`、`ship-motion`、`ship-media`、Figma 官方插件（写入画布，可选）、gstack 设计类 Skill（可选）。
+- **工具**：`ship-design`、`ship-style`、`ship-polish`、`ship-motion`、`ship-media`、内置开源设计库 `.agents/design-kit/`（ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines）、Figma 官方插件（写入画布，可选）、gstack 设计类 Skill（可选）。
 
 ### 第 3 关 · 拆得开（方案与计划）
 

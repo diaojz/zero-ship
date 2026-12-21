@@ -2,7 +2,7 @@
 
 下面是 10 个常用的视觉方向起点，**不是模板**：选定方向后，要按具体业务替换色板、图片和版式细节，把「记忆点」做到位。字体优先用系统已装的中文字体（苹方、思源黑体、宋体-简、微软雅黑），需要网络字体时给 Google Fonts 或国内可达的字体源，并写清回退字体。
 
-> 来源说明：部分方向分类参考了开源项目 KAOPU-XiaoPu/web-design（MIT），内容已针对 Zero Ship 的零基础场景重写并补充。许可全文见 `.agents/skills/_licenses/web-design-MIT.txt`。
+> 说明：这 10 个方向是 Zero Ship 为中文零基础项目整理的起点，不是模板。需要更多弹药时，翻 `.agents/design-kit/huashu-design/references/design-styles.md`（92 种带还原度标注的风格，含中文与东亚 12 种）、`design-kit/ui-ux-pro-max` 的 50+ 风格库与配色库，按需取用后仍要长出这个业务自己的记忆点。
 
 | # | 方向 | 关键词 | 适合 |
 |---|---|---|---|
