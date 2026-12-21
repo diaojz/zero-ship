@@ -5,6 +5,7 @@
       <path d="M1 1L9 5L1 9" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
+  <rect x="0.5" y="0.5" width="959" height="481" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
   <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115" text-anchor="start">你拍板，AI 干活，中间隔着一张确认卡</text>
   <path d="M274 119H307" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <path d="M653 119H686" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>

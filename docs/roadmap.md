@@ -26,6 +26,6 @@
 
 - [x] 公开仓库（2026-12-21），同日放开介绍页的搜索引擎收录
 - [ ] 第二章实跑：用一个报名表 / 留言板练手项目把「只收集数据」的第二章走一遍 0 到 8 关
-- [ ] 新电脑实测：找一台没装过 Zero Ship 的 Mac、用非维护者的 GitHub 账号，分别用 Claude、Codex、Gemini CLI 从 README 快速开始走完第 0 关（尽快完成）
+- [ ] 新电脑实测：找一台没装过 Zero Ship 的 Mac、用非维护者的 GitHub 账号，分别用 Claude、Codex、Gemini CLI 从 README 快速开始走完第 0 关
 - [x] GitHub 仓库放个人账号
 - [x] 作者署名「Diaoye」
