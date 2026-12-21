@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 672" role="img" aria-labelledby="title" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">说一句「继续」，AI 是这样接上的</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115" text-anchor="start">说一句「继续」，AI 是这样接上的</text>
+  <path d="M318 123V147" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M318 210V232" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M318 295V317" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M318 380V407" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M318 455V531" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M420 431H500" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M714 464V482" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M714 528V551" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M500 572H463V349H434" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M92 555H40V99H106" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="106" y="75" width="424" height="48" rx="24" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="318.0" y="105.0" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">你：说「继续」或「开始第 N 关」</text>
+  <rect x="106" y="147" width="424" height="63" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="318.0" y="174" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">zero-ship 总入口</text>
+  <text x="318.0" y="196" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">读 .ship/progress.md 和 git 状态，确认做到哪了</text>
+  <rect x="106" y="232" width="424" height="63" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="318.0" y="259" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">当前关的 Skill</text>
+  <text x="318.0" y="281" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">按 docs/workflow.md 和 docs/standards/ 的步骤做</text>
+  <rect x="106" y="317" width="328" height="63" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="270.0" y="344" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">产出写进文件</text>
+  <text x="270.0" y="366" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">docs/prd.md、原型、代码、测试报告……</text>
+  <rect x="216" y="407" width="204" height="48" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="318.0" y="437.0" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">需要你决定？</text>
+  <text x="339" y="496" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">否</text>
+  <text x="460" y="420" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">是</text>
+  <rect x="500" y="399" width="428" height="65" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="714.0" y="426" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">发 ✋ 确认卡</text>
+  <text x="714.0" y="448" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">做了什么 / 请你看 / 选项 A B C / 不决定的后果</text>
+  <rect x="500" y="482" width="428" height="46" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="714.0" y="511.0" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">你选 A、B 或 C</text>
+  <rect x="500" y="551" width="428" height="42" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="714" y="578" font-size="16" font-weight="700" fill="#0f1115" text-anchor="middle">按你的决定继续或返工</text>
+  <rect x="92" y="531" width="338" height="48" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="261.0" y="561.0" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">存档到 .ship/progress.md</text>
+  <text x="55" y="318" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">下一关</text>
+  <text x="55" y="340" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">开新窗口</text>
+  <rect x="32" y="615" width="896" height="39" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M340 623V646" stroke="#e5e7eb" stroke-width="1.5"/>
+  <path d="M631 623V646" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="186" y="640" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">规则：全局规则 + 项目 AGENTS.md + Skill</text>
+  <text x="486" y="640" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">文件：每关产出都落盘，不靠聊天记忆</text>
+  <text x="780" y="640" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">检查：体检脚本、提交前扫描、上线回查</text>
+</svg>
