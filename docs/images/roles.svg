@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 482" role="img" aria-labelledby="title" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">你拍板，AI 干活，中间隔着一张确认卡</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115" text-anchor="start">你拍板，AI 干活，中间隔着一张确认卡</text>
+  <path d="M274 119H307" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M653 119H686" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="32" y="83" width="242" height="354" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="307" y="83" width="346" height="354" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="686" y="83" width="242" height="354" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="54" y="126" font-size="18" font-weight="700" fill="#0f1115" text-anchor="start">你（懂业务）</text>
+  <rect x="54" y="165" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="72" y="174" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">做给谁用、要解决什么</text>
+  <rect x="54" y="209" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="72" y="218" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">好不好看、顺不顺手</text>
+  <rect x="54" y="253" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="72" y="262" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">花不花钱、上不上线</text>
+  <rect x="54" y="297" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="72" y="306" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">删不删数据</text>
+  <rect x="48" y="339" width="210" height="82" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="153" y="386" font-size="17" font-weight="700" fill="#2563eb" text-anchor="middle">你拍板</text>
+  <text x="708" y="126" font-size="18" font-weight="700" fill="#0f1115" text-anchor="start">AI（懂技术）</text>
+  <rect x="708" y="165" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="726" y="174" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">用什么技术、怎么写</text>
+  <rect x="708" y="209" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="726" y="218" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">测试、查安全</text>
+  <rect x="708" y="253" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="726" y="262" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">保存版本、部署上线</text>
+  <rect x="708" y="297" width="6" height="6" rx="3" fill="#2563eb" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="726" y="306" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">出问题排查和修复</text>
+  <rect x="702" y="339" width="210" height="82" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="807" y="370" font-size="17" font-weight="700" fill="#2563eb" text-anchor="middle">AI 全包</text>
+  <text x="807" y="391" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">技术问题不问学员</text>
+  <text x="807" y="410" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">事后用大白话交代</text>
+  <text x="480" y="126" font-size="18" font-weight="700" fill="#0f1115" text-anchor="middle">✋ 确认卡</text>
+  <text x="329" y="163" font-size="15" font-weight="700" fill="#0f1115" text-anchor="start">五个确认点</text>
+  <rect x="329" y="176" width="94" height="33" rx="13" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="376.0" y="198" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">需求</text>
+  <rect x="433" y="176" width="94" height="33" rx="13" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="480.0" y="198" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">设计</text>
+  <rect x="537" y="176" width="94" height="33" rx="13" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="584.0" y="198" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">方案</text>
+  <rect x="329" y="218" width="146" height="33" rx="13" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="402.0" y="240" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">模块验收</text>
+  <rect x="485" y="218" width="146" height="33" rx="13" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="558.0" y="240" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">发布</text>
+  <path d="M329 269H631" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="329" y="293" font-size="15" font-weight="700" fill="#0f1115" text-anchor="start">不管在哪一关，遇到这些先问你</text>
+  <rect x="329" y="307" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="402.0" y="329" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">花钱</text>
+  <rect x="485" y="307" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="558.0" y="329" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">不可逆</text>
+  <rect x="329" y="349" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="402.0" y="371" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">对外发布</text>
+  <rect x="485" y="349" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="558.0" y="371" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">批量生成</text>
+</svg>

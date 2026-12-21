@@ -6,7 +6,7 @@
 > 前端、后端、数据库、上线、运维，按关卡一关一关打通，每一关都有标准、有存档、有人把关。
 
 **状态**：`v0.9 实战验收中`。流程、规范和 0 到 8 关的 Skill 都已完成；第一章的真实项目（Zero Ship 自己的介绍页）已用 Claude Code 跑通全部关卡，见 [playbook/cases/zero-ship-site.md](playbook/cases/zero-ship-site.md)。还差：在没装过 Zero Ship 的电脑上用 Claude、Codex、Gemini 各跑一次，见 [docs/roadmap.md](docs/roadmap.md)。
-**作者**：Diaoye · 站点：https://ship.diaoye.org
+**作者**：Diaoye · 站点：https://ship.diaoye.org（[它是怎么做到的](https://ship.diaoye.org/#how)）
 
 ---
 
@@ -45,6 +45,22 @@ Zero Ship 是一套放进 AI 里就能用的**开发流程**。把它克隆到�
 | 第三章 毕业 | 你自己的真实产品（按需加登录、付费、多模态或手机 App） | 模块拆分、多 AI 协作、监控运维、经验沉淀 |
 
 每通过一关，进度都会写进项目里的 `.ship/progress.md`。关掉窗口、换一台电脑，说一句「继续」就能接着做。
+
+### 它是怎么做到的
+
+Zero Ship 不是新的 AI，也不是一键生成网站的工具。它是写给 AI 的一套工作手册：把规矩放在它每次都读得到的地方，把进度写进文件，把能自动检查的事交给脚本。
+
+**11 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再叫对应的关卡 Skill 来干活；需要图片、视频或配音时，按需调用 `ship-media`。
+
+![Skill 关系图：总入口连接 0 到 8 关，ship-media 按需调用](docs/images/skill-map.svg)
+
+**说一句「继续」，AI 是这样接上的**：读进度和文件 → 进当前关的 Skill → 把产出写进文件 → 需要你决定时发确认卡 → 存档，下一关或开新窗口。
+
+![调用流程图：说继续之后的调用链和确认卡分支](docs/images/flow.svg)
+
+**你拍板，AI 干活，中间隔着一张确认卡**：业务、品味、花钱、发布由你定；技术、代码、测试、部署交给 AI。五个固定确认点、四类红线动作，遇到一定先问你。
+
+![分工图：你负责业务判断，AI 负责技术执行，中间是确认卡、五个确认点和四类红线动作](docs/images/roles.svg)
 
 ---
 
@@ -120,7 +136,7 @@ zero-ship/
 │   ├── workflow.md        ← 标准开发流程：每一关的细则（核心文档）
 │   ├── research.md        ← 调研依据：为什么这样设计，参考了谁
 │   ├── roadmap.md         ← 本仓库的建设进度
-│   ├── images/            ← README 配图
+│   ├── images/            ← README 配图（含 Skill 关系、调用流程、人机分工三张 SVG）
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全
 ├── .agents/skills/        ← 关卡 Skill：zero-ship（总入口）、ship-setup（第 0 关）… ship-learn（第 8 关）、ship-media（先样后批）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
