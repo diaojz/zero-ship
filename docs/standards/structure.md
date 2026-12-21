@@ -8,6 +8,11 @@
 |---|---|---|
 | `AGENTS.md` | 给 AI 看的项目规则（正本）；`CLAUDE.md`、`GEMINI.md` 只写一行 `@AGENTS.md` | 骨架自带 |
 | `README.md` | 给人看：是什么、怎么运行、怎么部署、怎么回退 | 骨架自带，第 4、6 关补全 |
+| `PRODUCT.md` | 需求的「设计用摘要」：给谁用、来干什么、手上有什么素材、取舍原则（设计工具开工先读） | 第 1 关 |
+| `DESIGN.md` | 设计规范正本：开头是设计令牌（颜色、字体、圆角、间距、动效数值），后面是体验剧本、组件状态、禁止项。格式与 Google Stitch、impeccable、品牌规范库通用 | 第 2 关 |
+| `.agents/skills/`、`.claude/`、`.codex/`、`.gemini/` | 项目级设计工具（impeccable、emil 动效等，由 `design-tools.sh` 装）和它们的自动检查钩子 | 建项目时自动装 |
+| `skills-lock.json` | 上面这些 Skill 的版本锁，换电脑用 `npx skills install` 恢复 | 建项目时自动生成 |
+| `.impeccable/` | impeccable 的项目配置（缓存和截图已在 `.gitignore` 里排除） | 第 2 关起 |
 | `.env.example` | 需要哪些密钥（只写名字不写值） | 骨架自带，用到新密钥时补 |
 | `.ship/progress.md` | 关卡进度、交接、决策记录 | 骨架自带，AI 维护 |
 | `.ship/hooks/` | 提交前检查 | 骨架自带 |
@@ -18,6 +23,7 @@
 | `mobile/` | 手机 App（Expo） | 需要时 |
 | `assets/` | 素材原件：`_refs/` 风格参考，`_prompts/` 提示词与样张 | 第 2 关起 |
 | `.ship/shots/` | 自测和测试截图（不入库，报告里只写文件名） | 第 4、5 关 |
+| `.ship/design-check/` | `design-check.sh` 的检测报告（不入库，分数写进 `docs/design-review.md`） | 第 2、4、5 关 |
 
 自动化测试放在网页项目里：`app/tests/e2e/`（Playwright 端到端测试，按验收标准写），和 `app/package.json` 共用依赖。网页里直接用到的图片放 `app/public/`；`assets/` 放原件和生成记录，不直接被网页引用。
 

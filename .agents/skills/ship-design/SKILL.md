@@ -1,13 +1,13 @@
 ---
 name: ship-design
-description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员的品味、出 2 到 3 张高完成度风格样张，再写完整 docs/design.md，做高保真、可点击的 HTML 原型，用 ship-polish 美化和 ship-motion 调手感，以 ✋② 设计确认结束。第 1 关确认后说「继续」进入，或学员说「做设计」「出原型」「换个风格」「页面不好看」时使用。
+description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员的品味、出 2 到 3 张高完成度风格样张，再写完整 DESIGN.md，做高保真、可点击的 HTML 原型，用 ship-polish 美化和 ship-motion 调手感，以 ✋② 设计确认结束。第 1 关确认后说「继续」进入，或学员说「做设计」「出原型」「换个风格」「页面不好看」时使用。
 ---
 
 # ship-design · 第 2 关 看得见
 
 目标：动工之前先看到**学员真正想要的样子**，把返工留在最便宜的阶段。零基础学员靠界面建立对产品的第一判断，所以这一关的样张和原型必须好看、贴近期望，不能交生硬的默认页面。
 
-细则见 workflow 第三节「第 2 关」。开工先读 `docs/prd.md`（页面清单、P0、用户是谁、期望的感觉）、`.ship/progress.md`、`my/style-library/`（学员收藏的风格，结构见 `my/README.md`）和 `my/rules.md`。
+细则见 workflow 第三节「第 2 关」。开工先读 `PRODUCT.md`（没有就按 `ship-prd/product-template.md` 从 PRD 补一份）、`docs/prd.md`（页面清单、P0、用户是谁、期望的感觉）、`.ship/progress.md`、`my/style-library/`（学员收藏的风格，结构见 `my/README.md`）和 `my/rules.md`。
 
 ## 第一步：找品味、出风格样张
 
@@ -22,7 +22,7 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 ## 第二步：写完整设计规范
 
-学员选定后，按 `design-template.md`（本 Skill 目录下）写 `docs/design.md`。字体音阶和中文配对参考 `.agents/design-kit/huashu-design/references/typography.md`，落地页结构和 UX 细则可查 `.agents/design-kit/ui-ux-pro-max` 的 `references/pro-rules.md`、`data/ux-guidelines.csv`。它不是只有几张色卡，必须包含：
+学员选定后，按 `design-template.md`（本 Skill 目录下）在**项目根目录**写 `DESIGN.md`。格式和 Google Stitch、impeccable、134 个品牌规范库通用：开头是设计令牌（颜色、字体、圆角、间距、动效的具体数值），后面按固定标题写说明。设计工具会直接读它，第 4 关原样写成 CSS 变量。字体音阶和中文配对参考 `.agents/design-kit/huashu-design/references/typography.md`，落地页结构和 UX 细则可查 `.agents/design-kit/ui-ux-pro-max` 的 `references/pro-rules.md`、`data/ux-guidelines.csv`。它不是只有几张色卡，必须包含：
 
 - 色板与用途、正文/背景对比度（用 `ship-polish/scripts/check-contrast.mjs` 验证）；
 - 字体与字号层级（中文标题/正文字体、大小、字重、行高、行长）；
@@ -31,6 +31,7 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 - 每个组件的默认/悬停/按下/聚焦/禁用/加载/出错状态；
 - 图标库、图片风格与比例、插画规则；
 - 交互与动效档位（L1/L2/L3 默认 L1 或 L2）和允许的动效清单；
+- **体验剧本**：第一眼、主任务、成功的那一刻这三个时刻分别怎么做（见 `ship-ui` 第四节）；
 - 文案语气、按钮词、错误/空状态的说法；
 - 明确「不做什么」的禁止项；
 - 视觉验收目标（第 2、4 关平均 ≥ 80，核心页面 ≥ 90）。
@@ -41,10 +42,11 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 默认做**可点击的 HTML 原型**，它不是线框图，而是删掉后端后的成品长相：
 
-- 放在 `prototype/`，每个页面一个 HTML 文件，共用一个 `style.css`（按 `docs/design.md` 写成 CSS 变量和组件类）。不用框架和构建工具，双击就能打开。
+- 放在 `prototype/`，每个页面一个 HTML 文件，共用一个 `style.css`（按 `DESIGN.md` 写成 CSS 变量和组件类）。不用框架和构建工具，双击就能打开。
 - PRD 页面清单里的 **P0 页面全部要有**，页面之间能互相点过去；所有按钮和表单都要能操作：给出示例数据，做出按下/聚焦/提交中/成功/空列表/出错等状态，不要有「点了没反应」的按钮。
 - 文案全部用 PRD 的真实内容；图片用真实、合适且压缩过的图片，图标统一用 SVG 图标库，不用 emoji 当图标。
 - 手机和电脑都要好看：先按 390px 排，再适配 1440px；可点击区域 ≥ 44px；下拉框自绘箭头并留约 28px 右边距（不贴边）。
+- 零件和交互按 `ship-ui` 来做：控件按 shadcn/ui 的组件名和结构手写（第 4 关一一换成真组件）；每个页面的空、加载、出错、成功状态都要能点出来；体验剧本里的三个时刻做到位。
 - 动效和手感按 `ship-motion` 来做：先定档位，只做确认操作、说明变化所需的反馈，一处记忆点即可，必须支持 `prefers-reduced-motion`。
 - 需要精细设计稿、或者学员本来就用 Figma 时：按 Figma 官方文档给当前用的 AI 接上 Figma 远程 MCP（Claude 有现成插件，Codex、Gemini CLI 按文档手动添加），把原型生成到学员的 Figma 文件里；装插件前先说明要授权什么。
 
@@ -54,8 +56,9 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 1. 用 agent-browser 按桌面 1440×900、手机 390×844 截每个 P0 页面和关键状态，**自己看图**。
 2. 按 100 分制打分，写进 `docs/design-review.md`；总分 ≥ 80 且没有单项 ≤ 6 才能给学员看，核心页面冲到 ≥ 90。
-3. 对照 `ship-polish/references/anti-ai-slop.md` 和 `.agents/design-kit/unslop/references/signs.md` 排雷，用 `.agents/design-kit/hallmark/scripts/sloplint.mjs` 扫一遍 HTML 原型，修完重新截图复核。
-4. 截图存到 `prototype/_shots/`；控制台有报错、文字溢出、按钮点不到的，修完再给学员看。
+3. 先跑 `bash $ZS/.agents/skills/ship-polish/scripts/design-check.sh prototype/`（impeccable + hallmark 两个检测器）清零；再对首页和主流程页各做一次 `impeccable critique`，按它排的顺序修；对照 `ship-polish/references/anti-ai-slop.md` 排雷，修完重新截图复核。
+4. 用 `break-ui` 灌一轮极端数据（超长名字、0 条、999+），修掉溢出和变形。
+5. 截图存到 `prototype/_shots/`；控制台有报错、文字溢出、按钮点不到的，修完再给学员看。
 
 ## 第五步：给学员看
 
@@ -72,7 +75,7 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 - **要改**：先问清是「整体感觉不对」还是「某个地方不顺眼」。整体不对回到第一步调方向（只重做受影响的部分）；局部不对改原型和 `design.md`，重跑 `ship-polish`、重新截图，再发卡。改动写进决策记录。
 - **通过**：
-  1. `.ship/progress.md`：「已完成」加 `第 2 关 ✋② <日期> 确认（docs/design.md、docs/design-review.md、prototype/）`，「当前：」改为 `第 3 关 · 拆得开`，风格选择和学员原话写进决策记录。
+  1. `.ship/progress.md`：「已完成」加 `第 2 关 ✋② <日期> 确认（DESIGN.md、docs/design-review.md、prototype/）`，「当前：」改为 `第 3 关 · 拆得开`，风格选择和学员原话写进决策记录。
   2. 提交并推送：`设计规范与原型确认`。
   3. 对学员说：「第 2 关完成，样子定下来了。请开一个新窗口，说『继续』，我们来排开发计划。」
 
@@ -83,4 +86,4 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 1. 先看截图，对照 `ship-polish/references/anti-ai-slop.md` 和评分表找最像的 1–2 条原因；
 2. 问学员一句具体的问题：「是太花、太素、字不好看，还是不像你的店？」；
 3. 局部修 → 重新截图 → 再给看；如果确实是方向错了，回到第一步用 `ship-style` 换一个方向；
-4. 把学员的原话记进 `docs/design.md` 的禁止项和决策记录，第 8 关沉淀成个人规则。
+4. 把学员的原话记进 `DESIGN.md` 的禁止项和决策记录，第 8 关沉淀成个人规则。

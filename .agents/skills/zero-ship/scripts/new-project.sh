@@ -32,6 +32,9 @@ done
 chmod +x .ship/hooks/*
 git init -q -b main
 git config core.hooksPath .ship/hooks
+# 装设计工具（impeccable、emil 动效等，需要几分钟，看网速）；失败不挡建项目，之后说「装设计工具」补装
+echo "正在装设计工具（需要几分钟，看网速）…"
+bash "$ZS/.agents/skills/ship-setup/scripts/design-tools.sh" || echo "⚠️ 设计工具没装全，项目照常建好；之后对 AI 说「装设计工具」补装"
 git add -A
 git commit -q -m "初始化项目骨架"
 echo "项目已建好：$dest"

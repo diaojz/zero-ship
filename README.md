@@ -28,7 +28,7 @@ Zero Ship 是一套写给 AI 的**产品开发手册**，带零基础的你把�
 |---|---|---|---|---|
 | 0&nbsp;装&#8288;备 | 把工具和账号配齐 | 检查环境、装工具、<br>写配置 | 注册账号、点授权 | 环境体检报告 |
 | 1&nbsp;想&#8288;清&#8288;楚 | 把一句话想法<br>变成需求文档 | 一题一题问你，写 PRD | 回答问题，✋确认需求 | `docs/prd.md` |
-| 2&nbsp;看&#8288;得&#8288;见 | 先看到喜欢的样子<br>再动工 | 访谈品味、出风格样张、<br>写设计规范、做高保真原型 | 挑风格，✋确认设计 | `docs/design.md`、<br>`design-review.md`、原型 |
+| 2&nbsp;看&#8288;得&#8288;见 | 先看到喜欢的样子<br>再动工 | 访谈品味、出风格样张、<br>写设计规范、做高保真原型 | 挑风格，✋确认设计 | `DESIGN.md`、<br>`design-review.md`、原型 |
 | 3&nbsp;拆&#8288;得&#8288;开 | 定技术方案，<br>拆成小模块 | 选型、画架构、<br>排开发计划、算费用 | 看「人话版」方案，<br>✋确认范围和费用 | `docs/plan.md` |
 | 4&nbsp;造&#8288;出&#8288;来 | 一个模块<br>一个模块地做 | 写代码、自测、<br>自查、提交 | 打开预览点一点，<br>✋逐个验收 | 代码 +<br>每个功能一个提交 |
 | 5&nbsp;验&#8288;得&#8288;住 | 全面测试<br>和安全检查 | 跑回归测试、<br>过安全清单 | 看报告 | 测试报告 |
@@ -178,7 +178,21 @@ Zero Ship 把规矩放在 AI 每次都读得到的地方，把进度写进文件
 
 ### 架构与调用流程
 
-**14 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再调用对应的关卡 Skill 干活；需要图片、视频或配音时，按需调用 `ship-media`；想把界面做到好看、顺手，用设计三件套 `ship-style`（找风格）、`ship-polish`（视觉打分与打磨）、`ship-motion`（交互与动效）；它们背后是 `.agents/design-kit/` 里六个高星开源设计库（166k / 132k / 72k / 36k / 32k / 32k 星，均为允许再分发的开源许可）。
+**15 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再调用对应的关卡 Skill 干活；需要图片、视频或配音时，按需调用 `ship-media`；想把界面做到好看、顺手，用设计四件套 `ship-style`（找风格）、`ship-ui`（零件与交互）、`ship-motion`（动效手感）、`ship-polish`（检测、打分与打磨）。
+
+**界面好看，是有一条流水线管着的**。AI 不加引导写出来的页面通常只有 60 分：紫色渐变、卡片套卡片、默认表单，一看就是「AI 做的」。Zero Ship 把设计拆成七步，每一步都接上当下最好的开源工具：
+
+| 步 | 你看到的 | 背后的工具（GitHub 星标，2026-12-21） |
+|---|---|---|
+| ① 说感觉、② 找参照 | 说不出想要什么？直接从真实品牌网站里挑最像的 | 134 个品牌设计规范（[awesome-design-md](https://github.com/VoltAgent/awesome-design-md)，143k） |
+| ③ 看样张 | 2–3 张接近成品、真正不同的样张对比 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（166k）、[花叔Design](https://github.com/alchaincyf/huashu-design)（33k） |
+| ④ 定规范 | 一份通用格式的 `DESIGN.md`，AI 照着写，不再临场乱编颜色 | Google Stitch / impeccable 通用格式 |
+| ⑤ 用好零件 | 弹窗、下拉、提示都好用，空 / 出错 / 成功都有样子 | [shadcn/ui](https://github.com/shadcn-ui/ui)（131k）、[React Bits](https://github.com/DavidHDev/react-bits)（55k）、[Magic UI](https://github.com/magicuidesign/magicui)（24k） |
+| ⑥ 调手感 | 按下就有反馈，动得克制不廉价 | [Emil Kowalski 的设计工程 Skill](https://github.com/emilkowalski/skills)（67k） |
+| ⑦ 挑毛病 | 两个检测器自动抓「AI 味」，100 分制打分，80 分才给你看 | [impeccable](https://github.com/pbakaus/impeccable)（129k）、[hallmark](https://github.com/Nutlope/hallmark)（72k）、[taste-skill](https://github.com/Leonxlnx/taste-skill)（132k）、[unslop](https://github.com/heydamir/unslop)（32k） |
+| + 记口味 | 你说过一次「不好看」，下个项目自动避开 | `my/` 经验库 + learn-taste |
+
+纯资料内置在 `.agents/design-kit/`；工具类的（impeccable、Emil 动效等）在你建新项目时自动用官方安装器装进项目文件夹，跟着上游更新。
 
 ![Skill 关系图：总入口连接 0 到 8 关，ship-media 按需调用](docs/images/skill-map.svg)
 
@@ -225,10 +239,10 @@ zero-ship/
 │   ├── ship-setup/        ← 第 0 关 装备：环境体检、装工具、Hello 部署演练
 │   ├── ship-prd/          ← 第 1 关 想清楚：一问一答写成需求文档
 │   ├── ship-design/       ← 第 2 关 看得见：设计规范 + 高保真原型
-│   ├── ship-style/        ← 设计辅助：品味访谈、风格种子、高完成度样张
-│   ├── ship-polish/       ← 设计辅助：100 分制视觉验收与打磨（80 及格 / 90 目标）
+│   ├── ship-style/        ← 设计辅助：品味访谈、品牌参照、高完成度样张
+│   ├── ship-ui/           ← 设计辅助：零件（shadcn/ui + 亮点组件）、五种状态、高光时刻
 │   ├── ship-motion/       ← 设计辅助：交互手感与动效（默认 L1/L2）
-│   ├── design-kit/        ← 开源设计资料：ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines（各带来源与许可）
+│   ├── ship-polish/       ← 设计辅助：检测器清零 + 100 分制打分（80 及格 / 90 目标）
 │   ├── ship-plan/         ← 第 3 关 拆得开：技术方案、模块清单、费用
 │   ├── ship-build/        ← 第 4 关 造出来：逐模块开发、自测、提交
 │   ├── ship-test/         ← 第 5 关 验得住：回归测试、安全清单
@@ -237,6 +251,7 @@ zero-ship/
 │   ├── ship-learn/        ← 第 8 关 沉淀：踩坑与经验写回规则和 Skill
 │   ├── ship-media/        ← 素材生成：出图、视频、配音，先做 1 个样再批量
 │   └── _licenses/         ← 第三方设计 Skill 的许可与出处
+├── .agents/design-kit/    ← 内置设计资料：134 个品牌规范、ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines（总索引 README.md，各带来源与许可）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考库：程序员视角工作流、实战案例
 └── my/                    ← 你自己的经验库，更新本仓库时不会被覆盖
@@ -260,6 +275,6 @@ zero-ship/
 
 ## 致谢与许可
 
-设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分吸收了 Anthropic 官方 `frontend-design`（Apache-2.0）与 ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、Vercel web-design-guidelines 等高星开源项目，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分吸收了 Anthropic 官方 `frontend-design`（Apache-2.0）与 awesome-design-md、ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、Vercel web-design-guidelines 等高星开源项目，并在项目里调用 impeccable、Emil Kowalski 的 Skill、shadcn/ui、Magic UI、React Bits 的官方安装器，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 作者：Diaoye · [MIT License](LICENSE)

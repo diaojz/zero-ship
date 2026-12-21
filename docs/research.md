@@ -38,6 +38,7 @@
 | [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)（MIT） | 只借鉴思路，不安装 | 「做完就沉淀、下次先读经验」的飞轮 |
 | [Superpowers](https://github.com/obra/superpowers)（MIT） | 不装 | 强制使用 worktree，而且和 gstack 重叠 |
 | Anthropic 官方 Skill | 按需安装；设计要点已吸收进 Zero Ship | `frontend-design`（Apache-2.0，吸收进 `ship-style` / `ship-polish`）、`webapp-testing`、`skill-creator` |
+| 设计类工具 Skill | 建项目时用官方安装器装进项目 | impeccable、emilkowalski/skills（6 个）、make-interfaces-feel-better；网页项目加 shadcn、magic-ui（见第四节） |
 | [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（MIT，166k 星） | 内置到 `.agents/design-kit/` | 完整 skill：50+ 风格、配色、字体、UX 规则与搜索脚本 |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill)（MIT，132k 星） | 内置 references/subskills | 写作、排版、版式、图片、动效、反套路清单 |
 | [Hallmark](https://github.com/Nutlope/hallmark)（MIT，72k 星） | 内置到 `.agents/design-kit/` | Floor 硬底线、排版/交互细节、`sloplint.mjs` 自动检查 |
@@ -52,30 +53,61 @@ Zero Ship 的关卡 Skill 只负责**串流程、定卡点、管进度**，具�
 
 ## 四、视觉设计能力调研（2026-12）
 
-零基础学员不懂代码和后端，靠界面判断产品靠不靠谱；生硬的默认表单和「AI 模板脸」会让他们直接觉得不专业。2026-12-21 按 GitHub 星标从宽搜了一批设计类 Skill 仓库（关键词覆盖 claude/ui-ux/frontend design/taste/anti-slop 等），候选与取舍如下（星标为查询当日数据）：
+零基础学员不懂代码和后端，靠界面判断产品靠不靠谱；生硬的默认表单和「AI 模板脸」会让他们直接觉得不专业。所以设计不是加分项，而是让学员「越用越爽」的关键。
+
+### 4.1 两轮调研
+
+- **第一轮（2026-12-21 下午）**：按关键词搜 Skill 仓库，内置了 6 个资料库，写了 `ship-style`、`ship-polish`、`ship-motion`。维护者复核时认为范围太窄。
+- **第二轮（2026-12-21 晚）**：改成逐个用 GitHub API 查候选仓库的实际星标、许可和最近更新，并按 topic（`agent-skills`、`claude-skills`、`design-md`）扫榜。补上了第一轮漏掉的四个大项目：impeccable（129k）、awesome-design-md（144k）、emilkowalski/skills（67k）、gstack 设计包（145k 仓库），以及完全空着的「组件层」（shadcn/ui 131k、React Bits 55k、Magic UI 24k）。
+
+### 4.2 候选与取舍（星标为 2026-12-21 GitHub API 实测）
 
 | 项目 | 星标 | 许可 | 强在哪 | 结论 |
 |---|---:|---|---|---|
-| [anthropics/skills](https://github.com/anthropics/skills)（frontend-design） | 210k | Apache-2.0 | 官方出品，反模板化视觉方法、字体、文案、截图自评 | 保留：原则改写进 `ship-polish` 与 `ship-style` |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 166k | MIT | 50+ 风格、194 套配色、74 组字体、141 条 UX 规则，可搜索、可生成整套 design system，含 Python 脚本 | **完整内置** `design-kit/ui-ux-pro-max` |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 132k | MIT | 艺术指导 + 参考图 + 浏览器检查；43 份写作/版式/动效/反套路参考资料 | **内置参考资料** `design-kit/taste-skill`（去掉 111MB 示例图和本地脚本） |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 72k | MIT | 硬底线 Floor、50 套主题、真实浏览器 `sloplint` 自动挑 AI 味 | **内置** `design-kit/hallmark`（去掉主题 jpg） |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)（web-design-guidelines） | 36k | 规则上游 MIT | Vercel 官方 191 条无障碍/表单/焦点/性能检查 | **内置** `design-kit/web-design-guidelines` |
-| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 33k | MIT | 中文，92 种带还原度的风格库、排印推理、三方向初稿、评审与打磨循环 | **内置 references** `design-kit/huashu-design` |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | 32k | CC-BY-4.0 | 逐层红笔批改式去 AI 味，间距/颜色/字体/图标/动效/文案九轮，含中日韩排版规则 | **完整内置** `design-kit/unslop` |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 19k | Apache-2.0 | Google Stitch 的设计 Skill 库 | 未内置：依赖 Stitch MCP 服务 |
-| [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) | 17k | MIT | web-design-engineer、信息图、演示视频等综合 Skill | 评估后不内置：覆盖面偏多，核心设计部分已被上面几项覆盖 |
-| [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) | 9k | MIT | 基于 Apple HIG 的跨平台 UI 审查 | 评估后不内置：偏原生/跨端审查，Web 排版与反 AI 味有更合适选择 |
-| [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | 4.8k | MIT | 探索不同方向并排比较 | 思路与 `ship-style` 重合，未内置 |
-| [superdesigndev/superdesign-skill](https://github.com/superdesigndev/superdesign-skill) | 1.2k | MIT | 把 AI 味 UI 改成可交付界面 | 星标和覆盖面弱于 unslop / hallmark，未内置 |
+| [anthropics/skills](https://github.com/anthropics/skills)（frontend-design） | 210,472 | Apache-2.0 | 官方，反模板化视觉方法 | 原则改写进 `ship-polish`、`ship-style` |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 166,363 | MIT | 风格、配色、字体、UX 规则可搜索，生成设计系统 | 内置 `design-kit/ui-ux-pro-max` |
+| [garrytan/gstack](https://github.com/garrytan/gstack)（设计包） | 145,235 | MIT | design-consultation、design-shotgun（多版设计图）、design-html、design-review | 可选：`setup --pack design`；design-shotgun 走 OpenAI 付费出图，用前确认 |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 143,640 | MIT | 134 个真实品牌网站的 DESIGN.md | **新增内置** `design-kit/brands`：学员说不清感觉时，直接挑品牌参照 |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 131,962 | MIT | 艺术指导、写作、版式、动效参考 | 内置参考资料 |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 131,195 | MIT | 无障碍做好的基础控件 + 官方 Skill + 统一的组件安装命令 | **新增**：`ship-ui` 的基础零件，`design-tools.sh --react` 装官方 Skill |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 129,148 | Apache-2.0 | 24 个设计指令、63 条规则的确定性检测器、改完界面自动检测的钩子，支持 Claude / Codex / Gemini | **新增，官方安装器装进每个项目**；检测器进 `design-check.sh` |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | 71,833 | MIT | Floor 硬底线、`sloplint` | 内置；`design-check.sh` 的第二个检测器 |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | 67,125 | MIT | Vercel / Linear 设计工程师的动效与交互判断：animate、review-animations、break-ui、learn-taste 等 | **新增，官方安装器装 6 个** |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 64,032 | BSD-3-Clause | 让 AI 看真实页面、性能和报错 | 已在工具地图（第 4 关调试） |
+| [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) | 54,722 | MIT + Commons Clause | 动效组件，shadcn 命令可装 | **新增**：`ship-ui` 的亮点零件（可用在自己的网站，不能转卖组件） |
+| [motiondivision/motion](https://github.com/motiondivision/motion) | 37,087 | MIT | React 动画库 | 已在 tech-stack：需要布局动画、手势时才引入 |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | 36,186 | 规则 MIT | 191 条 UI / 无障碍 / 性能规则 | 内置 |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 32,649 | MIT | 中文风格库、排印、评审与打磨 | 内置 references |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | 32,498 | CC-BY-4.0 | 去 AI 味数值、中日韩排版 | 内置 |
+| [magicuidesign/magicui](https://github.com/magicuidesign/magicui) | 24,396 | MIT | 动效组件 + 官方 Skill | **新增**：`ship-ui` 亮点零件，`--react` 装官方 Skill |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 20,252 | MIT | GSAP 官方 Skill | 不默认装：只有 L3 沉浸体验才用 GSAP |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | 18,628 | Apache-2.0 | Stitch 设计 Skill；DESIGN.md 格式来源之一 | 不内置：依赖 Stitch 服务；**格式采用** |
+| [ibelick/ui-skills](https://github.com/ibelick/ui-skills) | 12,494 | MIT | 设计工程 Skill 合集 | 不装：与 Emil、impeccable 重合 |
+| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | 4,859 | MIT | 动效原理（时长、缓动、编排） | `ship-motion` 延伸阅读 |
+| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) | 4,687 | MIT | 界面手感细节 | **新增，官方安装器装** |
+| [dembrandt/dembrandt](https://github.com/dembrandt/dembrandt) | 4,344 | MIT | 从任意网址提取 DESIGN.md | 不默认装：品牌库已覆盖常见参照，需要时单独用 |
 
-结论：把最高星、许可清晰、且能被零基础流程直接调用的六个项目放进 `.agents/design-kit/`（每个目录带 `SOURCE.md`：仓库、星标、许可、收录/删减说明、用法），再写三个 Zero Ship 原生 Skill 把它们串进关卡：
+被替换掉的：第一轮引用的 `KAOPU-XiaoPu/web-design`（星标不足，维护者要求移除）。
 
-1. `ship-style`：解决「学员说不清想要什么」——品味访谈 + 10 个种子 + ui-ux-pro-max 风格系统 + 花叔 92 风格库 + taste-skill 写作文案 + 三张高完成度样张对比。
-2. `ship-polish`：解决「AI 只交 60 分及格品」——100 分制评分，80 分才允许给学员看、核心页面冲 90；反 AI 味清单 + unslop 九轮数值 + hallmark `sloplint` 自动检查 + Vercel 191 条规则 + 对比度脚本 + 重新截图复核。
-3. `ship-motion`：解决「界面生硬没反应」——按压即时反馈、克制动效、默认 L1/L2、少依赖、尊重减少动态；细节取自 taste-skill / hallmark / unslop 的动效参考。
+### 4.3 接入原则
 
-三个 Skill 嵌入而不是游离于流程：第 1 关补「视觉与感受」，第 2 关完整走一遍并留 `docs/design-review.md`，第 4 关每个模块发预览前必须 ≥ 80，第 5 关上线前全量验收，第 8 关把「不好看 / 太 AI」的纠正沉淀进 `my/rules.md` 和 `my/style-library/`，下个项目开工先读。
+1. **工具类走官方安装器，资料类内置**。impeccable 有引擎二进制和钩子、Emil 的 Skill 更新频繁，拷进仓库会过时也拿不到钩子，所以由 `design-tools.sh` 在建项目时装进项目（版本锁在 `skills-lock.json`）；品牌规范、规则清单这类纯文字放进 `.agents/design-kit/`，不联网也能读。
+2. **规范文件用通用格式**。`docs/design.md` 改为项目根目录 `DESIGN.md`（开头 YAML 设计令牌 + 固定标题），新增 `PRODUCT.md`。impeccable、Google Stitch、awesome-design-md 都认这个格式，上游工具不用额外引导就能读到。
+3. **先机器查，再人眼看**。两个确定性检测器（impeccable、hallmark）的结果稳定可复现，先清零；再用 impeccable critique 和 10 维度评分做判断。
+4. **Zero Ship 只管串流程和定门槛**，具体动作交给上游 Skill，上游更新时学员直接受益。
+
+### 4.4 落地：设计七步
+
+| 步 | 负责 | 工具 |
+|---|---|---|
+| ① 说感觉 | `ship-prd`、`ship-style` | 品味访谈、`PRODUCT.md` |
+| ② 找参照 | `ship-style` | `design-kit/brands`（134 个品牌） |
+| ③ 看样张 | `ship-style` | ui-ux-pro-max、花叔、impeccable bolder / quieter |
+| ④ 定规范 | `ship-design` | `DESIGN.md` 通用格式 + 体验剧本 |
+| ⑤ 用好零件 | `ship-ui`（新增） | shadcn/ui、Magic UI、React Bits |
+| ⑥ 调手感 | `ship-motion` | Emil 的 animate / review-animations |
+| ⑦ 挑毛病 | `ship-polish` | `design-check.sh`、impeccable critique / audit、break-ui |
+| + 记口味 | `ship-learn` | learn-taste、`my/` |
 
 ## 五、多模态工具与费用（2026-12 价格，以官网为准）
 
@@ -106,3 +138,9 @@ Zero Ship 的关卡 Skill 只负责**串流程、定卡点、管进度**，具�
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 - [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design)
 - [heydamir/unslop](https://github.com/heydamir/unslop)
+- [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+- [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
+- [emilkowalski/skills](https://github.com/emilkowalski/skills)
+- [shadcn-ui/ui](https://github.com/shadcn-ui/ui)
+- [magicuidesign/magicui](https://github.com/magicuidesign/magicui)
+- [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits)

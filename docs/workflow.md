@@ -109,11 +109,25 @@ AI 说「完成了」，必须同时给出证据：
 
 零基础学员不懂代码和后端，只能通过界面判断产品靠不靠谱。**生硬、像 AI 模板的界面会直接让学员觉得「不专业」**，所以视觉和交互不是加分项，是交付硬门槛。
 
+- **设计七步**（每步都有专门的 Skill，第 2 关走完前六步，第 4、5 关重复第 5–7 步）：
+
+  | 步 | 学员看到 | 负责 | 主要工具 |
+  |---|---|---|---|
+  | ① 说感觉 | 一次一题的品味访谈，说不出就看图挑 | `ship-prd`、`ship-style` | `PRODUCT.md`、`my/` 里的口味记录 |
+  | ② 找参照 | 从 134 个真实品牌网站里挑出最像的一两个 | `ship-style` | `design-kit/brands` |
+  | ③ 看样张 | 2–3 张接近成品、真正不同的样张对比 | `ship-style` | ui-ux-pro-max、花叔风格库、impeccable `bolder/quieter` |
+  | ④ 定规范 | 一份 `DESIGN.md`：数值 + 体验剧本 + 禁止项 | `ship-design` | 通用 DESIGN.md 格式 |
+  | ⑤ 用好零件 | 控件好用、空/错/加载/成功都有样子、有高光时刻 | `ship-ui` | shadcn/ui、Magic UI、React Bits |
+  | ⑥ 调手感 | 按下有反馈，动得克制 | `ship-motion` | Emil Kowalski 的 animate / review-animations |
+  | ⑦ 挑毛病 | 检测器清零 + 100 分制打分 + 前后对比截图 | `ship-polish` | `design-check.sh`（impeccable + hallmark）、impeccable critique/audit、break-ui |
+  | + 记口味 | 每次「不好看」都变成下次自动遵守的规则 | `ship-learn` | learn-taste、`my/rules.md`、`my/style-library/` |
+
+- **工具怎么来**：纯资料内置在 `.agents/design-kit/`（不联网也能读）；工具类 Skill（impeccable、Emil 动效、make-interfaces-feel-better，网页项目再加 shadcn、Magic UI）在建项目时由 `ship-setup/scripts/design-tools.sh` 用上游官方安装器装进项目，版本锁在 `skills-lock.json`。impeccable 的钩子会在 AI 每次改完界面文件后自动查「AI 味」。
 - **100 分制**：按 `ship-polish` 的 10 个维度打分（第一眼与气质、视觉层级、版式留白、字体排版、配色对比、组件细节、状态反馈、真实内容与图片、响应式、动效手感）。平均 **≥ 80** 才能拿给学员看，核心页面（首页、主流程页面）目标 **≥ 90**；任何单项 ≤ 6 必须先修。
-- **三个节点必过**：第 2 关原型交给学员前、第 4 关每个模块发预览前，都要跑一遍 `ship-polish` 并重新截图复核；第 5 关上线前再做一次全量视觉验收。评审记录写进 `docs/design-review.md`。
+- **三个节点必过**：第 2 关原型交给学员前、第 4 关每个模块发预览前，都要先跑 `design-check.sh` 让两个检测器清零，再跑一遍 `ship-polish` 打分并重新截图复核；第 5 关上线前再做一次全量视觉验收。评审记录写进 `docs/design-review.md`。
 - **不交「系统默认脸」**：样式化的输入框、自绘下拉箭头、完整的状态（悬停/聚焦/按下/禁用/加载/空/出错/成功）、真实内容和图片、统一图标，都是默认要求。
-- **每次「不好看」都要变成规则**：学员说「太 AI / 不好看 / 哪里不对」时，问清是哪里，修完把原因和偏好写进 `docs/design.md` 的禁止项和决策记录；第 8 关再沉淀进 `my/rules.md` 或 `my/style-library/`，下个项目开工 AI 先读。
-- **多窗口协作**：第 2 关（做设计和原型）、第 4 关每个模块各开一个新窗口，靠 `docs/design.md`、`prototype/`、`docs/design-review.md` 和 `.ship/progress.md` 交接，不靠上一个窗口的记忆。
+- **每次「不好看」都要变成规则**：学员说「太 AI / 不好看 / 哪里不对」时，问清是哪里，修完把原因和偏好写进 `DESIGN.md` 的禁止项和决策记录；第 8 关再沉淀进 `my/rules.md` 或 `my/style-library/`，下个项目开工 AI 先读。
+- **多窗口协作**：第 2 关（做设计和原型）、第 4 关每个模块各开一个新窗口，靠 `DESIGN.md`、`prototype/`、`docs/design-review.md` 和 `.ship/progress.md` 交接，不靠上一个窗口的记忆。
 
 ---
 
@@ -130,9 +144,12 @@ my-product/
 ├── .gitignore
 ├── .env.example         ← 列出需要哪些密钥，不写真实值
 ├── .ship/progress.md    ← 关卡进度与交接
+├── PRODUCT.md           ← 第 1 关：需求的设计用摘要（设计工具开工先读）
+├── DESIGN.md            ← 第 2 关：设计规范正本（通用格式，开头是设计令牌）
+├── .agents/skills/      ← 项目级设计工具（impeccable、Emil 动效等，建项目时自动装）
+├── skills-lock.json     ← 设计工具的版本锁
 ├── docs/
 │   ├── prd.md           ← 第 1 关
-│   ├── design.md        ← 第 2 关：设计规范
 │   ├── design-review.md ← 第 2/4/5 关：视觉自检评分与修改记录
 │   ├── plan.md          ← 第 3 关：方案与模块清单
 │   ├── specs/<模块>.md  ← 第 4 关：每个模块的小规格
@@ -225,7 +242,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **目标**：环境、账号、工具一次配齐，之后不再因为环境问题卡住。
 - **AI 做**：
   - 体检：检查 macOS、Git、Node.js、GitHub CLI 有没有装、能不能用，缺什么装什么。
-  - 安装 Skill：本仓库的关卡 Skill（链接到每个已装 AI 读 Skill 的位置）、gstack 官方版核心包（可选）；Figma 官方插件到第 2 关需要时再装。
+  - 安装 Skill：本仓库的关卡 Skill（链接到每个已装 AI 读 Skill 的位置）、gstack 官方版核心包（可选）；Figma 官方插件到第 2 关需要时再装。设计工具不在这一关装，每个项目建好时自动装进项目文件夹（`design-tools.sh`）。
   - 写全局规则，统一 Codex、Gemini 读取规则和 Skill 的路径。
 - **学员做**：注册或登录 GitHub、Vercel（Supabase 到第二章用数据库时再注册，Cloudflare 到第 6 关再注册）；输入开机密码装 Homebrew；在弹出的授权窗口里点「允许」。
 - **产出**：Zero Ship 仓库里的 `.ship/env-check.md`（本机体检记录，必需项全部打勾，不入库）。
@@ -239,9 +256,9 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
   1. **采访**：一次只问一个问题，最好给出选项。依次问清用户是谁、什么场景、现在怎么解决、做到什么程度算成功、哪些这次不做，以及**希望访客第一眼觉得它是什么样**（安静干净 / 温暖亲切 / 专业可信……）、有没有喜欢的网站或截图、最不想要什么感觉。
   2. **调研**：查 3 到 5 个竞品或类似的开源项目，说清各自好在哪、差在哪（可以交给 Gemini 做深度调研）。
   3. **挑战**：参考 gstack 的 office-hours 思路反问学员：最小能验证想法的版本是什么？
-  4. 写 PRD：页面清单、用户故事、优先级（P0 必须有 / P1 最好有 / P2 以后再说）、成功指标、不做清单。
+  4. 写 PRD：页面清单、用户故事、优先级（P0 必须有 / P1 最好有 / P2 以后再说）、成功指标、不做清单。再从 PRD 摘出根目录的 `PRODUCT.md`（给设计工具读的摘要：用户、目的、定位、手上的真实素材、取舍原则、想要的感觉原话）。
 - **学员做**：回答问题。✋① 确认 PRD 摘要。
-- **产出**：`docs/prd.md`（开头附一页纸摘要）。
+- **产出**：`docs/prd.md`（开头附一页纸摘要）、`PRODUCT.md`。
 - **通关标准**：P0 功能每条都写了「怎么算做对」；不做清单不是空的。
 - **工具**：`ship-prd`（基于 gstack `/office-hours` 改编）、Gemini 深度调研。
 
@@ -249,16 +266,16 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 
 - **目标**：动工之前先看到**学员真正想要的样子**，把返工留在最便宜的阶段。样张和原型要做到好看、像成品，不能交生硬的默认页面。
 - **AI 做**：
-  1. **品味访谈与风格样张**：调用 `ship-style`，问学员喜欢的参考、做几组画面感选择题，把「高级、干净、温暖、别太 AI」翻译成具体做法；定 2 到 3 个真正不同的方向（色温、字体、版式、形状、图片、动效至少四项不同），各做一张高完成度样张（真实内容、真实图片、桌面手机都适配），并自检到 80 分以上。
+  1. **品味访谈与风格样张**：调用 `ship-style`，问学员喜欢的参考、做几组画面感选择题，把「高级、干净、温暖、别太 AI」翻译成具体做法；学员说不出来时，从 134 个品牌规范里按感觉挑 4–6 个，截官网首屏给学员挑；定 2 到 3 个真正不同的方向（色温、字体、版式、形状、图片、动效至少四项不同），各做一张高完成度样张（真实内容、真实图片、桌面手机都适配），检测器清零并自检到 80 分以上。
   2. ✋ 学员选定风格（先样后批，可以混搭或要求重改一张）。
-  3. **写完整设计规范** `docs/design.md`：配色与对比度、字体字号层级、间距/圆角/阴影、版式栅格、每个组件的全部状态、图标与图片、动效档位、文案语气、手机端规则、禁止项和视觉验收目标。
-  4. **做高保真可点击原型**：默认 HTML 原型（每个页面一个文件、共用 `style.css` CSS 变量）；P0 页面全部要有、能互相点过去，按钮和表单都要有真实反馈和成功/空/出错/加载状态；图片用真实素材、图标统一用 SVG、不用 emoji 当图标；下拉箭头自绘并留边；动效按 `ship-motion` 做，默认 L1 或 L2。需要精细设计稿时用 Figma 官方 MCP。
-  5. **视觉打磨**：调用 `ship-polish`，桌面 1440×900、手机 390×844 逐页截图打分，对照反 AI 味清单修到平均 ≥ 80（核心页面冲 90），记录写进 `docs/design-review.md`。
+  3. **写完整设计规范**：项目根目录的 `DESIGN.md`（通用格式，开头是设计令牌数值）：体验剧本（第一眼、主任务、成功的那一刻）、配色与对比度、字体字号层级、间距/圆角/阴影、版式栅格、每个组件的全部状态、图标与图片、动效档位、文案语气、手机端规则、禁止项和视觉验收目标。
+  4. **做高保真可点击原型**：默认 HTML 原型（每个页面一个文件、共用 `style.css` CSS 变量）；P0 页面全部要有、能互相点过去，控件按 `ship-ui` 用 shadcn/ui 的结构手写，按钮和表单都要有真实反馈和成功/空/出错/加载状态，体验剧本的三个时刻做到位；图片用真实素材、图标统一用 SVG、不用 emoji 当图标；下拉箭头自绘并留边；动效按 `ship-motion` 做，默认 L1 或 L2。需要精细设计稿时用 Figma 官方 MCP。
+  5. **视觉打磨**：调用 `ship-polish`：`design-check.sh prototype/` 清零 → 首页和主流程页各做一次 `impeccable critique` → `break-ui` 灌极端数据 → 桌面 1440×900、手机 390×844 逐页截图打分，修到平均 ≥ 80（核心页面冲 90），前后对比和分数写进 `docs/design-review.md`。
   6. 需要配图时按 `ship-media` 生成，先样后批。
 - **学员做**：挑风格；点原型、在手机上看一遍；直接说哪里好看、哪里别扭、哪里不像自己想要的。✋② 确认设计。
-- **产出**：`docs/design.md`、`docs/design-review.md`、`prototype/`（含 `_styles/` 样张和 `_shots/` 截图）或 Figma 链接、`assets/_refs/`。
+- **产出**：`DESIGN.md`、`docs/design-review.md`、`prototype/`（含 `_styles/` 样张和 `_shots/` 截图）或 Figma 链接、`assets/_refs/`。
 - **通关标准**：P0 页面在原型里都能点到并操作；学员在手机上看过一遍；视觉自检平均 ≥ 80 且没有单项 ≤ 6；学员确认「这就是我想要的感觉」。
-- **工具**：`ship-design`、`ship-style`、`ship-polish`、`ship-motion`、`ship-media`、内置开源设计库 `.agents/design-kit/`（ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines）、Figma 官方插件（写入画布，可选）、gstack 设计类 Skill（可选）。
+- **工具**：`ship-design`、`ship-style`、`ship-ui`、`ship-polish`、`ship-motion`、`ship-media`；项目里装好的 impeccable、Emil 动效 Skill、make-interfaces-feel-better；内置资料 `.agents/design-kit/`（品牌规范库 brands、ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines）；Figma 官方插件（写入画布，可选）、gstack 设计包（可选，`design-shotgun` 出图要付费）。
 
 ### 第 3 关 · 拆得开（方案与计划）
 
@@ -295,14 +312,14 @@ flowchart LR
 - **AI 做**：
   - 先写 `docs/specs/<模块>.md`：这个模块做什么、改哪些地方、怎么验证。
   - 实现、写测试，然后用 agent-browser 在浏览器里真正走一遍流程。
-  - 对照 `docs/design.md` 和原型还原样式；完成交互后按 `ship-motion` 检查手感，并按 `ship-polish` 自检——桌面和手机截图打分，平均 ≥ 80（核心页面 ≥ 90）、没有单项 ≤ 6 才推预览，记录写进 `docs/design-review.md`。
+  - 对照 `DESIGN.md` 和原型还原样式；零件按 `ship-ui`（控件用 shadcn/ui，亮点零件按 DESIGN.md 装 0–2 个）；完成交互后按 `ship-motion` 检查手感，跑 `design-check.sh http://localhost:3000/...` 清零，并按 `ship-polish` 自检——桌面和手机截图打分，平均 ≥ 80（核心页面 ≥ 90）、没有单项 ≤ 6 才推预览，记录写进 `docs/design-review.md`。
   - 让 Codex 审查代码差异（含视觉还原和状态完整性），自己再按 gstack `/review` 的清单自查一遍。
   - 推送到 GitHub，Vercel 自动生成预览链接。预览链接要登录才能看（模块 1 就把部署保护设成「全部部署」，没上线的页面不对外），AI 用本机 Vercel 登录换的短期令牌进去测。
 - **学员做**：在手机或电脑上打开预览链接，按验收标准点一遍，也看顺不顺眼。✋④ 通过，或者说哪里不对（不好看、太 AI 也算不对）。
 - **产出**：代码；`main` 上新增一条提交；`.ship/progress.md` 更新。
 - **通关标准**：所有模块验收通过，`main` 上每个模块对应一条提交；每个模块视觉自检 ≥ 80 分、核心页面 ≥ 90 分。
 - **出错时**：先复现问题，再定位根因，最后修复并补上回归测试。连续修 2 次还没好，就停下来写交接、开新窗口，换个思路处理。
-- **工具**：`ship-build`、`ship-polish`、`ship-motion`、agent-browser、Codex 审查、Chrome 开发者工具（复杂问题用 Chrome DevTools MCP）。
+- **工具**：`ship-build`、`ship-ui`、`ship-polish`、`ship-motion`、agent-browser、Codex 审查、Chrome 开发者工具（复杂问题用 Chrome DevTools MCP）。
 
 ### 第 5 关 · 验得住（测试与安全）
 
@@ -311,7 +328,7 @@ flowchart LR
   - **全量回归**：用 agent-browser 按 PRD 的用户故事把主流程全跑一遍，桌面和手机两个尺寸都跑，每步截图。
   - **极端数据**：超长名字、空列表、网络很慢、重复点击。
   - **安全清单**：逐条检查 2.4 的六条底线。第二章测匿名越权、前端产物无 secret key，并确认提交接口拒绝超长、格式错误和高频重复提交。有登录才做双账号测试。
-  - **视觉与交互验收**：调用 `ship-polish` 对全部 P0 页面做完整评审（桌面 + 手机、含空/错/加载状态），10 项分数写进 `docs/test-report.md`；平均 ≥ 80、核心页面 ≥ 90、无单项 ≤ 6 才算通过，对照反 AI 味清单逐条排雷，动效检查减少动态降级。
+  - **视觉与交互验收**：每个 P0 页面跑 `design-check.sh`，核心页面跑 `impeccable audit`；再调用 `ship-polish` 对全部 P0 页面做完整评审（桌面 + 手机、含空/错/加载状态），10 项分数写进 `docs/test-report.md`；平均 ≥ 80、核心页面 ≥ 90、无单项 ≤ 6 才算通过，对照反 AI 味清单逐条排雷，动效检查减少动态降级。
   - **性能和体验**：首页加载时间、图片是否压缩、页面有没有跳动。
 - **学员做**：看测试报告摘要；可以拉一两个朋友试用。
 - **产出**：`docs/test-report.md`（截图、问题清单、修复情况）。
@@ -377,10 +394,12 @@ flowchart LR
 | 深度调研、长文档 | Gemini | 1、3 | |
 | 视频、音频 | Grok Imagine | 素材、产品功能 | 必须先样后批，按秒计费 |
 | 产品内的语音合成与识别（TTS / ASR） | 第 3 关按需求选型 | 产品功能 | 密钥只放在服务端 |
-| 品味访谈与风格样张 | `ship-style` | 2 | 2–3 个方向，高完成度样张 |
+| 品味访谈与风格样张 | `ship-style` | 2 | 品牌参照 + 2–3 个方向，高完成度样张 |
 | 视觉规范与高保真原型 | `ship-design` | 2 | 设计规范 + 可点击原型 |
-| 视觉打磨与评分 | `ship-polish` | 2、4、5 | 100 分制，80 及格、90 目标 |
-| 交互手感与动效 | `ship-motion` | 2、4 | 默认 L1/L2，少依赖 |
+| 零件与交互 | `ship-ui` | 2、4 | shadcn/ui + 0–2 个亮点零件，五种状态，高光时刻 |
+| 视觉打磨与评分 | `ship-polish` | 2、4、5 | 检测器清零 + 100 分制，80 及格、90 目标 |
+| 设计指令与 AI 味检测 | impeccable（项目级安装） | 2、4、5 | critique / audit / polish / bolder 等 24 个指令，改完自动检测 |
+| 交互手感与动效 | `ship-motion` + Emil 的 animate / review-animations | 2、4 | 默认 L1/L2，少依赖 |
 | 设计稿 | Figma 官方 MCP（可写入画布） | 2 | 官方插件自带 Skill |
 | 页面测试与自动化 | agent-browser | 4、5、6 | 回归测试、截图证据 |
 | 调试 | Chrome 开发者工具 / Chrome DevTools MCP | 4 | |
@@ -396,7 +415,7 @@ flowchart LR
 |---|---|
 | 「我想做一个 ××」 | 新建项目，从第 0 关体检开始，然后进入第 1 关 |
 | 「继续」 | 读进度，核对实际状态，说明现在在哪一步，接着做 |
-| 「这里不对 / 不好看 / 太 AI」 | 问清具体哪里不对，用 `ship-polish` 找原因并修，记进 `.ship/progress.md` 决策记录和 `docs/design.md` 禁止项，回到对应的关卡修改 |
+| 「这里不对 / 不好看 / 太 AI」 | 问清具体哪里不对，用 `ship-polish` 找原因并修，记进 `.ship/progress.md` 决策记录和 `DESIGN.md` 禁止项，回到对应的关卡修改 |
 | 「加个功能」 | 先回第 1 关补 PRD，再到第 3 关加模块，不直接写代码 |
 | 「网站打不开了」 | 按 runbook 排查 |
 | 「回到昨天那版」 | 在 Fork 里找到那条提交，解释回退会影响什么，✋确认后回退 |

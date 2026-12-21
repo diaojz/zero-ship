@@ -14,6 +14,12 @@
 - 一关一窗；每关的产出写进文件，不只留在聊天里。
 - 说「完成了」必须附证据：截图（桌面和手机）、测试结果、线上回查、提交编号。拿不出就说「未验证」。
 
+## 设计
+
+- 设计规范正本是根目录 `DESIGN.md`，需求的设计用摘要是 `PRODUCT.md`；颜色、字体、圆角、间距只用 `DESIGN.md` 里的值。
+- 项目里装了设计工具（impeccable、emil 动效等，清单见 `skills-lock.json`）；缺了就执行 Zero Ship 的 `ship-setup/scripts/design-tools.sh` 补装。改完界面，impeccable 的钩子会提示「AI 味」问题，当场修掉。
+- 给学员看任何界面之前，先过 `ship-polish`：检测器清零、平均 ≥ 80，核心页面 ≥ 90。
+
 ## Git
 
 - `main` 永远能跑；每个功能开 `feat/<功能名>`，验收后 squash 合并成一条提交（细则见 standards/git.md）。
