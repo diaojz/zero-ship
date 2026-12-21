@@ -1,6 +1,6 @@
 ---
 name: zero-ship
-description: Zero Ship 总入口。学员说「我想做一个 ××」「新建项目」「继续」「现在到哪了」「看进度」「更新 Zero Ship」时使用：新建项目、读进度接着做、更新 Zero Ship、维护 .ship/progress.md。也是每个新窗口开工的第一步。
+description: Zero Ship 总入口（不是 Claude Code 内置的 ship / ship-local）。学员说「我想做一个 ××」「新建项目」「继续」「现在到哪了」「看进度」「更新 Zero Ship」时使用：新建项目、读进度接着做、更新 Zero Ship、维护 .ship/progress.md。也是每个新窗口开工的第一步。
 ---
 
 # zero-ship · 总入口
