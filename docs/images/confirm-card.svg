@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="title desc" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">确认卡长什么样</title>
+  <desc id="desc">AI 在第 2 关结束时发来设计确认卡，给出推荐选项 A 和选项 B，你回复 A，AI 复述后继续。</desc>
+  <rect x="0.5" y="0.5" width="959" height="579" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115">确认卡长什么样</text>
+  <text x="32" y="76" font-size="15" fill="#5b6170">以第 2 关「设计确认」为例：AI 停下来，你回一个字母，它才继续</text>
+
+  <!-- AI 头像 -->
+  <circle cx="58" cy="128" r="20" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="58" y="133" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">AI</text>
+
+  <!-- 确认卡 -->
+  <rect x="92" y="104" width="560" height="324" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M106 104H638a14 14 0 0 1 14 14V148H92V118a14 14 0 0 1 14-14Z" fill="#eff6ff"/>
+  <path d="M92 148H652" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="114" y="133" font-size="17" font-weight="700" fill="#0f1115">✋ 确认卡 · 第 2 关 · 设计确认</text>
+
+  <text x="114" y="180" font-size="15" font-weight="700" fill="#0f1115">做了什么</text>
+  <text x="200" y="180" font-size="15" fill="#0f1115">按你选的「简约蓝白」做好了原型，共 4 页</text>
+  <text x="114" y="212" font-size="15" font-weight="700" fill="#0f1115">请你看</text>
+  <text x="200" y="212" font-size="15" fill="#2563eb" text-decoration="underline">打开原型</text>
+  <text x="270" y="212" font-size="15" fill="#5b6170">（建议在手机上也打开一次）</text>
+
+  <text x="114" y="252" font-size="15" font-weight="700" fill="#0f1115">需要你决定</text>
+  <rect x="114" y="266" width="516" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="132" y="294" font-size="15" font-weight="700" fill="#2563eb">A</text>
+  <text x="154" y="294" font-size="15" fill="#0f1115">样子就定这样</text>
+  <rect x="258" y="279" width="44" height="20" rx="10" fill="#2563eb"/>
+  <text x="280" y="293" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">推荐</text>
+  <text x="312" y="294" font-size="14" fill="#5b6170">后面再改样子，比现在改麻烦得多</text>
+  <rect x="114" y="320" width="516" height="44" rx="10" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="132" y="348" font-size="15" font-weight="700" fill="#5b6170">B</text>
+  <text x="154" y="348" font-size="15" fill="#0f1115">要改：说哪一页、哪里不喜欢</text>
+
+  <text x="114" y="404" font-size="15" font-weight="700" fill="#0f1115">不决定的话</text>
+  <text x="208" y="404" font-size="15" fill="#5b6170">第 3 关没法排开发计划</text>
+
+  <!-- 你的回复 -->
+  <rect x="778" y="440" width="96" height="44" rx="14" fill="#2563eb"/>
+  <text x="826" y="469" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+  <circle cx="902" cy="462" r="20" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="902" y="467" font-size="13" font-weight="700" fill="#0f1115" text-anchor="middle">你</text>
+  <text x="764" y="467" font-size="13" fill="#5b6170" text-anchor="end">回一个字母，或直接说想法</text>
+
+  <!-- AI 复述 -->
+  <circle cx="58" cy="526" r="20" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+  <text x="58" y="531" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">AI</text>
+  <rect x="92" y="504" width="560" height="44" rx="12" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="114" y="532" font-size="15" fill="#0f1115">好，按 A：设计定稿，已存档。请开一个新会话，说「继续」。</text>
+</svg>
