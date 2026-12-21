@@ -22,7 +22,7 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 ## 第二步：写完整设计规范
 
-学员选定后，按 `design-template.md`（本 Skill 目录下）写 `docs/design.md`。它不是只有几张色卡，必须包含：
+学员选定后，按 `design-template.md`（本 Skill 目录下）写 `docs/design.md`。字体音阶和中文配对参考 `.agents/design-kit/huashu-design/references/typography.md`，落地页结构和 UX 细则可查 `.agents/design-kit/ui-ux-pro-max` 的 `references/pro-rules.md`、`data/ux-guidelines.csv`。它不是只有几张色卡，必须包含：
 
 - 色板与用途、正文/背景对比度（用 `ship-polish/scripts/check-contrast.mjs` 验证）；
 - 字体与字号层级（中文标题/正文字体、大小、字重、行高、行长）；
@@ -54,7 +54,7 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 1. 用 agent-browser 按桌面 1440×900、手机 390×844 截每个 P0 页面和关键状态，**自己看图**。
 2. 按 100 分制打分，写进 `docs/design-review.md`；总分 ≥ 80 且没有单项 ≤ 6 才能给学员看，核心页面冲到 ≥ 90。
-3. 对照 `ship-polish/references/anti-ai-slop.md` 排雷，修完重新截图复核。
+3. 对照 `ship-polish/references/anti-ai-slop.md` 和 `.agents/design-kit/unslop/references/signs.md` 排雷，用 `.agents/design-kit/hallmark/scripts/sloplint.mjs` 扫一遍 HTML 原型，修完重新截图复核。
 4. 截图存到 `prototype/_shots/`；控制台有报错、文字溢出、按钮点不到的，修完再给学员看。
 
 ## 第五步：给学员看

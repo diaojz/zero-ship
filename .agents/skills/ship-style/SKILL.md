@@ -9,6 +9,15 @@ description: Zero Ship 设计辅助 Skill：把学员说不清的「想要的感
 
 开工先读 `docs/prd.md`（用户是谁、页面放什么、要放哪些内容）、`my/style-library/`（学员收藏过的风格）、`assets/_refs/`（学员给的参考）。
 
+Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自动注册成全局 Skill，由这个 Skill 按需读取）：
+
+- `design-kit/ui-ux-pro-max`（166k 星，MIT）：`python3 <路径>/scripts/search.py "<产品类型 行业 关键词>" --design-system -p "<产品名>"` 生成风格/配色/字体/落地页建议；也能 `--domain style|color|typography|landing|ux` 单项查。
+- `design-kit/huashu-design/references`（32k 星，MIT）：`design-styles.md`（92 种风格与还原度）、`directions.md`（三方向怎么拉开）、`typography.md`（字号音阶与中西文配对）、`content-guidelines.md`（中文文案）。
+- `design-kit/taste-skill/references`（131k 星，MIT）：`writing.md`、`copy-tells.md`、`layouts.md`、`photos.md`、`type-elements.md`、`grounds.md`。
+- `design-kit/hallmark/references`（71k 星，MIT）：`gates.md` 的 Floor 硬底线、`craft.md`、`imagery.md`。
+
+先把 `<路径>` 换成 Zero Ship 仓库里 `.agents/design-kit/...` 的真实路径（在学员项目里可以用 `$ZS` 定位）。这些资料是弹药和下限，**不是照抄的配方**：色值要按业务重新推导，命中「已被用烂」的套路就换掉。
+
 ## 第一步：看懂学员的品味
 
 不要一上来问「你喜欢什么颜色」。按 `references/taste-interview.md` 做三件事：
@@ -21,7 +30,7 @@ description: Zero Ship 设计辅助 Skill：把学员说不清的「想要的感
 
 ## 第二步：定 2 到 3 个真正不同的方向
 
-从 `references/style-seeds.md` 的风格种子出发，结合 PRD 的用户、场景、行业和学员的参考，定 **2 到 3 个**（不超过 3 个）方向。每个方向写清：
+从 `references/style-seeds.md` 的 10 个风格种子出发，再用上面 `ui-ux-pro-max` 的 `--design-system` 搜索、`huashu-design/references/design-styles.md` 和 `directions.md` 扩展候选池，结合 PRD 的用户、场景、行业和学员的参考，定 **2 到 3 个**（不超过 3 个）方向。方向之间要在气质上有意拉开（大胆 / 中性 / 安静至少占两档），每个方向写清：
 
 - 方向名（好记的中文，如「晨雾留白」「暖纸手作」）和一句话气质；
 - 适合谁、什么情况下推荐它；
@@ -77,3 +86,4 @@ description: Zero Ship 设计辅助 Skill：把学员说不清的「想要的感
 参考文档：
 - `references/taste-interview.md`：品味访谈问题、模糊词翻译表、参考图拆解方法
 - `references/style-seeds.md`：10 个可直接改用的视觉方向种子
+- `.agents/design-kit/`：六个高星开源设计库（各目录 `SOURCE.md` 写明来源、星标、许可与用法）

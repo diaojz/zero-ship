@@ -10,6 +10,7 @@
 
 - 第 2 关视觉升级：先聊清你的喜好，出 2–3 张接近成品的高完成度风格样张让你挑，再写完整设计规范和可点击原型。
 - 新增三个设计 Skill：`ship-style`（品味访谈、10 个风格种子、样张与对比页）、`ship-polish`（100 分制视觉验收，80 分及格、核心页面冲 90）、`ship-motion`（交互手感与动效，默认 L1/L2）。
+- 内置六个高星开源设计资料库：ui-ux-pro-max（166k 星）、taste-skill（132k）、hallmark（72k）、Vercel web-design-guidelines（36k）、花叔Design（33k）、unslop（32k），AI 做风格、写作、排版、动效和反 AI 味检查时直接调用。
 - 每个模块和上线前都要过视觉验收：反「AI 味」清单、组件状态、对比度、手机端和减少动态逐项检查，记录在 `docs/design-review.md`。
 
 ### 改进

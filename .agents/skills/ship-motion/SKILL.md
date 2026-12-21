@@ -92,3 +92,5 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 - [ ] 没有每个区块都在动的喧闹感
 
 代码片段和可直接复用的例子见 `references/motion-patterns.md`。
+
+需要更多做法时翻 `.agents/design-kit/taste-skill/references/motion.md`、`interactions.md`，`.agents/design-kit/hallmark/references/microinteractions.md`，以及 `.agents/design-kit/unslop/references/tokens.md` 里的动效数值；`.agents/design-kit/huashu-design/references/animation-best-practices.md`、`animation-pitfalls.md` 有动画常见坑。别整包照抄重特效，先满足默认 L1/L2。
