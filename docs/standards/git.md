@@ -13,7 +13,7 @@
 
 - 提交说明用中文，动词开头，说清改了什么，30 字以内：`新增预约提交表单`、`修复手机上按钮被遮挡`、`更新进度：第 1 关完成`。
 - 在 feat 分支上可以随时提交存档，说明可以简单些；合回 `main` 时会压成一条。
-- 每次提交都会经过 `.ship/hooks/pre-commit`。换电脑后如果检查没生效，执行 `git config core.hooksPath .ship/hooks`（`ship` Skill「继续」时会自动检查）。
+- 每次提交都会经过 `.ship/hooks/pre-commit`。换电脑后如果检查没生效，执行 `git config core.hooksPath .ship/hooks`（`zero-ship` Skill「继续」时会自动检查）。
 
 ## 三、一个功能的完整流程
 

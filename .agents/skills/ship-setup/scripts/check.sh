@@ -55,7 +55,7 @@ ais=$(installed_ais)
 if [ -n "$ais" ]; then row ok "主力 AI" "检测到：$ais" 1; else row no "主力 AI" "Claude Code、Codex、Gemini CLI 至少装一个" 1; fi
 for ai in $ais; do
   sd=$(ai_skill_dir "$ai"); rf=$(ai_rules_file "$ai"); zs_ok=1
-  for s in ship ship-setup; do [ -e "$sd/$s/SKILL.md" ] || zs_ok=0; done
+  for s in zero-ship ship-setup; do [ -e "$sd/$s/SKILL.md" ] || zs_ok=0; done
   if [ $zs_ok = 1 ]; then row ok "关卡 Skill（$ai）" "已链接到 ${sd/#$HOME/~}" 1; else row no "关卡 Skill（$ai）" "未链接：link-skills.sh" 1; fi
   if grep -q 'zero-ship:begin' "$rf" 2>/dev/null; then row ok "全局规则（$ai）" "已写入 ${rf/#$HOME/~}" 1; else row no "全局规则（$ai）" "未写入：write-global-rules.sh" 1; fi
 done
