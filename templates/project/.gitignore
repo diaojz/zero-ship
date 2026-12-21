@@ -24,6 +24,8 @@ playwright-report/
 .ship/shots/
 .ship/design-check/
 .ship/lighthouse/
+# dembrandt 量参考网站时的原始输出（挪进 assets/_refs/ 的才入库）
+output/
 
 # 部署工具的本机配置
 .vercel

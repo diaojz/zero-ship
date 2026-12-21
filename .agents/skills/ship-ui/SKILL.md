@@ -16,6 +16,8 @@ description: Zero Ship 设计辅助 Skill：给界面选好「零件」并把交
 | **基础零件**（必用） | [shadcn/ui](https://ui.shadcn.com)（131k 星，MIT）：按钮、输入框、下拉、弹窗、抽屉、提示、标签页、日期、表格、骨架屏 | 能用 shadcn 的控件**不手写**：它底层的无障碍组件已经处理好键盘、焦点、读屏和点遮罩关闭。装完必须按 `DESIGN.md` 改主题，默认黑白皮肤本身就是另一种「模板脸」 |
 | **亮点零件**（0–2 个） | [Magic UI](https://magicui.design)（24k 星，MIT）、[React Bits](https://reactbits.dev)（55k 星，MIT + Commons Clause：可以用在自己的网站里，不能把组件本身拿去卖） | 只放在「高光时刻」：首屏标题、主图、提交成功。数量按动效档位：L1 最多 1 个且要克制，L2 最多 2 个，L3 先在 ✋③ 说明性能影响 |
 | **图标** | [Lucide](https://lucide.dev)（shadcn 默认，ISC） | 全站一套线性图标，不用 emoji 当功能图标 |
+| **更多现成组件**（按需） | [21st.dev](https://21st.dev)：社区上传的 React / Tailwind 组件市场（上万个，同样用 shadcn 命令装） | 上面两家没有合适的再来这里找；**逐个看许可**（作者各自声明），没写许可的不用 |
+| **沉浸体验**（只在 L3） | [GSAP](https://gsap.com)（2025-04-30 起连全部插件免费、可商用）+ 官方 Skill（`design-tools.sh --wow` 安装） | 滚动叙事、大段时间线编排才用；L1 / L2 用 CSS 和 shadcn 自带过渡就够 |
 
 安装都走同一条 shadcn 命令（在 `app/` 里执行）：
 
@@ -23,11 +25,16 @@ description: Zero Ship 设计辅助 Skill：给界面选好「零件」并把交
 npx shadcn@latest add button dialog select sonner           # 基础零件
 npx shadcn@latest add "https://magicui.design/r/shimmer-button.json"   # Magic UI
 npx shadcn@latest add @react-bits/SplitText-TS-TW           # React Bits（TS + Tailwind 版本）
+npx shadcn@latest add "https://21st.dev/r/<作者>/<组件名>"   # 21st.dev（组件页点「Code」复制地址；多个组件一个一个装，别并行）
 ```
 
 网页项目建好后执行一次 `bash $ZS/.agents/skills/ship-setup/scripts/design-tools.sh --react`，装上 shadcn 和 Magic UI 的官方 Skill（它们知道每个组件怎么选、怎么装、常见坑）。挑亮点零件时先在它们的官网看实际效果，把选中的组件名和理由写进 `docs/specs/<模块>.md`。
 
 HTML 原型阶段（第 2 关）不装库：按 shadcn 的组件名和结构手写同样的零件（`.btn`、`.dialog`、`.select`），第 4 关就能一一对应换成真组件；亮点效果在原型里用 CSS 做近似版，标注「第 4 关换成 Magic UI 的 ××」。
+
+### 「哇」的那一屏（L3，可选，要花钱）
+
+学员想要 Apple 产品页那种「一滚动镜头就穿进场景」的首屏时，可以用 [scroll-world](https://github.com/oso95/scroll-world)（MIT）：它先采访、再用生图和图生视频模型做出每一幕，最后接上滚动播放引擎。**它要付费的出图出视频账号**，N 个场景大约要 N 张图 + 2N−1 段视频（手机版再翻倍）。用之前按 `docs/standards/confirm-card.md` 发「花钱」确认卡，写清预计条数和费用上限；按 `ship-media` 先做 1 个场景的样，学员点头再批量。只放在首屏这一处，其他区块保持安静。
 
 ## 二、每个页面都要设计的五种状态
 

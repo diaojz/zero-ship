@@ -8,6 +8,11 @@
 
 ### 新增
 
+- **贴个网址就能定风格**：喜欢哪个网站，把网址发给 AI，它用 dembrandt 量出那个网站的配色、字体、间距和动效，当参照做样张；颜色圆角想自己调，打开 tweakcn 拖滑块，调好导出给 AI。
+- **中文字体指南**（`ship-design/references/cn-fonts.md`）：按感觉选字（思源黑体 / 思源宋体 / 霞鹜文楷），用 `next/font` 构建时下载、按需加载，国内也不会卡在 Google 上。
+- **DESIGN.md 自动校验和导出**：`design-check.sh` 多了第三个检查（Google 的 design.md lint，查格式和对比度）；第 4 关用 `design.md export` 把规范直接转成 Tailwind 主题。
+- 建项目时多装两个前端工程 Skill（addyosmani 的 frontend-ui-engineering、accessibility-engineering，126k 星）；想要滚动叙事这类沉浸效果时，`design-tools.sh --wow` 装 GSAP 官方 Skill。`ship-ui` 新增 21st.dev 组件市场，以及需要付费、要先确认的 scroll-world「哇」首屏。
+- 第 2 关可选：用 Claude Design（Claude Pro 及以上）或 Google Stitch（免费）一次多出几版草稿，挑中再做正式样张。
 - **设计七步**：说感觉 → 找参照 → 看样张 → 定规范 → 用好零件 → 调手感 → 挑毛病，再加「记口味」。每一步都有专门的 Skill 和上游开源工具，写进 workflow 1.8。
 - **134 个真实品牌的设计规范**（awesome-design-md，143k 星）：说不清想要什么感觉时，AI 截几个品牌官网给你挑，选中的直接当参照。
 - **建项目时自动装设计工具**（`design-tools.sh`，用上游官方安装器）：impeccable（129k 星，24 个设计指令 + AI 味检测器 + 改完界面自动检查）、Emil Kowalski 的 6 个设计工程 Skill（67k 星）、make-interfaces-feel-better。网页项目再加 shadcn、Magic UI 的官方 Skill。老项目对 AI 说「装设计工具」即可补装。

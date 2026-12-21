@@ -84,7 +84,7 @@ Playwright 用本 Skill 目录下的 `playwright-fixtures.ts`（复制到 `app/t
 
 **模块 1「骨架与部署」的特殊步骤**（只做一次）：
 
-- 建项目：`npx create-next-app@latest app --yes`，确认 TypeScript、Tailwind CSS、ESLint、App Router 都在；`cd app && npx shadcn@latest init`（页面只有按钮和卡片时可以不装，见 tech-stack.md）；把 DESIGN.md 开头的设计令牌（颜色、字体、圆角、间距）写进全局样式；接着执行 `bash $ZS/.agents/skills/ship-setup/scripts/design-tools.sh --react`。第一章静态导出按 tech-stack.md 改 `next.config`。新版 Next.js 的写法以 `app/node_modules/next/dist/docs/` 为准，不凭记忆。
+- 建项目：`npx create-next-app@latest app --yes`，确认 TypeScript、Tailwind CSS、ESLint、App Router 都在；`cd app && npx shadcn@latest init`（页面只有按钮和卡片时可以不装，见 tech-stack.md）；把 DESIGN.md 开头的设计令牌（颜色、字体、圆角、间距）写进全局样式（`npx -y @google/design.md@latest export --format css-tailwind DESIGN.md` 直接生成 Tailwind v4 的 `@theme`，`--format css-vars` 生成 CSS 变量，贴进 `app/globals.css` 再按需微调；中文字体按 `ship-design/references/cn-fonts.md` 用 `next/font` 加载）；接着执行 `bash $ZS/.agents/skills/ship-setup/scripts/design-tools.sh --react`。第一章静态导出按 tech-stack.md 改 `next.config`。新版 Next.js 的写法以 `app/node_modules/next/dist/docs/` 为准，不凭记忆。
 - 装测试工具：`npm i -D @playwright/test && npx playwright install chromium`，写 `playwright.config.ts`：只用 chromium，桌面和手机（390×844）各一个项目；`baseURL` 读环境变量 `PLAYWRIGHT_BASE_URL`，没设置时用本地地址并由 `webServer` 启动 `npm run dev`，设置了就不启动本地服务（第 5 关用它直接测线上）。第一章静态导出改成测成品：`package.json` 加 `"pretest": "next build"`，`webServer` 用 `npx serve out` 起 `out/`（`npm i -D serve`），本地统一用 `npm test` 跑（它会先构建，不会测到旧页面）。
 - 连 Vercel（AI 用命令行做，学员不用去网页点），**顺序不能反**：
   1. 在项目根目录 `npx vercel@latest link --yes --project <项目名>` 建项目（这时还没连 Git，不会部署）。`vercel link` 会在根目录生成 `.env.local`（Vercel 的临时令牌），模板的 `.gitignore` 已经忽略，删掉即可。
