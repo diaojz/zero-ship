@@ -122,7 +122,7 @@ zero-ship/
 │   ├── roadmap.md         ← 本仓库的建设进度
 │   ├── images/            ← README 配图
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全
-├── .agents/skills/        ← 关卡 Skill：ship（总入口）、ship-setup（第 0 关）… ship-learn（第 8 关）、ship-media（先样后批）
+├── .agents/skills/        ← 关卡 Skill：zero-ship（总入口）、ship-setup（第 0 关）… ship-learn（第 8 关）、ship-media（先样后批）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考库：程序员视角工作流、案例
 └── my/                    ← 你自己的经验库。更新本仓库时不会被覆盖
