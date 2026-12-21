@@ -51,7 +51,7 @@ mkdir -p "$ZS/.ship" && bash "$S/check.sh" | tee "$ZS/.ship/env-check.md"
 
 **账号**：GitHub、Vercel 现在就要（第一章就会用到）；Vercel 注册时选「Continue with GitHub」，省一个密码。Supabase 到第二章、Cloudflare 到第 6 关买域名时再注册，用到时再带学员办，现在不催。
 
-**安装出错**：先看报错原文，查当下的解决办法再动手；同一个问题试 2 次还不行，停下来把报错原文和已试过的办法写进 `$ZS/.ship/env-check.md` 末尾，告诉学员卡在哪。不要为了绕过问题去改系统设置、关安全选项或用 `sudo` 强装。
+**安装出错**：先看报错原文，查当下的解决办法再动手；同一个问题试 2 次还不行，停下来把报错原文和已试过的办法写进 `$ZS/.ship/env-check.md` 末尾，告诉学员卡在哪，并建议到 Zero Ship 仓库的 Issues 选「卡住求助」（把报错原文和试过的办法整理好、去掉个人信息给学员看，学员同意后才用 `gh issue create` 提交，这是对外动作）。不要为了绕过问题去改系统设置、关安全选项或用 `sudo` 强装。
 
 ## 第三步：Hello 演练（通关标准）
 
@@ -64,7 +64,7 @@ git init -q -b main && git add -A && git commit -q -m "Hello 页面"
 gh repo create ship-hello --private --source . --push
 npx vercel@latest login          # 放到后台运行：它会打印一个授权链接，发给学员点「授权」，学员点完它自动结束
 npx vercel@latest deploy --prod --yes
-curl -s -o /dev/null -w '%{http_code}\n' <返回的网址>   # 要看到 200（不用 curl -sI，开了代理时会看到代理的 200）
+curl -s -o /dev/null -w '%{http_code}\n' <返回的网址>   # 要看到 200（不用 curl -sI：网络请求经过中转时，第一行可能是中转返回的 200）
 ```
 
 再用 agent-browser 打开这个网址截一张图给学员看。演练项目留着当练习，不要删（删除是红线动作）；`.vercel` 文件夹不入库：部署前先在 `.gitignore` 写一行 `.vercel`（不带斜杠，否则 Vercel 认不出，会自己再追加一行，让工作区多出一处没提交的改动）。

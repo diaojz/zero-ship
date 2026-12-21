@@ -20,10 +20,11 @@
 
 | 项目类型 | 方案 | 建项目命令 |
 |---|---|---|
-| 展示页 / 落地页（第一章） | Next.js 静态导出 + Vercel，不要数据库 | `npx create-next-app@latest app --yes`，然后在 `next.config` 里设 `output: "export"` |
-| 带登录和数据的工具（第二章） | Next.js + Supabase + Vercel | 同上，不设静态导出；`npm i @supabase/supabase-js @supabase/ssr` |
+| 展示页 / 落地页（第一章） | Next.js 静态导出 + Vercel，不要数据库 | `npx create-next-app@latest app --yes`，然后在 `next.config` 里设 `output: "export"`，并检查脚手架生成的 `next.config`：有 `cacheComponents`、`partialPrefetching` 就删掉（静态导出不支持；2026-12 的脚手架默认会写上），最后以 `npm run build` 成功、产物在 `out/` 为准；`npm start`（next start）在静态导出下不能用，改成 `serve out` |
+| 只收集数据（第二章） | Next.js + Supabase + Vercel | 用 Next.js 服务端校验并写入，安装 `@supabase/supabase-js`，启用服务端运行 |
+| 带登录的应用（第三章） | Next.js + Supabase Auth + Vercel | 需要账号时才加登录，按需使用 `@supabase/ssr` |
 | 手机 App | Expo + Supabase；需要管理后台时再加 Next.js | `npx create-expo-app@latest mobile` |
-| AI 功能（对话、生图、语音） | 在第二章方案上，由服务端调用模型 API | 密钥只放服务端，接口必须登录才能调用并限制频率（见 security.md 第四节） |
+| AI 功能（对话、生图、语音） | 按需选用上述方案，由服务端调用模型 API | 密钥只放服务端，接口必须登录才能调用并限制频率（见 security.md 第四节） |
 
 `create-next-app --yes` 的默认选项是 TypeScript、Tailwind CSS、ESLint、App Router。建完先确认这几项都在；组件库用 shadcn/ui（`npx shadcn@latest init`）。
 
