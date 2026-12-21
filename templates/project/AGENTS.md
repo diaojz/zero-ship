@@ -4,7 +4,7 @@
 
 ## 每次开工
 
-1. 调用 `zero-ship` Skill 的「继续」：读 `.ship/progress.md`，核对 `git status` 和最近的提交，用三行话说清现在在哪、下一步做什么。
+1. 调用 `zero-ship` Skill 的「继续」（不要调用 Claude Code 内置的 `ship` / `ship-local`）：读 `.ship/progress.md`，核对 `git status` 和最近的提交，用三行话说清现在在哪、下一步做什么。
 2. Zero Ship 的 `my/rules.md` 存在就先读，那是学员的个人规则。
 
 ## 和学员协作
