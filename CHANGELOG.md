@@ -14,7 +14,7 @@
 
 - README 的「确认卡」和「经验循环」两张插画换成信息图，直接写出确认卡长什么样、经验怎么回到下一个项目。
 - 全文统一说「开新会话」，不再混用「新窗口」。
-- 新增版本管理：本文件、版本号规则、发版流程（[docs/maintaining.md](docs/maintaining.md)）；推送版本标签后自动生成 GitHub Release。
+- 新增版本管理：更新记录（[CHANGELOG.md](CHANGELOG.md)）、版本号规则、发版流程（[docs/maintaining.md](docs/maintaining.md)）；推送版本标签后自动生成 GitHub Release。
 - 「更新 Zero Ship」时先告诉你从哪个版本升到哪个版本、这次变了什么，再动手更新。
 - 反馈页的「卡住求助」「改进建议」会自动打上标签，方便维护者分类跟进。
 

@@ -21,6 +21,8 @@ jobs:
             /^## / { if (found) exit; if (index($0, "## " tag " ") == 1 || $0 == "## " tag) { found = 1; next } }
             found { print }
           ' CHANGELOG.md > notes.md
+          # 相对链接在 Release 页面打不开，换成指向这个版本文件的完整链接
+          sed -i -E "s#\]\((\.\./)?([^):#][^):]*)\)#](https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/\2)#g" notes.md
           if [ ! -s notes.md ]; then
             echo "CHANGELOG.md 里没有找到「## ${tag}」这一节，先补上再打标签。" >&2
             exit 1
