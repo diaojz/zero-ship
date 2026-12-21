@@ -1,6 +1,6 @@
 # Zero Ship · 从零上线
 
-[在线介绍页](https://ship.diaoye.org) · [快速开始](#快速开始) · [常见问题](#常见问题) · [完整流程](docs/workflow.md) · [实战案例](playbook/cases/zero-ship-site.md) · [建设路线](docs/roadmap.md)
+[在线介绍页](https://ship.diaoye.org) · [快速开始](#快速开始) · [常见问题](#常见问题) · [完整流程](docs/workflow.md) · [实战案例](playbook/cases/zero-ship-site.md) · [建设路线](docs/roadmap.md) · [更新记录](CHANGELOG.md)
 
 ![一个想法沿着关卡走到上线](docs/images/hero.webp)
 
@@ -93,7 +93,7 @@ Zero Ship 是一套写给 AI 的**产品开发手册**，带零基础的你把�
 | 「加个功能」 | 先补需求和计划，再动手，不直接写代码 |
 | 「回到昨天那版」 | 说明回退会影响什么，你确认后回退 |
 | 「网站打不开了」 | 按运维手册排查 |
-| 「更新 Zero Ship」 | 拉取最新版本，不动你的 `my/` |
+| 「更新 Zero Ship」 | 告诉你这次更新了什么，再拉取最新版本，不动你的 `my/` |
 
 ### 卡住了怎么办
 
@@ -210,12 +210,14 @@ Zero Ship 把规矩放在 AI 每次都读得到的地方，把进度写进文件
 ```
 zero-ship/
 ├── README.md              ← 你正在看的这份
+├── CHANGELOG.md           ← 更新记录：每一版改了什么
 ├── AGENTS.md              ← 给 AI 看的总规则（正本）
 ├── CLAUDE.md / GEMINI.md  ← 只指向 AGENTS.md，不单独维护
 ├── docs/
 │   ├── workflow.md        ← 标准开发流程：每一关的细则（核心文档）
 │   ├── research.md        ← 调研依据：为什么这样设计，参考了谁
 │   ├── roadmap.md         ← 本仓库的建设进度
+│   ├── maintaining.md     ← 维护与发版：反馈怎么处理、版本号怎么定
 │   ├── images/            ← README 配图与流程图
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全、国内上线
 ├── .agents/skills/        ← 所有 Skill（开放标准路径，多个 AI 读同一份；.claude/skills 链接到这里）
@@ -242,12 +244,12 @@ zero-ship/
 ![经验循环：做项目，第 8 关存进 my/，下个项目 AI 先读 my/ 再开工](docs/images/flywheel.svg)
 
 - **沉淀经验**：每个项目做完，第 8 关会把踩过的坑和好用的做法存进 `my/`，下一个项目直接用上。
-- **更新流程**：对 AI 说「更新 Zero Ship」，AI 会拉取最新版本；你在 `my/` 里沉淀的内容不会被覆盖。
+- **更新流程**：Zero Ship 会根据大家的反馈持续更新，每一版改了什么都记在 [CHANGELOG.md](CHANGELOG.md)。对 AI 说「更新 Zero Ship」，它会先告诉你从哪个版本升到哪个版本、有什么变化，再拉取最新版本；你在 `my/` 里沉淀的内容不会被覆盖。
 
 ### 参与改进
 
 - 流程问题、卡点、好用的做法，欢迎到[问题反馈页](https://github.com/diaojz/zero-ship/issues/new/choose)提。
-- 想直接改：先改 `docs/workflow.md`（流程正本），再同步对应 Skill 和 README；分支与提交规范见 [docs/standards/git.md](docs/standards/git.md)。
+- 想直接改：先改 `docs/workflow.md`（流程正本），再同步对应 Skill 和 README，并在 [CHANGELOG.md](CHANGELOG.md) 的「未发布」里记一笔；版本号和发版流程见 [docs/maintaining.md](docs/maintaining.md)，分支与提交规范见 [docs/standards/git.md](docs/standards/git.md)。
 
 ---
 
