@@ -1,9 +1,9 @@
 ---
-name: ship
+name: zero-ship
 description: Zero Ship 总入口。学员说「我想做一个 ××」「新建项目」「继续」「现在到哪了」「看进度」「更新 Zero Ship」时使用：新建项目、读进度接着做、更新 Zero Ship、维护 .ship/progress.md。也是每个新窗口开工的第一步。
 ---
 
-# ship · 总入口
+# zero-ship · 总入口
 
 流程正本是 Zero Ship 仓库的 `docs/workflow.md`，规范在 `docs/standards/`。本 Skill 只负责「从哪开始、接着做什么、进度怎么记」。
 
@@ -34,7 +34,7 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
    - 第几章：第一次用 Zero Ship 推荐「第一章 新手村」（纯前端展示页）；想法要收集访客提交的信息（报名、留言、问卷）时推荐「第二章 进阶」；必须让用户登录、有账号体系的，推荐「第三章 毕业」，并提醒学员最好先做过前两章。
 3. **建骨架**：
    ```bash
-   bash "$ZS/.agents/skills/ship/scripts/new-project.sh" <项目名> "<一句话想法>" <1|2|3>
+   bash "$ZS/.agents/skills/zero-ship/scripts/new-project.sh" <项目名> "<一句话想法>" <1|2|3>
    ```
    脚本会复制 `templates/project/`、填好项目名、装上提交前检查（`.ship/hooks/pre-commit`）、在 `main` 上做第一个提交。
 4. **建 GitHub 仓库（私有）**：

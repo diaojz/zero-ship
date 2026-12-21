@@ -1,6 +1,6 @@
 # 目录结构
 
-总览见 workflow 2.1。新项目由 `ship` Skill 从 `templates/project/` 生成，本篇说明每个位置放什么。
+总览见 workflow 2.1。新项目由 `zero-ship` Skill 从 `templates/project/` 生成，本篇说明每个位置放什么。
 
 ## 一、根目录
 

@@ -8,7 +8,7 @@ description: Zero Ship 第 0 关「装备」：环境体检、安装工具和 Sk
 目标：工具、账号、Skill 一次配齐，之后不再因为环境问题卡住。细则见 `docs/workflow.md` 第三节「第 0 关」。
 
 ```bash
-ZS=$(bash <ship Skill 目录>/scripts/zs-home.sh)      # 在 Zero Ship 仓库里时就是当前目录
+ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)      # 在 Zero Ship 仓库里时就是当前目录
 S="$ZS/.agents/skills/ship-setup/scripts"
 ```
 

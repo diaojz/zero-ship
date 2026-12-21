@@ -3,7 +3,7 @@
 # 用 zero-ship:begin / end 标记包起来：重复执行只替换这一段，不动原有内容；文件是符号链接时写到它指向的文件。
 here=$(dirname "$0")
 . "$here/ais.sh"
-ZS=$(bash "$here/../../ship/scripts/zs-home.sh")
+ZS=$(bash "$here/../../zero-ship/scripts/zs-home.sh")
 rules="$ZS/templates/global/rules.md"
 B='<!-- zero-ship:begin -->'; E='<!-- zero-ship:end -->'
 ais=$(installed_ais)

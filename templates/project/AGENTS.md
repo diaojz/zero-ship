@@ -1,10 +1,10 @@
 # {{PROJECT}} · 项目规则（给 AI 看）
 
-本项目按 Zero Ship 流程开发。流程正本是 Zero Ship 仓库的 `docs/workflow.md`，技术规范在它的 `docs/standards/`；仓库位置用 `ship` Skill 里的 `zs-home.sh` 查。本文件只写本项目自己的约定，和流程冲突时以本文件为准，并在「决策记录」里写明原因。
+本项目按 Zero Ship 流程开发。流程正本是 Zero Ship 仓库的 `docs/workflow.md`，技术规范在它的 `docs/standards/`；仓库位置用 `zero-ship` Skill 里的 `zs-home.sh` 查。本文件只写本项目自己的约定，和流程冲突时以本文件为准，并在「决策记录」里写明原因。
 
 ## 每次开工
 
-1. 调用 `ship` Skill 的「继续」：读 `.ship/progress.md`，核对 `git status` 和最近的提交，用三行话说清现在在哪、下一步做什么。
+1. 调用 `zero-ship` Skill 的「继续」：读 `.ship/progress.md`，核对 `git status` 和最近的提交，用三行话说清现在在哪、下一步做什么。
 2. Zero Ship 的 `my/rules.md` 存在就先读，那是学员的个人规则。
 
 ## 和学员协作
