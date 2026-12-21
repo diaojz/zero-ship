@@ -4,7 +4,7 @@
 
 ![一个想法沿着关卡走到上线](docs/images/hero.webp)
 
-> 不会写代码，也能跟着 AI 把第一个项目做出来、发上线。你决定做什么、好不好用、什么时候发布；AI 负责写代码和测试，每一关都留下看得见、查得到的成果。
+> 不会写代码，也能跟着 AI 把第一个项目做出来、发上线。你决定做什么、好不好用、什么时候发布；AI 负责写代码和测试，每一关都留下看得见、查得到的成果。界面不好看、太像 AI 模板的页面不会交到你手上——每个交付物都先过视觉验收。
 
 | 适合谁 | 你需要准备 | 第一个练手项目 |
 |---|---|---|
@@ -28,7 +28,7 @@ Zero Ship 是一套写给 AI 的**产品开发手册**，带零基础的你把�
 |---|---|---|---|---|
 | 0&nbsp;装&#8288;备 | 把工具和账号配齐 | 检查环境、装工具、<br>写配置 | 注册账号、点授权 | 环境体检报告 |
 | 1&nbsp;想&#8288;清&#8288;楚 | 把一句话想法<br>变成需求文档 | 一题一题问你，写 PRD | 回答问题，✋确认需求 | `docs/prd.md` |
-| 2&nbsp;看&#8288;得&#8288;见 | 先看到样子再动工 | 找参考、出设计规范<br>和可点的原型 | 挑风格，✋确认设计 | `docs/design.md`、<br>原型 |
+| 2&nbsp;看&#8288;得&#8288;见 | 先看到喜欢的样子<br>再动工 | 访谈品味、出风格样张、<br>写设计规范、做高保真原型 | 挑风格，✋确认设计 | `docs/design.md`、<br>`design-review.md`、原型 |
 | 3&nbsp;拆&#8288;得&#8288;开 | 定技术方案，<br>拆成小模块 | 选型、画架构、<br>排开发计划、算费用 | 看「人话版」方案，<br>✋确认范围和费用 | `docs/plan.md` |
 | 4&nbsp;造&#8288;出&#8288;来 | 一个模块<br>一个模块地做 | 写代码、自测、<br>自查、提交 | 打开预览点一点，<br>✋逐个验收 | 代码 +<br>每个功能一个提交 |
 | 5&nbsp;验&#8288;得&#8288;住 | 全面测试<br>和安全检查 | 跑回归测试、<br>过安全清单 | 看报告 | 测试报告 |
@@ -178,7 +178,7 @@ Zero Ship 把规矩放在 AI 每次都读得到的地方，把进度写进文件
 
 ### 架构与调用流程
 
-**11 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再调用对应的关卡 Skill 干活；需要图片、视频或配音时，按需调用 `ship-media`。
+**14 个 Skill，各管一段**：`zero-ship` 总入口听懂你的话，再调用对应的关卡 Skill 干活；需要图片、视频或配音时，按需调用 `ship-media`；想把界面做到好看、顺手，用设计三件套 `ship-style`（找风格）、`ship-polish`（视觉打分与打磨）、`ship-motion`（交互与动效）。
 
 ![Skill 关系图：总入口连接 0 到 8 关，ship-media 按需调用](docs/images/skill-map.svg)
 
@@ -224,14 +224,18 @@ zero-ship/
 │   ├── zero-ship/         ← 总入口：新建项目、说「继续」接着做、更新 Zero Ship、维护进度
 │   ├── ship-setup/        ← 第 0 关 装备：环境体检、装工具、Hello 部署演练
 │   ├── ship-prd/          ← 第 1 关 想清楚：一问一答写成需求文档
-│   ├── ship-design/       ← 第 2 关 看得见：设计规范 + 可点的原型
+│   ├── ship-design/       ← 第 2 关 看得见：设计规范 + 高保真原型
+│   ├── ship-style/        ← 设计辅助：品味访谈、风格种子、高完成度样张
+│   ├── ship-polish/       ← 设计辅助：100 分制视觉验收与打磨（80 及格 / 90 目标）
+│   ├── ship-motion/       ← 设计辅助：交互手感与动效（默认 L1/L2）
 │   ├── ship-plan/         ← 第 3 关 拆得开：技术方案、模块清单、费用
 │   ├── ship-build/        ← 第 4 关 造出来：逐模块开发、自测、提交
 │   ├── ship-test/         ← 第 5 关 验得住：回归测试、安全清单
 │   ├── ship-launch/       ← 第 6 关 上线：部署、绑域名、上线回查
 │   ├── ship-ops/          ← 第 7 关 守得住：监控、备份、运维手册
 │   ├── ship-learn/        ← 第 8 关 沉淀：踩坑与经验写回规则和 Skill
-│   └── ship-media/        ← 素材生成：出图、视频、配音，先做 1 个样再批量
+│   ├── ship-media/        ← 素材生成：出图、视频、配音，先做 1 个样再批量
+│   └── _licenses/         ← 第三方设计 Skill 的许可与出处
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考库：程序员视角工作流、实战案例
 └── my/                    ← 你自己的经验库，更新本仓库时不会被覆盖
@@ -255,6 +259,6 @@ zero-ship/
 
 ## 致谢与许可
 
-设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。
+设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分参考了 Anthropic 官方 `frontend-design`（Apache-2.0）与 `web-design`（MIT）等开源 Skill，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 作者：Diaoye · [MIT License](LICENSE)

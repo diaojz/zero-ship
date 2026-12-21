@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <title id="title">11 个 Skill，各管一段</title>
+  <title id="title">14 个 Skill，各管一段</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M1 1L9 5L1 9" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
   <rect x="0.5" y="0.5" width="959" height="599" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
-  <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115" text-anchor="start">11 个 Skill，各管一段</text>
+  <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115" text-anchor="start">14 个 Skill，各管一段</text>
   <path d="M480 138V152" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M168 152H792" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M168 152V176" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -72,5 +72,8 @@
   <rect x="554" y="473" width="374" height="66" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
   <text x="741.0" y="500" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">ship-media 做图片/视频/配音时用</text>
   <text x="741.0" y="522" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">先做 1 个样品，你同意了再做剩下的</text>
+  <rect x="32" y="473" width="494" height="66" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="279.0" y="500" font-size="17" font-weight="700" fill="#0f1115" text-anchor="middle">设计三件套：ship-style · ship-polish · ship-motion</text>
+  <text x="279.0" y="522" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">第 2 / 4 / 5 关按需调用，视觉自检 80 分才交付</text>
   <text x="32" y="575" font-size="14" font-weight="400" fill="#5b6170" text-anchor="start">每个 Skill 都只做一件事：说清什么时候用、按什么步骤做、留下什么文件</text>
 </svg>

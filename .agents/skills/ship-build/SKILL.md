@@ -7,7 +7,7 @@ description: Zero Ship 第 4 关「造出来」：按 docs/plan.md 一个模块�
 
 细则见 workflow 第三节「第 4 关」，Git 流程见 `docs/standards/git.md`，安全要求见 `docs/standards/security.md`。**一个模块一个窗口**：本窗口只做 `.ship/progress.md`「当前：」里那一个模块。
 
-开工：读 `.ship/progress.md`、`docs/plan.md`（本模块的条目和验收标准）、`docs/design.md`、`AGENTS.md`「本项目约定」；`git status` 确认在 `main` 上、没有未提交的改动、已经 `git pull`。
+开工：读 `.ship/progress.md`、`docs/plan.md`（本模块的条目和验收标准）、`docs/design.md`、`docs/design-review.md`、`prototype/` 里对应页面、`AGENTS.md`「本项目约定」；`git status` 确认在 `main` 上、没有未提交的改动、已经 `git pull`。
 
 ## 第一步：写模块规格
 
@@ -27,7 +27,9 @@ git switch -c feat/<模块英文名>
 
 - 颜色、字号、圆角、间距只用 `docs/design.md` 里的值（已经写进全局样式），不临时编新颜色。
 - 从 HTML 原型搬样式时注意：Tailwind 的基础重置会去掉标题加粗、列表圆点和段落间距，要在全局样式里按原型补回，并截图和原型对比。
-- 组件优先用 shadcn/ui，再按 design.md 调样式。
+- 组件优先用 shadcn/ui，再按 design.md 调样式；不要停在「能跑的默认样式」——输入框、下拉框（箭头自绘并留约 28px 边距）、按钮、卡片、提示都要按 design.md 做成定稿的样子，并把悬停/聚焦/按下/禁用/加载/空/出错/成功状态做全（见 `../ship-polish/references/interaction-states.md`）。
+- 交互手感按 `../ship-motion/SKILL.md`：按下即反馈、只动 `transform`/`opacity`、时长 150–300ms、尊重 `prefers-reduced-motion`；默认 L1 或 L2，不随手加动画库。
+- 文案用 PRD 和原型里的真实内容，不写「示例文本 / Lorem ipsum」；图片用真实素材，图标统一用 SVG 图标库，不用 emoji 当图标。
 - 数据相关：新表用迁移文件（`supabase/migrations/`），同一个文件里开 RLS；第二章默认不给公开角色加任何允许规则，提交走 Next.js 服务端（Route Handler 或 Server Action），先校验必填、长度、格式，再做频率限制和蜜罐字段防刷，通过后用 secret key 写入。有登录的接口开头检查身份和权限（security.md 第二、三节）。
 - 密钥放 `app/.env.local`，新增的密钥名同步写进根目录 `.env.example`，并提醒学员（或用 `npx vercel@latest env add`）在 Vercel 里配好。
 - 小步提交：每做完一个能跑的小段就提交一次。
@@ -40,6 +42,8 @@ cd app && npm run lint && npm run build && npx playwright test
 
 三项全过之后，用 agent-browser 按验收步骤在本地（`npm run dev`）真正走一遍，桌面 1440×900 和手机 390×844 各截图，存到 `.ship/shots/<模块>/`（不入库）。检查：控制台没有报错、没有横向滚动、文字没有溢出或被遮挡、加载中 / 空数据 / 出错这几种状态都正常显示。
 
+**视觉自检（发预览前必做）**：调用 `ship-polish` Skill，对模块涉及的页面在桌面和手机各截图，对照 `docs/design.md` 和原型检查还原度，按 100 分制打分并追加到 `docs/design-review.md`。平均 **≥ 80** 且没有单项 ≤ 6 才能推送；核心页面目标 **≥ 90**。按 `ship-polish/references/anti-ai-slop.md` 排雷，改完重新截图复核；配色对比度用 `ship-polish/scripts/check-contrast.mjs` 验证。自检截图和分数在 ✋④ 卡片里附一句话说明。
+
 ## 第五步：第二意见
 
 用干净的上下文审代码，按能用的顺序选一个：
@@ -50,7 +54,7 @@ cd app && npm run lint && npm run build && npx playwright test
 ```
 审查当前分支相对 main 的改动（git diff main...HEAD），对照 docs/specs/<模块>.md 和 docs/standards/security.md。
 只挑问题，不改文件。重点：功能是否符合规格、有没有越权或密钥泄露风险、出错和空数据有没有处理、
-有没有明显的性能问题或多余的复杂度。每条写：文件和位置、问题、建议、严重程度（高/中/低）。
+与 docs/design.md 的还原度和交互状态是否完整、有没有明显的性能问题或多余的复杂度。每条写：文件和位置、问题、建议、严重程度（高/中/低）。
 ```
 
 自己再按这份清单过一遍（借鉴 gstack review 的思路）：浏览器代码里没有服务端密钥；新表开了 RLS 且没有多余的公开规则；提交接口有校验和防刷；有登录的接口检查了身份和权限；用户输入有校验；没有留下调试输出和注释掉的大段代码；没有用不到的新依赖。高、中问题修完再往下走，修完重跑第四步的三项检查。
@@ -93,7 +97,7 @@ Playwright 用本 Skill 目录下的 `playwright-fixtures.ts`（复制到 `app/t
 
 ## 第七步：✋④ 模块验收
 
-发 `docs/standards/confirm-card.md` 里的 ✋④ 卡片：预览链接、按验收标准写的点击步骤、自测截图。
+发 `docs/standards/confirm-card.md` 里的 ✋④ 卡片：预览链接、按验收标准写的点击步骤、自测截图，以及一句视觉自检结论（如「视觉自检 86 分，手机上也看过了」）。
 
 - **要改**：在同一个分支上改，重跑第四步，推送后预览链接会自动更新，再发卡片。
 - **通过**：

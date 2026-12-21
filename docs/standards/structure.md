@@ -11,7 +11,7 @@
 | `.env.example` | 需要哪些密钥（只写名字不写值） | 骨架自带，用到新密钥时补 |
 | `.ship/progress.md` | 关卡进度、交接、决策记录 | 骨架自带，AI 维护 |
 | `.ship/hooks/` | 提交前检查 | 骨架自带 |
-| `docs/` | 每一关的文档（清单见 `docs/README.md`） | 各关 |
+| `docs/` | 每一关的文档（清单见 `docs/README.md`）；`design-review.md` 记录第 2、4、5 关的视觉自检分数和修改 | 各关 |
 | `prototype/` | 可点击的 HTML 原型（`_styles/` 风格样张，`_shots/` 截图） | 第 2 关 |
 | `app/` | 网页（Next.js 项目整个放这里） | 第 4 关 |
 | `supabase/` | 数据库配置和迁移文件（`supabase/migrations/`，Supabase CLI 的默认位置） | 第 4 关，用到数据库时 |
