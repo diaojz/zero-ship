@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero Ship · 从零上线 · 放映稿</title>
+<style>
+:root{
+  --ground:#F5F8FC;--card:#FFFFFF;--line:#E1E8F2;--line-2:#C9D6E6;
+  --fg:#243044;--fg-2:#4A5A70;--mute:#8493A8;
+  --acc:#0075FF;--acc-btn:#0062EE;--acc-deep:#0A5CCB;--acc-dim:#E6F0FF;
+  --panel-2:#EDF2F8;--stage:#EDF2F8;
+  --shadow:0 1px 2px rgba(16,42,84,.04),0 8px 24px rgba(16,42,84,.06);
+  --band:linear-gradient(160deg,#0A5CCB,#0075FF);
+  --term-bg:#1E2736;--term-fg:#D8E1EE;--term-ps:#6CB2FF;--term-ok:#7FD1A8;
+  --fs-kicker:18px;--fs-meta:22px;--fs-body:24px;--fs-sub:26px;--fs-h3:28px;--fs-num:34px;--fs-title:54px;--fs-quote:66px;
+  --lh-body:1.48;--lh-tight:1.3;
+  --hl-fg:#0A5CCB;--hl-bg:#E6F0FF;
+  --r-sm:9px;--r-md:14px;--r-pill:999px;
+  --ez-out:cubic-bezier(.16,1,.3,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+  --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --toc-w:288px;--read-w:400px;--bar-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--ground);color:var(--fg);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+:focus{outline:none}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+kbd{font:600 12px/1 var(--mono);padding:3px 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;background:#fff;color:var(--fg-2)}
+
+/* ---------- 外壳 ---------- */
+.shell{display:flex;height:100vh;height:100dvh}
+.toc{width:var(--toc-w);flex:none;display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);transition:margin-left .36s var(--ease-drawer)}
+.shell.notoc .toc{margin-left:calc(-1 * var(--toc-w))}
+.toc-h{padding:22px 22px 14px;border-bottom:1px solid var(--line)}
+.toc-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--band);display:grid;place-items:center;color:#fff;font:800 15px/1 var(--mono)}
+.toc-ver{margin-top:6px;font-size:13px;color:var(--mute)}
+.toc-list{flex:1;overflow:auto;padding:10px 10px 20px}
+.toc-sec{margin:14px 12px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.toc-it{display:flex;gap:10px;width:100%;text-align:left;padding:8px 12px;border-radius:var(--r-sm);font-size:14px;line-height:1.4;color:var(--fg-2);transition:background .18s,color .18s}
+.toc-it:hover{background:var(--panel-2)}
+.toc-it i{font:600 12px/1.7 var(--mono);font-style:normal;color:var(--mute);flex:none}
+.toc-it.on{background:var(--acc-dim);color:var(--acc-deep);font-weight:600}
+.toc-it.on i{color:var(--acc)}
+.toc-f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:14px 22px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.toc-mask{display:none}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.bar{height:var(--bar-h);flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(140%)}
+.b{height:34px;padding:0 12px;border-radius:var(--r-sm);font-size:14px;color:var(--fg-2);border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.b:hover{background:var(--panel-2)}
+.b[aria-pressed="true"]{background:var(--acc-btn);color:#fff}
+.crumb{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb b{color:var(--fg);font-weight:600}
+.sp{flex:1}
+.count{font:500 14px/1 var(--mono);color:var(--mute);padding:0 8px}
+.count b{color:var(--fg)}
+
+.stagebox{flex:1;min-height:0;display:flex}
+.view{position:relative;flex:1;min-width:0;background:var(--stage);overflow:hidden}
+.canvas{position:absolute;left:50%;top:50%;width:1600px;height:var(--ch,900px);transform:translate(-50%,-50%) scale(var(--sc,1));background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.nav-z{position:absolute;top:0;bottom:0;width:12%;z-index:5;display:flex;align-items:center;opacity:0;transition:opacity .2s}
+.nav-z:hover{opacity:1}
+.nav-z span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);box-shadow:var(--shadow);color:var(--fg-2);font-size:18px}
+.nz-l{left:0;justify-content:flex-start;padding-left:18px}
+.nz-r{right:0;justify-content:flex-end;padding-right:18px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,117,255,.1);z-index:6}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s var(--ez-out)}
+
+.read{width:0;flex:none;overflow:hidden;background:var(--card);border-left:1px solid var(--line);transition:width .46s var(--ease-drawer)}
+.shell.reading .read{width:var(--read-w)}
+.read-in{width:var(--read-w);height:100%;display:flex;flex-direction:column}
+.rd-h{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line);font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--mute)}
+.rd-close{font:500 13px/1 var(--font);color:var(--fg-2);padding:6px 10px;border-radius:var(--r-sm)}
+.rd-close:hover{background:var(--panel-2)}
+.rd-b{flex:1;overflow:auto;padding:22px 24px 32px;font-size:15px;line-height:1.75;color:var(--fg-2)}
+.rd-t{font-size:19px;font-weight:700;color:var(--fg);line-height:1.45;margin:0 0 14px}
+.rd-t em{font-style:normal;color:var(--hl-fg)}
+.rd-lead{margin:0 0 14px;color:var(--fg)}
+.rd-b ul{margin:0;padding-left:18px}
+.rd-b li{margin:0 0 10px}
+.rd-b b{color:var(--fg)}
+
+/* 放大模式 */
+.shell.max .toc{margin-left:calc(-1 * var(--toc-w))}
+.shell.max .bar{display:none}
+.shell.max .canvas{border-radius:0}
+.max-ctl{position:absolute;right:16px;top:14px;z-index:7;display:none;gap:6px;align-items:center}
+.shell.max .max-ctl{display:flex}
+.max-ctl button,.max-ctl span{height:32px;padding:0 12px;border-radius:var(--r-sm);background:rgba(255,255,255,.88);box-shadow:var(--shadow);font-size:13px;color:var(--fg-2);display:inline-flex;align-items:center}
+.max-ctl span{font-family:var(--mono)}
+
+/* ---------- 舞台内页面 ---------- */
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 96px 76px}
+.pg.enter{animation:pgIn .28s var(--ez-out) both}
+.pg.enter.back{animation-name:pgInBack}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pgInBack{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.kicker{font:700 var(--fs-kicker)/1 var(--font);letter-spacing:.08em;color:var(--acc);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--acc)}
+.ttl{margin:20px 0 0;font:800 var(--fs-title)/var(--lh-tight) var(--font);letter-spacing:-.01em;color:var(--fg)}
+.ttl em,.q-t em,.ch-t em{font-style:normal;color:var(--hl-fg);background:linear-gradient(transparent 62%,var(--hl-bg) 62%);padding:0 4px;border-radius:4px}
+.subt{margin:14px 0 0;font:400 var(--fs-sub)/1.5 var(--font);color:var(--fg-2)}
+.body{flex:1;min-height:0;margin-top:56px;display:flex;flex-direction:column;justify-content:flex-start}
+.foot{position:absolute;left:96px;right:96px;bottom:28px;display:flex;align-items:center;justify-content:space-between;font:500 18px/1 var(--font);color:var(--mute)}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line-2);transition:background .2s,transform .2s}
+.dots i.on{background:var(--acc)}
+.dots i.cur{transform:scale(1.35)}
+
+.st{transition:opacity .28s var(--ez-out),transform .28s var(--ez-out),box-shadow .28s,border-color .28s}
+.st:not(.on){opacity:.3;transform:translateY(8px)}
+.st.cur{border-color:var(--acc) !important;box-shadow:0 0 0 3px rgba(0,117,255,.12),var(--shadow) !important}
+
+/* chapter */
+.ch{padding:0;flex-direction:row}
+.ch-l{flex:1;padding:96px 72px 96px 110px;display:flex;flex-direction:column;justify-content:center}
+.ch-t{margin:28px 0 0;font:800 80px/1.18 var(--font);letter-spacing:-.02em}
+.ch-t em{white-space:nowrap}
+.ch-s{margin:32px 0 0;max-width:820px;font:400 30px/1.6 var(--font);color:var(--fg-2)}
+.ch-meta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:var(--r-pill);background:var(--acc-dim);color:var(--acc-deep);font:600 20px/1 var(--font)}
+.ch-r{width:500px;flex:none;background:var(--band);color:#fff;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 64px;gap:14px}
+.ch-r::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.18),transparent 45%)}
+.lv{display:flex;align-items:center;gap:20px;font:600 22px/1 var(--font);opacity:.95;position:relative;z-index:1}
+.lv b{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font:800 20px/1 var(--mono);flex:none}
+.lv.flag b{background:#fff;color:var(--acc-deep);border-color:#fff}
+.lv small{font-size:16px;opacity:.75;margin-left:auto}
+
+/* grid */
+.grid{display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:30px 30px 28px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;height:34px;padding:0 14px;border-radius:var(--r-pill);background:var(--acc-dim);color:var(--acc-deep);font:700 var(--fs-meta)/34px var(--font)}
+.card h3{margin:4px 0 0;font:700 var(--fs-h3)/var(--lh-tight) var(--font)}
+.card p{margin:0;font:400 var(--fs-body)/var(--lh-body) var(--font);color:var(--fg-2)}
+.grid.c2 .card{flex-direction:row;align-items:flex-start;gap:20px;padding:24px 28px}
+.grid.c2 .card .tag{flex:none;min-width:96px;text-align:center}
+.grid.c2 .card>div{display:flex;flex-direction:column;gap:6px}
+.grid.c2 .card h3{margin:0}
+.grid.dense .card{padding:20px 26px}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:10px}
+.fl{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.fl .fn{font:800 var(--fs-num)/1 var(--mono);color:var(--acc-deep);letter-spacing:-.02em}
+.fl b{font:700 var(--fs-h3)/var(--lh-tight) var(--font)}
+.fl p{margin:0;font:400 var(--fs-meta)/1.5 var(--font);color:var(--fg-2)}
+.arr{flex:none;align-self:center;color:var(--line-2);font:700 28px/1 var(--font);transition:color .28s}
+.arr.on{color:var(--acc)}
+
+/* keys */
+.keys{display:grid;gap:14px}
+.keys.two{grid-template-columns:1fr 1fr;gap:14px 22px}
+.ky{display:flex;align-items:center;gap:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:18px 26px}
+.ky .k{flex:none;min-width:230px;height:52px;padding:0 20px;border-radius:var(--r-pill);background:var(--acc-btn);color:#fff;display:flex;align-items:center;justify-content:center;font:700 var(--fs-body)/1 var(--font)}
+.keys.two .ky .k{min-width:190px}
+.ky div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ky b{font:700 var(--fs-body)/1.35 var(--font)}
+.ky p{margin:0;font:400 var(--fs-meta)/1.45 var(--font);color:var(--fg-2)}
+
+/* split-term */
+.split{display:flex;gap:44px;align-items:stretch;min-height:0}
+.split-l{width:620px;flex:none;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.it{display:flex;gap:18px;padding:16px 20px;border-radius:var(--r-md);border:1px solid transparent}
+.it i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc-dim);color:var(--acc-deep);display:grid;place-items:center;font:700 18px/1 var(--mono);font-style:normal;margin-top:2px}
+.it.on i{background:var(--acc-btn);color:#fff}
+.it b{display:block;font:700 var(--fs-body)/1.35 var(--font)}
+.it p{margin:4px 0 0;font:400 var(--fs-meta)/1.45 var(--font);color:var(--fg-2)}
+.term{flex:1;min-width:0;background:var(--term-bg);border-radius:var(--r-md);box-shadow:0 18px 40px rgba(16,42,84,.18);display:flex;flex-direction:column;overflow:hidden}
+.term-h{display:flex;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.term-h i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.term-h i:nth-child(2){background:#FEBC2E}.term-h i:nth-child(3){background:#28C840}
+.term-h span{margin-left:12px;font:500 18px/1 var(--mono);color:#8FA0B8}
+.term-b{flex:1;padding:22px 26px;font:400 var(--fs-meta)/1.55 var(--mono);color:var(--term-fg);white-space:pre-wrap;overflow:hidden}
+.term-b .l{min-height:1.55em}
+.term-b .ps{color:var(--term-ps)}
+.term-b .ok{color:var(--term-ok)}
+.term-b .cmd{font-weight:700;color:#fff}
+
+/* quote */
+.qt{align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 120%,var(--acc-dim),transparent 60%)}
+.qt .kicker{justify-content:center}
+.q-t{margin:40px 0 0;font:800 var(--fs-quote)/1.35 var(--font);max-width:1250px}
+.q-s{margin:34px 0 0;font:400 30px/1.5 var(--font);color:var(--fg-2)}
+
+/* 手机底栏 */
+.mbar{display:none}
+
+/* ---------- 手机 ---------- */
+@media (max-width:760px){
+  body{overflow:auto}
+  .shell{display:block;height:auto}
+  .toc{position:fixed;left:0;top:0;bottom:0;z-index:40;width:84vw;max-width:320px;margin-left:0;transform:translateX(-100%);transition:transform .36s var(--ease-drawer)}
+  .shell.notoc .toc{margin-left:0}
+  .shell.mtoc .toc{transform:none}
+  .toc-mask{display:block;position:fixed;inset:0;z-index:35;background:rgba(16,42,84,.3);opacity:0;pointer-events:none;transition:opacity .3s}
+  .shell.mtoc .toc-mask,.shell.reading .toc-mask{opacity:1;pointer-events:auto}
+  .bar{position:sticky;top:0;z-index:20;height:48px}
+  .bar .b,.count{display:none}
+  .stagebox{display:block}
+  .view{background:var(--ground);overflow:visible}
+  .canvas{position:static;width:auto;height:auto;transform:none;border-radius:0;box-shadow:none;background:transparent}
+  .nav-z,.prog{display:none}
+  .read{position:fixed;right:0;top:0;bottom:0;z-index:40;width:88vw;max-width:400px;transform:translateX(100%);transition:transform .36s var(--ease-drawer)}
+  .shell.reading .read{width:88vw;transform:none}
+  .read-in{width:100%}
+  .pg{position:static;padding:22px 18px 110px}
+  .st:not(.on){opacity:1;transform:none}
+  .st.cur{border-color:var(--line) !important;box-shadow:var(--shadow) !important}
+  .it.st.cur{border-color:transparent !important;box-shadow:none !important}
+  .kicker{font-size:13px}.kicker::before{width:18px}
+  .ttl{font-size:27px;margin-top:12px}
+  .subt{font-size:16px}
+  .body{margin-top:20px;display:block}
+  .foot{display:none}
+  .ch{flex-direction:column;padding:0}
+  .ch-l{padding:36px 20px 28px}
+  .ch-t{font-size:36px}.ch-s{font-size:17px;margin-top:18px}
+  .ch-meta{margin-top:22px}.pill{height:34px;font-size:14px;padding:0 14px}
+  .ch-r{width:auto;padding:26px 20px 120px;gap:10px}
+  .lv{font-size:16px}.lv b{width:34px;height:34px;font-size:15px}.lv small{font-size:13px}
+  .grid,.grid.c2{grid-template-columns:1fr !important;gap:12px}
+  .card,.grid.c2 .card{padding:18px;gap:8px;flex-direction:column}
+  .grid.c2 .card .tag{min-width:0}
+  .tag{height:26px;line-height:26px;font-size:13px;padding:0 10px}
+  .card h3{font-size:18px}.card p{font-size:15px}
+  .flow{flex-direction:column;gap:6px}
+  .fl{padding:16px 18px;gap:6px}
+  .fl .fn{font-size:22px}.fl b{font-size:18px}.fl p{font-size:15px}
+  .arr{transform:rotate(90deg);font-size:18px}
+  .keys,.keys.two{grid-template-columns:1fr;gap:10px}
+  .ky{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 18px}
+  .ky .k,.keys.two .ky .k{min-width:0;height:34px;font-size:15px;padding:0 14px}
+  .ky b{font-size:16px}.ky p{font-size:14px}
+  .split{flex-direction:column;gap:16px}
+  .split-l{width:auto;gap:4px}
+  .it{padding:10px 4px}.it i{width:28px;height:28px;font-size:14px}
+  .it b{font-size:16px}.it p{font-size:14px}
+  .term-h span{font-size:13px}.term-b{font-size:12.5px;padding:14px 16px;overflow-x:auto;white-space:pre}
+  .qt{padding:60px 20px 120px}
+  .q-t{font-size:32px}.q-s{font-size:17px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+  .mb{height:42px;padding:0 12px;border-radius:var(--r-sm);font-size:15px;color:var(--fg-2);background:var(--panel-2)}
+  .mb-main{flex:1;background:var(--acc-btn);color:#fff;font-weight:600}
+  .mcount{font:500 13px/1 var(--mono);color:var(--mute);padding:0 4px}
+  .mcount b{color:var(--fg)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="toc" id="toc" aria-label="目录">
+    <div class="toc-h">
+      <div class="toc-brand"><span class="logo">0→</span><span id="tocTitle"></span></div>
+      <div class="toc-ver" id="tocVer"></div>
+    </div>
+    <nav class="toc-list" id="tocList"></nav>
+    <div class="toc-f">
+      <div><kbd>←</kbd> <kbd>→</kbd> 翻页</div>
+      <div><kbd>T</kbd> 目录</div>
+      <div><kbd>R</kbd> 讲义</div>
+      <div><kbd>B</kbd> 放大</div>
+      <div><kbd>F</kbd> 全屏</div>
+      <div><kbd>Esc</kbd> 还原</div>
+    </div>
+  </aside>
+  <div class="toc-mask" id="mask" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="bar">
+      <button class="b" id="bToc" type="button" title="切换目录 (T)">☰ 目录</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="sp"></div>
+      <div class="count" id="count"></div>
+      <button class="b" id="bRead" type="button" title="展开讲义 (R)" aria-pressed="false">讲义</button>
+      <button class="b" id="bMax" type="button" title="放大舞台 (B)">⤢ 放大</button>
+      <button class="b" id="bFull" type="button" title="全屏放映 (F)">全屏</button>
+    </header>
+
+    <div class="stagebox">
+      <div class="view" id="view">
+        <div class="canvas" id="canvas"></div>
+        <button class="nav-z nz-l" id="nzL" type="button" aria-label="上一步"><span>←</span></button>
+        <button class="nav-z nz-r" id="nzR" type="button" aria-label="下一步"><span>→</span></button>
+        <div class="prog"><i id="progBar"></i></div>
+        <div class="max-ctl">
+          <span id="maxCount"></span>
+          <button id="maxFull" type="button">全屏</button>
+          <button id="maxExit" type="button">⤡ 还原</button>
+        </div>
+      </div>
+      <aside class="read" id="read" aria-label="本页讲义">
+        <div class="read-in">
+          <div class="rd-h"><span>NOTES · 本页讲义</span><button class="rd-close" id="rdClose" type="button">关闭 (R)</button></div>
+          <div class="rd-b" id="readBody"></div>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="mbar" aria-label="翻页与目录">
+      <button class="mb" id="mbToc" type="button" aria-label="打开目录">☰</button>
+      <button class="mb" id="mbPrev" type="button">← 上一页</button>
+      <div class="mcount" id="mCount"></div>
+      <button class="mb mb-main" id="mbNext" type="button">下一页 →</button>
+      <button class="mb" id="mbRead" type="button">讲义</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+window.DECK = {
+ "title": "Zero Ship · 从零上线",
+ "sub": "一份讲清整个项目的放映稿",
+ "author": "Diaoye",
+ "version": "v0.10.0 · 2026-12",
+ "sections": [
+  {
+   "name": "一 · 认识 Zero Ship",
+   "pages": [
+    {
+     "id": "p01",
+     "layout": "chapter",
+     "kicker": "ZERO SHIP · 开场",
+     "title": "不会写代码，也能<em>从零上线<\/em>",
+     "sub": "你决定做什么、好不好用、什么时候发布；AI 负责写代码和测试。每一关都留下看得见、查得到的成果。",
+     "read": {
+      "lead": "Zero Ship 是一套写给 AI 的产品开发手册：带零基础的人，把一个想法走完全程——说清需求、做出设计、开发测试、发布上线，再到维护和复盘。",
+      "bullets": [
+       "它不是新的 AI，也不是一键生成网站的工具。",
+       "你照常和自己的 AI 聊天，AI 照着手册一关一关带你做，遇到要你拍板的地方就停下来问。",
+       "不用一上来就做复杂产品：先做展示页，再试着收集报名，最后按需加登录或付费。"
+      ]
+     }
+    },
+    {
+     "id": "p02",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "一 · 是什么",
+     "title": "一句话：给 AI 用的<em>产品开发手册<\/em>",
+     "cards": [
+      {
+       "tag": "是",
+       "title": "一套分关的手册",
+       "desc": "0 到 8 关，每关一个 Skill（给 AI 的分关操作手册），AI 到了哪关就读哪本。"
+      },
+      {
+       "tag": "不是",
+       "title": "新的 AI / 一键建站",
+       "desc": "不换工具：Claude、Codex、Gemini CLI 任选一个，照常对话。"
+      },
+      {
+       "tag": "核心",
+       "title": "你拍板，AI 干活",
+       "desc": "业务、品味、花钱、发布由你定；技术、代码、测试、部署交给 AI。"
+      }
+     ],
+     "read": {
+      "lead": "理解 Zero Ship 只要抓住一点：它管的是「流程和规矩」，不是「写代码的能力」。",
+      "bullets": [
+       "写代码的能力来自你已经在用的 AI。",
+       "Zero Ship 让这个 AI 按产品团队的方式干活：先想清楚、先看到样子、拆小块做、每块验收、上线后有人守。"
+      ]
+     }
+    },
+    {
+     "id": "p03",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "一 · 适合谁",
+     "title": "懂业务、不会写代码，<em>想亲手做出来<\/em>的人",
+     "cards": [
+      {
+       "tag": "适合谁",
+       "title": "有想法的非程序员",
+       "desc": "想把自己的想法做成网站，不想等外包、不想先学编程。"
+      },
+      {
+       "tag": "要准备",
+       "title": "一台 Mac + 一个 AI",
+       "desc": "Claude / Codex / Gemini CLI 任选；能打开 github.com 和 vercel.com。暂不支持 Windows、Linux。"
+      },
+      {
+       "tag": "第一个项目",
+       "title": "个人主页或活动页",
+       "desc": "纯前端，Vercel 免费方案就能上线，0 元起步。"
+      }
+     ],
+     "read": {
+      "lead": "门槛刻意压得很低：除了 AI 本身的订阅费，第一个项目可以一分钱不花。",
+      "bullets": [
+       "全程可以只在 Claude 或 Codex 桌面 App 的对话框里说话。",
+       "唯一要碰「终端」的地方：第 0 关装 Homebrew 时粘贴一行命令、输入开机密码，AI 会提前提醒。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "二 · 0 到 8 关",
+   "pages": [
+    {
+     "id": "p04",
+     "layout": "flow",
+     "kicker": "二 · 关卡路线（上）",
+     "title": "从想法到成品：<em>第 0–4 关<\/em>",
+     "steps": [
+      {
+       "n": "0",
+       "title": "装备",
+       "desc": "环境体检、装工具、跑通一次 Hello 部署。留下环境体检报告。"
+      },
+      {
+       "n": "1",
+       "title": "想清楚 ✋①",
+       "desc": "一题一题采访你，查竞品，写成需求文档 docs/prd.md。"
+      },
+      {
+       "n": "2",
+       "title": "看得见 ✋②",
+       "desc": "出 2–3 张风格样张让你挑，做可点击的原型和 docs/design.md。"
+      },
+      {
+       "n": "3",
+       "title": "拆得开 ✋③",
+       "desc": "定技术方案、拆成小模块、算清每月费用，写 docs/plan.md。"
+      },
+      {
+       "n": "4",
+       "title": "造出来 ✋④",
+       "desc": "一个模块一个模块做，每个都给你预览链接逐个验收。"
+      }
+     ],
+     "read": {
+      "lead": "前四关的思路：把返工留在最便宜的阶段。想法改一句话几乎不花钱，原型改一页也很便宜，代码写完再改最贵。",
+      "bullets": [
+       "**第 0 关**通关标准：AI 能自己完成「建空项目 → 推到 GitHub → Vercel 部署出 Hello 页面」。",
+       "**第 1 关**：PRD 里每条 P0 功能都写了「怎么算做对」，「不做清单」不能是空的。",
+       "**第 2 关**：P0 页面在原型里都能点到，你在手机上看过一遍。",
+       "**第 3 关**：每个模块一到两天能做完、能单独演示，都有验收标准。",
+       "**第 4 关**：一个模块一个会话，main 上每个模块对应一条提交。"
+      ]
+     }
+    },
+    {
+     "id": "p05",
+     "layout": "flow",
+     "kicker": "二 · 关卡路线（下）",
+     "title": "从成品到长期：<em>第 5–8 关<\/em>",
+     "steps": [
+      {
+       "n": "5",
+       "title": "验得住",
+       "desc": "按用户故事全量回归，桌面和手机两个尺寸，过安全六条，写测试报告。"
+      },
+      {
+       "n": "6",
+       "title": "上线 ✋⑤",
+       "desc": "配域名、正式发布，上线后在线上把关键流程再走一遍。"
+      },
+      {
+       "n": "7",
+       "title": "守得住",
+       "desc": "接错误监控、可用性监控和备份，写运维手册，故意报错验证告警。"
+      },
+      {
+       "n": "8",
+       "title": "沉淀",
+       "desc": "把踩坑和好做法存进 my/ 经验库，下个项目 AI 开工先读它。"
+      }
+     ],
+     "read": {
+      "lead": "很多 AI 做的网站停在「做出来」就结束了；Zero Ship 多了验、守、沉淀三关，保证能长期用下去，下一次也更快。",
+      "bullets": [
+       "**第 5 关**：P0 问题全部修复，适用的安全项全部通过。",
+       "**第 6 关**：用正式域名能打开，关键流程在线上走通，回退方法写进 README。",
+       "**第 7 关**：故意制造一次报错，监控能收到告警。",
+       "**第 8 关**：至少沉淀一条规则或一个案例。"
+      ]
+     }
+    },
+    {
+     "id": "p06",
+     "layout": "flow",
+     "kicker": "二 · 第 4 关放大看",
+     "title": "每个模块都走<em>同一个循环<\/em>",
+     "steps": [
+      {
+       "n": "01",
+       "title": "读计划，开分支",
+       "desc": "读 plan 和模块小规格，开一条 feat/<功能名> 分支（独立的草稿线）。"
+      },
+      {
+       "n": "02",
+       "title": "先写测试",
+       "desc": "按验收标准先把「怎么算做对」写成自动测试。"
+      },
+      {
+       "n": "03",
+       "title": "写代码 + 自测",
+       "desc": "实现后在真实浏览器里走一遍流程，截图留证。"
+      },
+      {
+       "n": "04",
+       "title": "第二个 AI 审查",
+       "desc": "交给另一个 AI 挑毛病，自己再按清单自查一遍。"
+      },
+      {
+       "n": "05",
+       "title": "你来验收 ✋④",
+       "desc": "推送拿预览链接，你点一遍；通过就压成一条提交合进正式版。"
+      }
+     ],
+     "read": {
+      "lead": "这个循环保证了两件事：每个功能都能单独回退；每个功能在合进正式版之前，你都亲手点过。",
+      "bullets": [
+       "预览链接要登录才能看：模块 1 就把 Vercel 部署保护设成「全部部署」，没上线的页面不对外。",
+       "出错时先复现、再定位根因、最后修复并补回归测试。",
+       "连续修 2 次还没好，就停下来写交接、开新会话，换个思路。"
+      ]
+     }
+    },
+    {
+     "id": "p07",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "二 · 三章由浅入深",
+     "title": "关卡不变，<em>项目越做越真<\/em>",
+     "cards": [
+      {
+       "tag": "第一章",
+       "title": "新手村",
+       "desc": "个人主页 / 活动落地页（纯前端）。学会完整走一遍：需求 → 设计 → 提交 → 上线 → 域名。"
+      },
+      {
+       "tag": "第二章",
+       "title": "进阶",
+       "desc": "报名表、留言板、问卷：访客提交存进 Supabase，只有你在后台查看导出。学会数据表、服务端校验、防刷、安全和备份。"
+      },
+      {
+       "tag": "第三章",
+       "title": "毕业",
+       "desc": "你自己的真实产品，按需加登录、付费、多模态或手机 App。学会模块拆分、多 AI 协作、监控运维、经验沉淀。"
+      }
+     ],
+     "read": {
+      "lead": "每一章都完整走一遍 0→8 关，变的只是项目难度。",
+      "bullets": [
+       "第一章用不到数据库，0 元上线。",
+       "第二章开始有「别人的数据」，所以安全和备份成了重点。",
+       "第三章才是真产品：需要时才加登录，不需要就不加。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "三 · 五条铁律",
+   "pages": [
+    {
+     "id": "p08",
+     "layout": "keys",
+     "kicker": "三 · 铁律",
+     "title": "让 AI 靠谱的<em>五条规矩<\/em>",
+     "keys": [
+      {
+       "key": "先确认再继续",
+       "title": "需求、设计、方案、每个模块、正式发布",
+       "desc": "这五处都要你点头，AI 才往下走。"
+      },
+      {
+       "key": "先样后批",
+       "title": "出图、视频、配音、批量文案",
+       "desc": "先出 1 个样给你看，确认后再按样批量，做完逐个检查。"
+      },
+      {
+       "key": "一关一窗",
+       "title": "每关结束存档，开新会话",
+       "desc": "AI 一次记住的东西有限，聊久了会变慢、忘事。要点写进文件，干净地接着做。"
+      },
+      {
+       "key": "一个功能一个提交",
+       "title": "每个功能一个存档点",
+       "desc": "随时能退回任何一个能跑的版本。"
+      },
+      {
+       "key": "AI 说做完了不算",
+       "title": "必须拿出证据",
+       "desc": "截图、测试结果、线上回查；拿不出证据只能说「未验证」。"
+      }
+     ],
+     "read": {
+      "lead": "这五条是整个框架的骨架，后面所有流程都是它们的展开。",
+      "bullets": [
+       "**一关一窗**的道理：上下文窗口像一张操作台，东西堆多了就乱。所以每关产出必须写进文件，下一关只读文件、不靠记忆。",
+       "关卡中途上下文用到一半、或明显开始重复犯错，AI 也要主动写交接、提示换会话。",
+       "**证据**的标准：页面要桌面+手机截图且控制台无报错；功能要测试结果或录屏；上线要线上回查返回 200。"
+      ]
+     }
+    },
+    {
+     "id": "p09",
+     "layout": "grid",
+     "cols": 2,
+     "kicker": "三 · 分工",
+     "title": "按「谁更懂」来分：<em>你拍板，AI 全包<\/em>",
+     "cards": [
+      {
+       "tag": "你",
+       "title": "做给谁、解决什么、做到什么程度",
+       "desc": "业务判断只有你能做。"
+      },
+      {
+       "tag": "AI",
+       "title": "怎么实现、用什么技术、代码怎么组织",
+       "desc": "按 docs/standards/ 自己决定，事后用一句人话交代。"
+      },
+      {
+       "tag": "你",
+       "title": "好不好看、顺不顺手、像不像我想要的",
+       "desc": "品味由你定。"
+      },
+      {
+       "tag": "AI",
+       "title": "能不能跑、稳不稳、安不安全",
+       "desc": "测试、提交、部署、回查都是 AI 的活。"
+      },
+      {
+       "tag": "你",
+       "title": "花不花钱、上不上线、删不删数据",
+       "desc": "不可逆和花钱的事一定先问你。"
+      },
+      {
+       "tag": "AI",
+       "title": "把经验写成规则和 Skill",
+       "desc": "哪些值得留下由你勾选，怎么写由 AI 来。"
+      }
+     ],
+     "read": {
+      "lead": "AI 遇到技术问题不问你——问了你也没法判断，反而添乱。只有影响业务、品味、花钱、不可逆的事，才停下来问。",
+      "bullets": [
+       "这条分工让你不用学技术，也不会被 AI 带着走。"
+      ]
+     }
+    },
+    {
+     "id": "p10",
+     "layout": "keys",
+     "kicker": "三 · 五个确认点",
+     "title": "固定的<em>五个 ✋ 卡点<\/em>",
+     "keys": [
+      {
+       "key": "✋①",
+       "title": "需求确认 · 第 1 关结束",
+       "desc": "看 PRD 开头的「一页纸摘要」。"
+      },
+      {
+       "key": "✋②",
+       "title": "设计确认 · 第 2 关结束",
+       "desc": "点可以点的原型、看风格样张，手机上也打开一次。"
+      },
+      {
+       "key": "✋③",
+       "title": "方案确认 · 第 3 关结束",
+       "desc": "人话版方案：做哪些模块、先做什么、每月花多少、部署在海外还是国内。"
+      },
+      {
+       "key": "✋④",
+       "title": "模块验收 · 第 4 关每个模块",
+       "desc": "打开预览链接按步骤点一遍，附 AI 自测截图。"
+      },
+      {
+       "key": "✋⑤",
+       "title": "发布确认 · 第 6 关上线前",
+       "desc": "上线清单 + 测试报告摘要 + 出问题怎么回退。"
+      }
+     ],
+     "read": {
+      "lead": "五个卡点刚好卡在「改起来最便宜」的位置：每过一个点，后面的工作都建立在它之上。",
+      "bullets": [
+       "没拿到明确答复，AI 不往下走。",
+       "回复「都行」「你看着办」时，AI 按推荐项执行，并在决策记录里写「学员授权按推荐」。"
+      ]
+     }
+    },
+    {
+     "id": "p11",
+     "layout": "split-term",
+     "kicker": "三 · 确认卡",
+     "title": "AI 停下来时，<em>发给你的是这张卡<\/em>",
+     "items": [
+      {
+       "title": "一张卡只问一件事",
+       "desc": "事情多就拆成几张，按顺序发。"
+      },
+      {
+       "title": "先给能点开的东西",
+       "desc": "链接、截图、文件。没看到东西就没法决定。"
+      },
+      {
+       "title": "第一个选项是推荐",
+       "desc": "2–3 个选项，推荐理由说对你有什么好处。"
+      },
+      {
+       "title": "不出现代码",
+       "desc": "术语第一次出现配一句白话。"
+      },
+      {
+       "title": "说清不决定的后果",
+       "desc": "卡住哪一步、会不会多花钱。"
+      }
+     ],
+     "terminal": {
+      "title": "确认卡示例",
+      "lines": [
+       "✋ 确认卡 · 第 2 关 · 设计确认",
+       "做了什么：按你选的「清爽蓝」做好了原型，共 4 个页面",
+       "请你看：prototype/index.html（建议手机上也打开）",
+       "需要你决定：",
+       "  A. 样子就定这样（推荐：后面改样子比现在贵得多）",
+       "  B. 要改：说哪一页、哪里不喜欢",
+       "不决定的后果：第 3 关排计划时页面数量不确定",
+       "",
+       "> A",
+       "好，按 A：设计定稿，已写进 .ship/progress.md"
+      ]
+     },
+     "read": {
+      "lead": "确认卡是你和 AI 之间唯一的「接口」：它把技术细节挡在外面，只留下你需要做的那个决定。",
+      "bullets": [
+       "你回复 A、B，或直接说想法都可以。",
+       "AI 收到后先用一句话复述结果，再写进 .ship/progress.md 的决策记录。"
+      ]
+     }
+    },
+    {
+     "id": "p12",
+     "layout": "grid",
+     "cols": 2,
+     "kicker": "三 · 红线",
+     "title": "这四类动作，<em>任何时候都先问你<\/em>",
+     "cards": [
+      {
+       "tag": "花钱",
+       "title": "买域名、升级付费套餐、收费 API 批量生成",
+       "desc": "卡片里写清花多少钱。"
+      },
+      {
+       "tag": "不可逆",
+       "title": "删数据或文件、覆盖线上数据库、强制推送",
+       "desc": "写清删掉什么、能不能恢复。"
+      },
+      {
+       "tag": "对外",
+       "title": "正式发布、公开仓库、给真实用户发消息",
+       "desc": "写清谁会看到。"
+      },
+      {
+       "tag": "批量生成",
+       "title": "出图、视频、配音超过 1 个",
+       "desc": "写清一共生成多少个，先样后批。"
+      }
+     ],
+     "read": {
+      "lead": "红线动作不在固定卡点上，遇到就临时发卡。",
+      "bullets": [
+       "第 0 关装的工具都不收费，开装前也会先问。",
+       "装不上时，AI 不会去改系统设置、关安全选项或强行安装。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "四 · 它是怎么运作的",
+   "pages": [
+    {
+     "id": "p13",
+     "layout": "flow",
+     "kicker": "四 · 调用流程",
+     "title": "你说一句「继续」，<em>AI 这样接上<\/em>",
+     "steps": [
+      {
+       "n": "01",
+       "title": "读进度",
+       "desc": "读 .ship/progress.md 和 Git 状态，核对实际情况，告诉你现在在哪一步。"
+      },
+      {
+       "n": "02",
+       "title": "进当前关的 Skill",
+       "desc": "总入口 zero-ship 听懂你的话，调用对应的关卡 Skill。"
+      },
+      {
+       "n": "03",
+       "title": "产出写进文件",
+       "desc": "需求、设计、计划、测试报告……都落成文件，不只留在聊天里。"
+      },
+      {
+       "n": "04",
+       "title": "需要你决定就发卡",
+       "desc": "遇到卡点或红线动作，停下来发确认卡。"
+      },
+      {
+       "n": "05",
+       "title": "存档，开新会话",
+       "desc": "更新进度；进入下一关时提示你开一个干净的新会话。"
+      }
+     ],
+     "read": {
+      "lead": "整个系统的「记忆」在文件里，不在 AI 脑子里。所以隔几天再说「继续」也接得上，中途换一个 AI 也接得上。",
+      "bullets": [
+       "progress.md 记三样东西：已完成的关卡、当前进行中的交接（目标 / 已做 / 未做 / 卡在哪 / 下一步）、决策记录。"
+      ]
+     }
+    },
+    {
+     "id": "p14",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "四 · Skill 地图",
+     "title": "<em>11 个 Skill<\/em>，各管一段",
+     "cards": [
+      {
+       "tag": "总入口",
+       "title": "zero-ship",
+       "desc": "新建项目、「继续」、汇报进度、更新 Zero Ship。每个新会话的第一步。"
+      },
+      {
+       "tag": "0–1 关",
+       "title": "ship-setup · ship-prd",
+       "desc": "环境体检与 Hello 部署；一问一答写需求。"
+      },
+      {
+       "tag": "2–3 关",
+       "title": "ship-design · ship-plan",
+       "desc": "风格样张与原型；技术方案、模块清单、费用。"
+      },
+      {
+       "tag": "4–5 关",
+       "title": "ship-build · ship-test",
+       "desc": "逐模块开发与验收；全量回归与安全检查。"
+      },
+      {
+       "tag": "6–8 关",
+       "title": "ship-launch · ship-ops · ship-learn",
+       "desc": "上线回查；监控备份运维；经验沉淀。"
+      },
+      {
+       "tag": "按需",
+       "title": "ship-media",
+       "desc": "出图、视频、配音、批量数据：先出 1 个样，确认再批量。"
+      }
+     ],
+     "read": {
+      "lead": "Skill 只放一份在 .agents/skills/，规则只写一份 AGENTS.md；Claude、Codex、Gemini CLI 的入口都指向它们，所以换哪个 AI 读的都是同一套。",
+      "bullets": [
+       "能直接用上游现成 Skill（gstack、Figma、Anthropic 官方）的，就不自己重写。例如 ship-prd 基于 gstack 的 office-hours 改编，ship-plan 基于 plan-eng-review，ship-test 基于 qa。"
+      ]
+     }
+    },
+    {
+     "id": "p15",
+     "layout": "grid",
+     "cols": 2,
+     "kicker": "四 · 多个 AI",
+     "title": "一个主力，<em>其余按需加入<\/em>",
+     "cards": [
+      {
+       "tag": "主力",
+       "title": "规划、写代码、操作电脑",
+       "desc": "Claude、Codex、Gemini CLI 任选一个最顺手的，全程在场。"
+      },
+      {
+       "tag": "第二意见",
+       "title": "交叉审查、出图",
+       "desc": "主力之外的另一个 AI（常用 Codex）；没有就开一个只读分身来审。用在第 2、3、4 关。"
+      },
+      {
+       "tag": "调研员",
+       "title": "查最新资料、读超长文档",
+       "desc": "Gemini，或主力自己联网查。用在第 1 关查竞品、第 3 关查选型。"
+      },
+      {
+       "tag": "视听",
+       "title": "视频、配音、音效",
+       "desc": "Grok Imagine，收费，产品需要时才开。"
+      }
+     ],
+     "read": {
+      "lead": "主线只需要一个 AI。多一个「第二意见」的价值很实在：首个实战项目里，审查采纳了 30 多条意见，包括「假的已复制提示」「读屏软件读不出 ✋」这类真问题。",
+      "bullets": [
+       "写代码始终只在一处进行；并行的子 agent 只读不写。"
+      ]
+     }
+    },
+    {
+     "id": "p16",
+     "layout": "flow",
+     "kicker": "四 · 经验飞轮",
+     "title": "做得越多，<em>下一个越快<\/em>",
+     "steps": [
+      {
+       "n": "01",
+       "title": "做项目",
+       "desc": "一关一关走完 0–8 关。"
+      },
+      {
+       "n": "02",
+       "title": "踩坑与好做法",
+       "desc": "第 8 关回顾：哪里返工、哪里卡住、哪个提示词好用、你纠正过 AI 什么。"
+      },
+      {
+       "n": "03",
+       "title": "存进 my/",
+       "desc": "个人规则、风格库、提示词、案例；重复 2 次以上的流程做成 Skill。"
+      },
+      {
+       "n": "04",
+       "title": "下一个项目先读 my/",
+       "desc": "AI 开工就带着你的习惯和教训。通用的问题反馈给维护者，合进主线。"
+      }
+     ],
+     "read": {
+      "lead": "my/ 是你自己的经验库，更新 Zero Ship 时不会被覆盖。",
+      "bullets": [
+       "经验分三类：项目内的写进 docs/lessons.md；跨项目的写进 my/；重复做过的流程做成 Skill 放进 my/skills/。",
+       "写入前 AI 列建议清单，你勾选后才写。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "五 · 上手",
+   "pages": [
+    {
+     "id": "p17",
+     "layout": "split-term",
+     "kicker": "五 · 快速开始",
+     "title": "<em>五步<\/em>跑起来",
+     "items": [
+      {
+       "title": "让 AI 克隆仓库",
+       "desc": "把右边第一句话发给 AI（Claude 桌面 App 要在 Code 页新建会话）。"
+      },
+      {
+       "title": "用这个文件夹开新会话",
+       "desc": "说「开始第 0 关」。Worktree 开关保持关闭。"
+      },
+      {
+       "title": "跟着做环境体检",
+       "desc": "缺什么装什么；装 Homebrew 时输开机密码，屏幕不显示是正常的。"
+      },
+      {
+       "title": "说出你的想法",
+       "desc": "演练跑通后，回到 zero-ship 开新会话，说「我想做一个个人主页」。"
+      },
+      {
+       "title": "进项目文件夹说「继续」",
+       "desc": "项目建在 ~/Documents/projects/ 下，从第 1 关开始。"
+      }
+     ],
+     "terminal": {
+      "title": "发给 AI 的话",
+      "lines": [
+       "> 帮我把 https://github.com/diaojz/zero-ship 克隆到",
+       "  ~/Documents/zero-ship。克隆好后告诉我怎么用这个文件夹开新会话。",
+       "",
+       "$ cd ~/Documents/zero-ship && claude",
+       "> 开始第 0 关",
+       "✓ Git · Node.js · GitHub · Vercel 体检通过",
+       "✓ Hello 页面已部署",
+       "",
+       "> 我想做一个个人主页",
+       "✓ 已建好 ~/Documents/projects/<项目名>",
+       "",
+       "$ cd ~/Documents/projects/<项目名> && claude",
+       "> 继续"
+      ]
+     },
+     "read": {
+      "lead": "用桌面 App 的话，命令那几行都不用敲：在 App 里选文件夹新建会话就等于 cd + 启动。",
+      "bullets": [
+       "Codex App：新建任务 → 选文件夹 → Local 模式。",
+       "命令行：cd 到文件夹，输入 claude、codex 或 gemini。",
+       "全新 Mac 第一次克隆可能弹窗装「命令行开发者工具」，点安装，装完让 AI 重试。"
+      ]
+     }
+    },
+    {
+     "id": "p18",
+     "layout": "keys",
+     "kicker": "五 · 常用说法",
+     "title": "记住这几句话<em>就够了<\/em>",
+     "keys": [
+      {
+       "key": "继续",
+       "title": "读进度、核对状态、接着做",
+       "desc": "每次开工都说这一句。"
+      },
+      {
+       "key": "现在到哪了",
+       "title": "汇报进度和下一步",
+       "desc": ""
+      },
+      {
+       "key": "这里不对",
+       "title": "问清哪里不对，回到对应关卡改",
+       "desc": "并记进决策记录。"
+      },
+      {
+       "key": "加个功能",
+       "title": "先补需求和计划，再动手",
+       "desc": "不直接写代码：回第 1 关补 PRD，第 3 关加模块。"
+      },
+      {
+       "key": "回到昨天那版",
+       "title": "说明影响，你确认后回退",
+       "desc": ""
+      },
+      {
+       "key": "网站打不开了",
+       "title": "按运维手册排查",
+       "desc": ""
+      },
+      {
+       "key": "更新 Zero Ship",
+       "title": "先说清版本变化，再拉最新版",
+       "desc": "不动你的 my/。"
+      }
+     ],
+     "read": {
+      "lead": "不用记命令，只用记这几句人话。",
+      "bullets": [
+       "卡住了：把报错原文或截图发给 AI，说「帮我看看」。同一个问题试 2 次不行，它会停下来用人话告诉你卡在哪。",
+       "还解决不了，去 GitHub 问题反馈页选「卡住求助」。发出前去掉密钥、邮箱和私有链接。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "六 · 技术与安全",
+   "pages": [
+    {
+     "id": "p19",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "六 · 默认技术栈",
+     "title": "选 <em>AI 最熟、资料最多<\/em>的技术",
+     "cards": [
+      {
+       "tag": "网页",
+       "title": "Next.js + TypeScript",
+       "desc": "AI 写得最稳，前后端能放在一个项目里。"
+      },
+      {
+       "tag": "样式",
+       "title": "Tailwind CSS + shadcn/ui",
+       "desc": "好看统一，AI 改起来不容易乱。"
+      },
+      {
+       "tag": "数据",
+       "title": "Supabase（Postgres）",
+       "desc": "有可读的后台，登录和存储开箱即用，以后能迁走。"
+      },
+      {
+       "tag": "部署",
+       "title": "Vercel",
+       "desc": "连上 GitHub 自动部署，每个分支自带预览链接，方便验收。"
+      },
+      {
+       "tag": "域名",
+       "title": "Cloudflare",
+       "desc": "价格透明，DNS 改动生效快。"
+      },
+      {
+       "tag": "监控",
+       "title": "Vercel Analytics + Sentry",
+       "desc": "免费版，出错第一时间知道。"
+      }
+     ],
+     "read": {
+      "lead": "技术选型 AI 自己定，你在第 3 关只看「人话版」结论。",
+      "bullets": [
+       "需要时再加：收款 Stripe、邮件 Resend、手机 App 用 Expo（和网页共用 TypeScript 与 Supabase）。",
+       "国内上线分支：要 ICP 备案（通常几周），改用国内云 + Docker + 云数据库。默认推荐海外：免备案、当天上线。"
+      ]
+     }
+    },
+    {
+     "id": "p20",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "六 · 安全底线",
+     "title": "「能跑」不等于「安全」：<em>六条硬要求<\/em>",
+     "cards": [
+      {
+       "tag": "01",
+       "title": "密钥不进浏览器",
+       "desc": "只放 .env.local 和 Vercel 环境变量，前端代码绝不出现。"
+      },
+      {
+       "tag": "02",
+       "title": "每张表开 RLS",
+       "desc": "数据库自己检查谁能看哪一行，默认不给公开角色任何权限。"
+      },
+      {
+       "tag": "03",
+       "title": "越权测试",
+       "desc": "用公开 key 直接访问，确认私有数据读不到、改不了、删不掉。"
+      },
+      {
+       "tag": "04",
+       "title": "提交走服务端",
+       "desc": "先校验长度格式，再限频 + 蜜罐防刷，通过才写库。"
+      },
+      {
+       "tag": "05",
+       "title": "上线前查漏",
+       "desc": "/.env、/.git 访问不到，前端代码里搜不到密钥。"
+      },
+      {
+       "tag": "06",
+       "title": "泄露即作废",
+       "desc": "密钥在聊天、截图或 Git 里出现过一次，立即换新。"
+      }
+     ],
+     "read": {
+      "lead": "2025 到 2026 年间，大量「凭感觉写」的 AI 应用因为这些问题泄露了用户数据，所以每一条都是硬性的。",
+      "bullets": [
+       "第 5 关逐条打勾，不适用的写明原因。",
+       "收集手机号、邮箱时只收必要字段，表单旁说明用途，附简短隐私说明页。"
+      ]
+     }
+    },
+    {
+     "id": "p21",
+     "layout": "split-term",
+     "kicker": "六 · 项目长什么样",
+     "title": "每一关的产出，<em>都在一个文件夹里<\/em>",
+     "items": [
+      {
+       "title": "一个产品一个仓库",
+       "desc": "前端、后端、素材分子文件夹，代码在你自己的 GitHub 私有仓库。"
+      },
+      {
+       "title": "文档按关卡排",
+       "desc": "prd → design → plan → specs → test-report → launch → runbook → lessons。"
+      },
+      {
+       "title": "进度在 .ship/",
+       "desc": "换 AI、隔几天都能接上。"
+      },
+      {
+       "title": "两种分支",
+       "desc": "main 永远能跑能上线；feat/<功能名> 做完合回并删除。"
+      }
+     ],
+     "terminal": {
+      "title": "~/Documents/projects/my-product",
+      "lines": [
+       "my-product/",
+       "├── AGENTS.md          AI 规则正本",
+       "├── .ship/progress.md  关卡进度与交接",
+       "├── docs/",
+       "│   ├── prd.md         第 1 关",
+       "│   ├── design.md      第 2 关",
+       "│   ├── plan.md        第 3 关",
+       "│   ├── specs/         第 4 关",
+       "│   ├── test-report.md 第 5 关",
+       "│   ├── launch.md      第 6 关",
+       "│   ├── runbook.md     第 7 关",
+       "│   └── lessons.md     第 8 关",
+       "├── prototype/         可点击原型",
+       "├── app/               网页（Next.js）",
+       "└── assets/_prompts/   生成提示词与样张"
+      ]
+     },
+     "read": {
+      "lead": "代码和网站都归你：仓库在你自己的 GitHub，网站在你自己的 Vercel，不依赖 Zero Ship，也不被哪个平台锁住。",
+      "bullets": [
+       "提交前必查：暂存区不能有密钥、.env 文件、个人信息、本机绝对路径。",
+       "第 0 关会装 Fork（Git 图形界面），像翻相册一样看每次改了什么、点一下回到任意版本。"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "七 · 成本、案例与现状",
+   "pages": [
+    {
+     "id": "p22",
+     "layout": "grid",
+     "cols": 2,
+     "kicker": "七 · 要花多少钱",
+     "title": "除了 AI 订阅，<em>大多 0 元起步<\/em>",
+     "cards": [
+      {
+       "tag": "必需",
+       "title": "AI 订阅或用量费",
+       "desc": "唯一的必需开销，以各家说明为准。"
+      },
+      {
+       "tag": "0 元",
+       "title": "网站发布",
+       "desc": "第一章用 Vercel 免费方案和默认网址。数据库 Supabase 也有免费额度。"
+      },
+      {
+       "tag": "可选",
+       "title": "自己的域名",
+       "desc": "第 6 关再买，常见后缀每年几十元起，AI 先报价、你确认再买。"
+      },
+      {
+       "tag": "可选",
+       "title": "图片、视频、配音",
+       "desc": "产品需要才用，按量收费，一律先出 1 个样再批量。"
+      }
+     ],
+     "read": {
+      "lead": "每个项目在第 3 关都会给你一张费用表。",
+      "bullets": [
+       "时间上：首个实战案例两天走完 0–8 关。第一次会慢一些，但进度都在文件里，可以分多次做完。"
+      ]
+     }
+    },
+    {
+     "id": "p23",
+     "layout": "grid",
+     "cols": 3,
+     "kicker": "七 · 实战案例",
+     "title": "首个项目：<em>两天跑完 0–8 关<\/em>",
+     "cards": [
+      {
+       "tag": "成果",
+       "title": "ship.diaoye.org",
+       "desc": "Zero Ship 自己的介绍页。第一章纯静态，4 个模块，每月 0 元，打 v1.0.0。"
+      },
+      {
+       "tag": "坑 1",
+       "title": "设计改了三轮",
+       "desc": "没在出样张前问清「读者是零基础的成年人」。教训：第 1 关先列固定名词表、找真实说法。"
+      },
+      {
+       "tag": "坑 2",
+       "title": "首次部署谁都能看",
+       "desc": "Vercel 默认保护不覆盖正式域名。已写进 ship-build：模块 1 就改成「全部部署」保护。"
+      }
+     ],
+     "read": {
+      "lead": "这个项目是 Zero Ship 的实战验收：跑关过程中发现的 15 个框架问题，全部回修进了 Zero Ship 本身。",
+      "bullets": [
+       "第三个坑：教用户操作的步骤和 README 对不上——原型让 AI「下载并打开文件夹」，AI 做不到，最后统一成和 README 快速开始一致。",
+       "下次会做：每个模块都让第二个 AI 只读审查；测试的预期文字单独写，不从页面数据里读。"
+      ]
+     }
+    },
+    {
+     "id": "p24",
+     "layout": "flow",
+     "kicker": "七 · 现状与路线",
+     "title": "现在走到<em>哪一步了<\/em>",
+     "steps": [
+      {
+       "n": "W1–3",
+       "title": "顶层设计 + 第 0–3 关",
+       "desc": "workflow、规范、总入口、需求设计方案 Skill。✅"
+      },
+      {
+       "n": "W4–6",
+       "title": "第 4–8 关",
+       "desc": "开发、测试、上线、运维、沉淀 Skill 与参考库。✅"
+      },
+      {
+       "n": "W7–8",
+       "title": "实战验收 + 公开",
+       "desc": "跑通首个项目，MIT 开源，加入版本管理（v0.10.0）。✅"
+      },
+      {
+       "n": "W9",
+       "title": "多 AI 实测",
+       "desc": "用 Codex、Gemini CLI 各走一遍第 0 关和新建项目，修完发 v1.0.0。⬜"
+      }
+     ],
+     "read": {
+      "lead": "当前版本 v0.10：第 0–8 关的流程和 Skill 已齐备，首个项目已用 Claude Code 跑完全程。",
+      "bullets": [
+       "待办：用一个报名表或留言板项目把第二章完整跑一遍。",
+       "持续迭代：学员能感受到的改动写进 CHANGELOG；对 AI 说「更新 Zero Ship」就能升级。"
+      ]
+     }
+    },
+    {
+     "id": "p25",
+     "layout": "quote",
+     "kicker": "ZERO SHIP",
+     "title": "你决定<em>做什么<\/em>，AI 负责<em>做出来<\/em>。",
+     "sub": "说一句「继续」，从第 0 关开始。",
+     "read": {
+      "lead": "回顾整件事：一套手册（0–8 关 + 11 个 Skill），一张接口（确认卡），一份记忆（进度文件），一个飞轮（my/ 经验库）。",
+      "bullets": [
+       "仓库：github.com/diaojz/zero-ship",
+       "介绍页：ship.diaoye.org"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DECK;
+  var pages = [];
+  D.sections.forEach(function (sec) {
+    sec.pages.forEach(function (p) { p._sec = sec.name; pages.push(p); });
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var shell = $('shell'), view = $('view'), canvas = $('canvas');
+  var mq = window.matchMedia('(max-width: 760px)');
+  var isMobile = function () { return mq.matches; };
+
+  var cur = 0, step = 0;
+
+  /* ---------- 文本工具 ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function md(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  /* 标题只允许 <em> 这一个标签 */
+  function ttl(s) { return esc(s).replace(/&lt;(\/?)em&gt;/g, '<$1em>'); }
+  function plain(s) { return String(s || '').replace(/<[^>]+>/g, ''); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- 分步计划 ---------- */
+  function per(p) { return (p.cards || []).length > 4 ? 2 : 1; }
+  function states(p) {
+    switch (p.layout) {
+      case 'grid': return Math.max(1, Math.ceil(p.cards.length / per(p)));
+      case 'flow': return Math.max(1, p.steps.length);
+      case 'keys': return Math.max(1, p.keys.length);
+      case 'split-term': return Math.max(1, p.items.length);
+      default: return 1;
+    }
+  }
+
+  /* ---------- 各版式 ---------- */
+  function head(p) {
+    return '<div class="kicker">' + esc(p.kicker) + '</div>' +
+      '<h1 class="ttl">' + ttl(p.title) + '</h1>' +
+      (p.sub ? '<p class="subt">' + esc(p.sub) + '</p>' : '');
+  }
+  var LV = [['0', '装备'], ['1', '想清楚', 1], ['2', '看得见', 1], ['3', '拆得开', 1], ['4', '造出来', 1], ['5', '验得住'], ['6', '上线', 1], ['7', '守得住'], ['8', '沉淀']];
+  function chapter(p) {
+    return '<div class="ch-l"><div class="kicker">' + esc(p.kicker) + '</div>' +
+      '<h1 class="ch-t">' + ttl(p.title) + '</h1>' +
+      '<p class="ch-s">' + esc(p.sub) + '</p>' +
+      '<div class="ch-meta"><span class="pill">0–8 关</span><span class="pill">11 个 Skill</span><span class="pill">5 个确认点</span><span class="pill">' + esc(D.version) + '</span></div></div>' +
+      '<div class="ch-r" aria-hidden="true">' + LV.map(function (l) {
+        return '<div class="lv' + (l[2] ? ' flag' : '') + '"><b>' + l[0] + '</b>' + l[1] + (l[2] ? '<small>✋ 确认</small>' : '') + '</div>';
+      }).join('') + '</div>';
+  }
+  function grid(p) {
+    var k = per(p), n = p.cards.length, cols = p.cols || 3;
+    var rows = Math.ceil(n / cols);
+    var cls = 'grid c' + cols + (rows >= 3 ? ' dense' : '');
+    return '<div class="' + cls + '" style="grid-template-columns:repeat(' + cols + ',1fr)">' +
+      p.cards.map(function (c, j) {
+        var inner = '<h3>' + esc(c.title) + '</h3>' + (c.desc ? '<p>' + esc(c.desc) + '</p>' : '');
+        return '<div class="card st" data-s="' + Math.floor(j / k) + '"><span class="tag">' + esc(c.tag) + '</span>' +
+          (cols === 2 ? '<div>' + inner + '</div>' : inner) + '</div>';
+      }).join('') + '</div>';
+  }
+  function flow(p) {
+    return '<div class="flow">' + p.steps.map(function (s, j) {
+      return (j ? '<span class="arr st-a" data-s="' + j + '">→</span>' : '') +
+        '<div class="fl st" data-s="' + j + '"><span class="fn">' + esc(s.n) + '</span><b>' + esc(s.title) + '</b><p>' + esc(s.desc) + '</p></div>';
+    }).join('') + '</div>';
+  }
+  function keys(p) {
+    return '<div class="keys' + (p.keys.length > 5 ? ' two' : '') + '">' + p.keys.map(function (k, j) {
+      return '<div class="ky st" data-s="' + j + '"><span class="k">' + esc(k.key) + '</span><div><b>' + esc(k.title) + '</b>' +
+        (k.desc ? '<p>' + esc(k.desc) + '</p>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function lineCls(l) {
+    var t = l.replace(/^\s+/, '');
+    if (t[0] === '>') return 'ps';
+    if (t[0] === '✓') return 'ok';
+    if (t[0] === '$') return 'cmd';
+    return '';
+  }
+  function splitTerm(p) {
+    var t = p.terminal || { lines: [] };
+    return '<div class="split"><div class="split-l">' + p.items.map(function (it, j) {
+      return '<div class="it st" data-s="' + j + '"><i>' + (j + 1) + '</i><div><b>' + esc(it.title) + '</b><p>' + esc(it.desc) + '</p></div></div>';
+    }).join('') + '</div><div class="term"><div class="term-h"><i></i><i></i><i></i><span>' + esc(t.title) + '</span></div><div class="term-b">' +
+      t.lines.map(function (l) { return '<div class="l ' + lineCls(l) + '">' + esc(l) + '</div>'; }).join('') +
+      '</div></div></div>';
+  }
+  function quote(p) {
+    return '<div class="kicker">' + esc(p.kicker) + '</div><h1 class="q-t">' + ttl(p.title) + '</h1>' +
+      (p.sub ? '<p class="q-s">' + esc(p.sub) + '</p>' : '');
+  }
+
+  function pageHTML(p, i) {
+    var n = states(p), dots = '';
+    if (n > 1) { for (var d = 0; d < n; d++) dots += '<i data-d="' + d + '"></i>'; }
+    var foot = '<div class="foot"><span>' + esc(p._sec) + '</span><span class="dots">' + dots + '</span><span>Zero Ship · 作者 ' + esc(D.author) + '</span></div>';
+    if (p.layout === 'chapter') return '<section class="pg ch">' + chapter(p) + '</section>';
+    if (p.layout === 'quote') return '<section class="pg qt">' + quote(p) + foot + '</section>';
+    var body = { grid: grid, flow: flow, keys: keys, 'split-term': splitTerm }[p.layout];
+    return '<section class="pg">' + head(p) + '<div class="body">' + (body ? body(p) : '') + '</div>' + foot + '</section>';
+  }
+
+  /* ---------- 渲染 ---------- */
+  function paintSteps() {
+    var mob = isMobile();
+    canvas.querySelectorAll('.st').forEach(function (el) {
+      var s = +el.dataset.s;
+      el.classList.toggle('on', mob || s <= step);
+      el.classList.toggle('cur', !mob && s === step && states(pages[cur]) > 1);
+    });
+    canvas.querySelectorAll('.st-a').forEach(function (el) {
+      el.classList.toggle('on', mob || +el.dataset.s <= step);
+    });
+    canvas.querySelectorAll('.dots i').forEach(function (el) {
+      var d = +el.dataset.d;
+      el.classList.toggle('on', d <= step);
+      el.classList.toggle('cur', d === step);
+    });
+  }
+
+  function render(dir) {
+    var p = pages[cur];
+    canvas.innerHTML = pageHTML(p, cur);
+    var pg = canvas.firstChild;
+    if (dir) { pg.classList.add('enter'); if (dir < 0) pg.classList.add('back'); }
+    paintSteps();
+
+    var total = pages.length;
+    var cnt = '<b>' + pad(cur + 1) + '</b> / ' + pad(total);
+    $('count').innerHTML = cnt; $('mCount').innerHTML = cnt; $('maxCount').innerHTML = pad(cur + 1) + ' / ' + pad(total);
+    $('crumb').innerHTML = esc(p._sec) + ' · <b>' + esc(plain(p.title)) + '</b>';
+    $('progBar').style.width = ((cur + 1) / total * 100) + '%';
+    $('mbPrev').disabled = cur === 0;
+    $('mbNext').textContent = cur === total - 1 ? '已到最后' : '下一页 →';
+
+    document.querySelectorAll('.toc-it').forEach(function (el) {
+      var on = +el.dataset.i === cur;
+      el.classList.toggle('on', on);
+      if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
+    var onEl = document.querySelector('.toc-it.on');
+    if (onEl && onEl.scrollIntoView) onEl.scrollIntoView({ block: 'nearest' });
+
+    var r = p.read || {};
+    $('readBody').innerHTML = '<p class="rd-t">' + ttl(p.title) + '</p>' +
+      (r.lead ? '<p class="rd-lead">' + md(r.lead) + '</p>' : '') +
+      ((r.bullets || []).length ? '<ul>' + r.bullets.map(function (b) { return '<li>' + md(b) + '</li>'; }).join('') + '</ul>' : '');
+
+    if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
+    document.title = plain(p.title) + ' · Zero Ship 放映稿';
+    if (isMobile()) window.scrollTo(0, 0);
+  }
+
+  function goto(i, s, dir) {
+    cur = Math.max(0, Math.min(pages.length - 1, i));
+    step = s === 'last' ? states(pages[cur]) - 1 : (s || 0);
+    render(dir);
+  }
+  function next() {
+    if (!isMobile() && step < states(pages[cur]) - 1) { step++; paintSteps(); return; }
+    if (cur < pages.length - 1) goto(cur + 1, 0, 1);
+  }
+  function prev() {
+    if (!isMobile() && step > 0) { step--; paintSteps(); return; }
+    if (cur > 0) goto(cur - 1, isMobile() ? 0 : 'last', -1);
+  }
+
+  /* ---------- 目录 ---------- */
+  $('tocTitle').textContent = D.title;
+  $('tocVer').innerHTML = esc(D.sub) + '<br>' + esc(D.version);
+  var html = '', idx = 0;
+  D.sections.forEach(function (sec) {
+    html += '<div class="toc-sec">' + esc(sec.name) + '</div>';
+    sec.pages.forEach(function (p) {
+      html += '<button class="toc-it" type="button" data-i="' + idx + '"><i>' + pad(idx + 1) + '</i><span>' + esc(plain(p.title)) + '</span></button>';
+      idx++;
+    });
+  });
+  $('tocList').innerHTML = html;
+  $('tocList').addEventListener('click', function (e) {
+    var b = e.target.closest('.toc-it');
+    if (!b) return;
+    var i = +b.dataset.i;
+    goto(i, 0, i >= cur ? 1 : -1);
+    shell.classList.remove('mtoc');
+  });
+
+  /* ---------- 画布缩放 ---------- */
+  function fit() {
+    if (isMobile()) { canvas.style.setProperty('--sc', 1); return; }
+    var r = view.getBoundingClientRect();
+    if (!r.width) return;
+    var padPx = shell.classList.contains('max') || document.fullscreenElement ? 0 : 32;
+    var aw = r.width - padPx, ah = r.height - padPx;
+    var ch = Math.round(Math.max(900, Math.min(1200, 1600 * ah / aw)));
+    canvas.style.setProperty('--ch', ch + 'px');
+    canvas.style.setProperty('--sc', Math.max(0.2, Math.min(aw / 1600, ah / ch)));
+  }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(view);
+  mq.addEventListener ? mq.addEventListener('change', function () { fit(); paintSteps(); }) : mq.addListener(function () { fit(); paintSteps(); });
+
+  /* ---------- 开关 ---------- */
+  function toggleToc() {
+    if (isMobile()) { shell.classList.remove('reading'); shell.classList.toggle('mtoc'); }
+    else shell.classList.toggle('notoc');
+  }
+  function toggleRead() {
+    if (isMobile()) shell.classList.remove('mtoc');
+    var on = shell.classList.toggle('reading');
+    $('bRead').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function toggleMax(force) {
+    var on = typeof force === 'boolean' ? force : !shell.classList.contains('max');
+    shell.classList.toggle('max', on);
+    setTimeout(fit, 400);
+  }
+  function toggleFull() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+  document.addEventListener('fullscreenchange', function () { setTimeout(fit, 50); });
+
+  $('bToc').onclick = toggleToc; $('mbToc').onclick = toggleToc;
+  $('bRead').onclick = toggleRead; $('mbRead').onclick = toggleRead; $('rdClose').onclick = toggleRead;
+  $('bMax').onclick = function () { toggleMax(); };
+  $('maxExit').onclick = function () { toggleMax(false); };
+  $('bFull').onclick = toggleFull; $('maxFull').onclick = toggleFull;
+  $('nzL').onclick = prev; $('nzR').onclick = next;
+  $('mbPrev').onclick = prev; $('mbNext').onclick = next;
+  $('mask').onclick = function () { shell.classList.remove('mtoc', 'reading'); $('bRead').setAttribute('aria-pressed', 'false'); };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+    else if (k === 'Home') goto(0, 0, -1);
+    else if (k === 'End') goto(pages.length - 1, 0, 1);
+    else if (k === 't' || k === 'T') toggleToc();
+    else if (k === 'r' || k === 'R') toggleRead();
+    else if (k === 'b' || k === 'B') toggleMax();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 'Escape') { if (shell.classList.contains('max')) toggleMax(false); shell.classList.remove('mtoc'); }
+  });
+
+  /* 手机左右滑动翻页 */
+  var tx = null, ty = null;
+  view.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  view.addEventListener('touchend', function (e) {
+    if (tx == null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)();
+    tx = null;
+  });
+
+  /* ---------- 启动 ---------- */
+  function fromHash() {
+    var id = location.hash.slice(1);
+    for (var i = 0; i < pages.length; i++) if (pages[i].id === id) return i;
+    return 0;
+  }
+  window.addEventListener('hashchange', function () { var i = fromHash(); if (i !== cur) goto(i, 0, i > cur ? 1 : -1); });
+  fit();
+  goto(fromHash(), 0, 0);
+})();
+</script>
+</body>
+</html>
