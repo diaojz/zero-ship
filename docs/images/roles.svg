@@ -34,7 +34,7 @@
   <text x="726" y="306" font-size="15" font-weight="400" fill="#0f1115" text-anchor="start">出问题排查和修复</text>
   <rect x="702" y="339" width="210" height="82" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
   <text x="807" y="370" font-size="17" font-weight="700" fill="#2563eb" text-anchor="middle">AI 全包</text>
-  <text x="807" y="391" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">技术问题不问学员</text>
+  <text x="807" y="391" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">技术问题不打扰你</text>
   <text x="807" y="410" font-size="14" font-weight="400" fill="#5b6170" text-anchor="middle">事后用大白话交代</text>
   <text x="480" y="126" font-size="18" font-weight="700" fill="#0f1115" text-anchor="middle">✋ 确认卡</text>
   <text x="329" y="163" font-size="15" font-weight="700" fill="#0f1115" text-anchor="start">五个确认点</text>
@@ -53,7 +53,7 @@
   <rect x="329" y="307" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
   <text x="402.0" y="329" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">花钱</text>
   <rect x="485" y="307" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
-  <text x="558.0" y="329" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">不可逆</text>
+  <text x="558.0" y="329" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">删除或覆盖</text>
   <rect x="329" y="349" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>
   <text x="402.0" y="371" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">对外发布</text>
   <rect x="485" y="349" width="146" height="33" rx="13" fill="#fff7f7" stroke="#e5e7eb" stroke-width="1.5"/>

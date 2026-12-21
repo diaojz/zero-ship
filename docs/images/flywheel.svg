@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">做一个项目，存一次经验，下一个更快</title>
+  <desc id="desc">做项目，第 8 关把经验存进 my/，下个项目开工时 AI 先读 my/，然后回到做项目，形成循环。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="299" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="32" y="48" font-size="24" font-weight="700" fill="#0f1115">做一个项目，存一次经验，下一个更快</text>
+
+  <rect x="32" y="84" width="264" height="132" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="56" y="120" font-size="14" font-weight="700" fill="#2563eb">第 0–7 关</text>
+  <text x="56" y="150" font-size="18" font-weight="700" fill="#0f1115">做项目</text>
+  <text x="56" y="180" font-size="14" fill="#5b6170">踩到的坑、你纠正 AI 的地方、</text>
+  <text x="56" y="200" font-size="14" fill="#5b6170">好用的提示词，都记下来</text>
+
+  <rect x="348" y="84" width="264" height="132" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="372" y="120" font-size="14" font-weight="700" fill="#2563eb">第 8 关</text>
+  <text x="372" y="150" font-size="18" font-weight="700" fill="#0f1115">存进 my/ 经验库</text>
+  <text x="372" y="180" font-size="14" fill="#5b6170">你勾选哪些值得留下：</text>
+  <text x="372" y="200" font-size="14" fill="#5b6170">个人规则、风格、提示词、Skill</text>
+
+  <rect x="664" y="84" width="264" height="132" rx="14" fill="#f7f8fa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="688" y="120" font-size="14" font-weight="700" fill="#2563eb">下一个项目</text>
+  <text x="688" y="150" font-size="18" font-weight="700" fill="#0f1115">AI 先读 my/ 再开工</text>
+  <text x="688" y="180" font-size="14" fill="#5b6170">少踩同样的坑，</text>
+  <text x="688" y="200" font-size="14" fill="#5b6170">做出来更合你的口味</text>
+
+  <path d="M302 150H342" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M618 150H658" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M796 222V256H164V222" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <rect x="400" y="244" width="160" height="24" rx="12" fill="#ffffff"/>
+  <text x="480" y="261" font-size="14" fill="#2563eb" text-anchor="middle">再走一遍 0–8 关</text>
+</svg>

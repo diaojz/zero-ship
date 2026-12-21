@@ -45,7 +45,7 @@ mkdir -p "$ZS/.ship" && bash "$S/check.sh" | tee "$ZS/.ship/env-check.md"
 | Zero Ship 关卡 Skill | `bash "$S/link-skills.sh"`：自动识别这台电脑装了哪些 AI，把 `.agents/skills/` 下每个 Skill 链接到它们各自读 Skill 的位置——Claude 读 `~/.claude/skills/`，Codex 和 Gemini CLI 读 `~/.agents/skills/`。已存在的同名项只报告、不覆盖。以后新装了一个 AI，重跑一次即可 | AI |
 | 全局规则 | `bash "$S/write-global-rules.sh"`：把 `templates/global/rules.md` 写进每个已装 AI 的全局规则文件（`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md`），用标记包起来，重复执行只会替换这一段，不动学员原有内容 | AI |
 | gstack 核心包（可选：额外的决策、审查、测试类 Skill，关卡 Skill 不依赖它） | 用 Claude 时：`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup -y`，只装默认的核心包，不加 `--pack`；用 Codex 时再执行 `./setup --host codex` | AI |
-| Fork（看 Git 历史的图形界面） | `brew install --cask fork` | AI |
+| Fork（看 Git 历史的图形界面，可无限期免费试用；告诉学员弹出购买提示时点关闭即可，不用买） | `brew install --cask fork` | AI |
 | ChatGPT（里面的 Codex 做第二意见、出图） | `brew install --cask chatgpt`，学员登录自己的账号 | 可选，学员登录 |
 | Figma | `brew install --cask figma`；Figma 官方插件到第 2 关需要时再装 | 可选 |
 
