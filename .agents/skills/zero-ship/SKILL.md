@@ -87,12 +87,14 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 ## C. 更新 Zero Ship
 
 ```bash
-cd "$ZS" && git status --porcelain && git fetch && git log --oneline HEAD..@{u}
+cd "$ZS" && git status --porcelain && git fetch --tags; git describe --tags --abbrev=0; git describe --tags --abbrev=0 @{u}; git log --oneline HEAD..@{u}
 ```
+
+先说清版本：「你现在是 vA，最新是 vB」（两次 `describe` 的结果；相同就说「已是最新版本，之后还有 N 处小改动」）。没有新提交就告诉学员已是最新，结束。
 
 1. `my/` 和 `.ship/` 不入库，更新碰不到。除此之外如果有学员改过的文件，列出来，用确认卡问：A. 先存一份到 `my/backup-<日期>/` 再还原后更新（推荐）；B. 放弃这些改动；C. 先不更新。
 2. `git pull --ff-only`，然后重跑 `bash "$ZS/.agents/skills/ship-setup/scripts/link-skills.sh"`（新增的关卡 Skill 要链接过去）。
-3. 用人话总结这次更新了什么（看上面的提交列表），不贴提交编号以外的技术细节。
+3. 用人话总结这次更新了什么：以 `$ZS/CHANGELOG.md` 里比当前版本新的几节（含「未发布」）为准，提交列表只作补充，不贴技术细节。有「需要你做」的，逐条带学员做完；跨了主版本（v1 → v2）的，先按那一节的迁移步骤处理正在做的项目，再说「继续」。
 
 ## 进度怎么记（`.ship/progress.md`）
 
