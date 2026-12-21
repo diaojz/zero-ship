@@ -1,6 +1,7 @@
 name: 卡住求助
 description: 跟着 Zero Ship 做项目时卡住了，AI 试了几次也没解决
 title: "[求助] 第 ? 关："
+labels: ["求助"]
 body:
   - type: markdown
     attributes:
