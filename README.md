@@ -138,7 +138,18 @@ zero-ship/
 │   ├── roadmap.md         ← 本仓库的建设进度
 │   ├── images/            ← README 配图（含 Skill 关系、调用流程、人机分工三张 SVG）
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全
-├── .agents/skills/        ← 关卡 Skill：zero-ship（总入口）、ship-setup（第 0 关）… ship-learn（第 8 关）、ship-media（先样后批）
+├── .agents/skills/        ← 所有 Skill（开放标准路径，其他 AI 读同一份）
+│   ├── zero-ship/         ← 总入口：新建项目、说「继续」接着做、更新 Zero Ship、维护进度
+│   ├── ship-setup/        ← 第 0 关 装备：环境体检、装工具、Hello 部署演练
+│   ├── ship-prd/          ← 第 1 关 想清楚：一问一答写成需求文档
+│   ├── ship-design/       ← 第 2 关 看得见：设计规范 + 可点的原型
+│   ├── ship-plan/         ← 第 3 关 拆得开：技术方案、模块清单、费用
+│   ├── ship-build/        ← 第 4 关 造出来：逐模块开发、自测、提交
+│   ├── ship-test/         ← 第 5 关 验得住：回归测试、安全清单
+│   ├── ship-launch/       ← 第 6 关 上线：部署、绑域名、上线回查
+│   ├── ship-ops/          ← 第 7 关 守得住：监控、备份、运维手册
+│   ├── ship-learn/        ← 第 8 关 沉淀：踩坑与经验写回规则和 Skill
+│   └── ship-media/        ← 素材生成：出图、视频、配音，先做 1 个样再批量
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考库：程序员视角工作流、案例
 └── my/                    ← 你自己的经验库。更新本仓库时不会被覆盖
