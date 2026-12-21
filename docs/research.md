@@ -109,6 +109,24 @@ Zero Ship 的关卡 Skill 只负责**串流程、定卡点、管进度**，具�
 | ⑦ 挑毛病 | `ship-polish` | `design-check.sh`、impeccable critique / audit、break-ui |
 | + 记口味 | `ship-learn` | learn-taste、`my/` |
 
+### 4.5 第三轮：补流程上的缺口（2026-12-22）
+
+前两轮把「资料」和「审查」配齐了，第三轮按设计七步逐步找**还没有工具的环节**，每个候选都实际跑过命令再决定（星标为 2026-12-21 GitHub API 实测）：
+
+| 缺口 | 项目 | 星标 | 许可 | 实测 | 结论 |
+|---|---|---:|---|---|---|
+| 学员只会说「我喜欢这个网站」 | [dembrandt](https://github.com/dembrandt/dembrandt) | 4,344 | MIT | `npx dembrandt linear.app --design-md` 生成 416 行 DESIGN.md；`--screenshot` 同时截首屏 | **接入 `ship-style` 第一步**。量出的命名会错位，只当参照 |
+| DESIGN.md 写得对不对没人查 | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | 30,151 | Apache-2.0 | `lint` 查出 linear 规范里一处 1.06:1 的对比度；`export --format css-tailwind / css-vars` 可直接生成样式 | **lint 进 `design-check.sh`，export 进 `ship-build`** |
+| 学员想自己动手调 | [tweakcn](https://github.com/jnsahaj/tweakcn) | 10,665 | Apache-2.0 | 网页工具，打开即用 | **接入 `ship-style` 第五步**：拖滑块调主题，导出 CSS 给 AI |
+| 想一次多看几版 | Claude Design（Anthropic，2026-04-17 推出，Pro 及以上订阅）、[Google Stitch](https://stitch.withgoogle.com)（免费、按月限量，需能访问 Google） | — | 商业服务 | 账号在学员手里 | **可选**：出草稿当参照，发需求前去掉隐私 |
+| 工程级前端与无障碍 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)（frontend-ui-engineering、accessibility-engineering） | 126,046 | MIT | `npx skills add … -s` 装进项目成功 | **进 `design-tools.sh` 默认安装** |
+| 现成组件不够 | [21st.dev](https://21st.dev)（[magic-mcp](https://github.com/21st-dev/magic-mcp) 7,163 星） | — | 各组件作者自定 | 用 shadcn 命令按地址安装 | **进 `ship-ui`**，逐个看许可 |
+| L3 沉浸体验 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 20,255 | MIT | `npx skills add` 装上 9 个 GSAP Skill | **`design-tools.sh --wow`**；GSAP 本体 2025-04-30 起全部免费、可商用 |
+| 首屏「哇」 | [oso95/scroll-world](https://github.com/oso95/scroll-world) | 约 12k | MIT | 需付费出图出视频账号 | **写进 `ship-ui` 的可选项**，先发花钱确认卡、先样后批 |
+| 中文字体（此前完全空白） | [霞鹜文楷](https://github.com/lxgw/LxgwWenKai)（27,616，OFL）、思源黑体 / 宋体（OFL）、[cn-font-split](https://github.com/KonghaYao/cn-font-split)（1,273，Apache-2.0） | — | 见左 | Google Fonts 把思源黑体切成 101 个字符范围小块；`next/font` 构建时下载、浏览器不连 Google | **新增 `ship-design/references/cn-fonts.md`** |
+
+评估后不接入：[Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design)（6,171 星，和 DESIGN.md + learn-taste 重复）；另外十几个「网址转 DESIGN.md」的小仓库（Paidax01/web-to-design-md 452 星，其余几十星）不如 dembrandt 成熟。
+
 ## 五、多模态工具与费用（2026-12 价格，以官网为准）
 
 - **Grok Imagine Video 1.5**：按秒计费，720p 每秒 0.14 美元，15 秒约 2.1 美元；生成视频时自带声音；单条 1 到 15 秒。批量生成很费钱，所以必须先样后批。

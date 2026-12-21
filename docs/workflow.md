@@ -114,17 +114,17 @@ AI 说「完成了」，必须同时给出证据：
   | 步 | 学员看到 | 负责 | 主要工具 |
   |---|---|---|---|
   | ① 说感觉 | 一次一题的品味访谈，说不出就看图挑 | `ship-prd`、`ship-style` | `PRODUCT.md`、`my/` 里的口味记录 |
-  | ② 找参照 | 从 134 个真实品牌网站里挑出最像的一两个 | `ship-style` | `design-kit/brands` |
-  | ③ 看样张 | 2–3 张接近成品、真正不同的样张对比 | `ship-style` | ui-ux-pro-max、花叔风格库、impeccable `bolder/quieter` |
-  | ④ 定规范 | 一份 `DESIGN.md`：数值 + 体验剧本 + 禁止项 | `ship-design` | 通用 DESIGN.md 格式 |
-  | ⑤ 用好零件 | 控件好用、空/错/加载/成功都有样子、有高光时刻 | `ship-ui` | shadcn/ui、Magic UI、React Bits |
+  | ② 找参照 | 贴一个喜欢的网址就能量出它的设计数值；说不出来就从 134 个真实品牌网站里挑 | `ship-style` | dembrandt（网址 → DESIGN.md）、`design-kit/brands` |
+  | ③ 看样张 | 2–3 张接近成品、真正不同的样张对比；还定不下来可先看 5–10 版草稿；想自己调就拖滑块 | `ship-style` | ui-ux-pro-max、花叔风格库、impeccable `bolder/quieter`、Claude Design / Google Stitch（可选）、tweakcn |
+  | ④ 定规范 | 一份 `DESIGN.md`：数值 + 体验剧本 + 禁止项，中文字体选好、加载不拖慢 | `ship-design` | 通用 DESIGN.md 格式 + `design.md lint` 校验、`cn-fonts.md` |
+  | ⑤ 用好零件 | 控件好用、空/错/加载/成功都有样子、有高光时刻 | `ship-ui` | shadcn/ui、Magic UI、React Bits、21st.dev；L3 才用 GSAP / scroll-world |
   | ⑥ 调手感 | 按下有反馈，动得克制 | `ship-motion` | Emil Kowalski 的 animate / review-animations |
-  | ⑦ 挑毛病 | 检测器清零 + 100 分制打分 + 前后对比截图 | `ship-polish` | `design-check.sh`（impeccable + hallmark）、impeccable critique/audit、break-ui |
+  | ⑦ 挑毛病 | 检测器清零 + 100 分制打分 + 前后对比截图 | `ship-polish` | `design-check.sh`（impeccable + hallmark + design.md lint）、impeccable critique/audit、break-ui |
   | + 记口味 | 每次「不好看」都变成下次自动遵守的规则 | `ship-learn` | learn-taste、`my/rules.md`、`my/style-library/` |
 
-- **工具怎么来**：纯资料内置在 `.agents/design-kit/`（不联网也能读）；工具类 Skill（impeccable、Emil 动效、make-interfaces-feel-better，网页项目再加 shadcn、Magic UI）在建项目时由 `ship-setup/scripts/design-tools.sh` 用上游官方安装器装进项目，版本锁在 `skills-lock.json`。impeccable 的钩子会在 AI 每次改完界面文件后自动查「AI 味」。
+- **工具怎么来**：纯资料内置在 `.agents/design-kit/`（不联网也能读）；工具类 Skill（impeccable、Emil 动效、make-interfaces-feel-better、addyosmani 的前端工程与无障碍，网页项目再加 shadcn、Magic UI，L3 再加 GSAP）在建项目时由 `ship-setup/scripts/design-tools.sh` 用上游官方安装器装进项目，版本锁在 `skills-lock.json`。impeccable 的钩子会在 AI 每次改完界面文件后自动查「AI 味」。
 - **100 分制**：按 `ship-polish` 的 10 个维度打分（第一眼与气质、视觉层级、版式留白、字体排版、配色对比、组件细节、状态反馈、真实内容与图片、响应式、动效手感）。平均 **≥ 80** 才能拿给学员看，核心页面（首页、主流程页面）目标 **≥ 90**；任何单项 ≤ 6 必须先修。
-- **三个节点必过**：第 2 关原型交给学员前、第 4 关每个模块发预览前，都要先跑 `design-check.sh` 让两个检测器清零，再跑一遍 `ship-polish` 打分并重新截图复核；第 5 关上线前再做一次全量视觉验收。评审记录写进 `docs/design-review.md`。
+- **三个节点必过**：第 2 关原型交给学员前、第 4 关每个模块发预览前，都要先跑 `design-check.sh` 让检测器清零，再跑一遍 `ship-polish` 打分并重新截图复核；第 5 关上线前再做一次全量视觉验收。评审记录写进 `docs/design-review.md`。
 - **不交「系统默认脸」**：样式化的输入框、自绘下拉箭头、完整的状态（悬停/聚焦/按下/禁用/加载/空/出错/成功）、真实内容和图片、统一图标，都是默认要求。
 - **每次「不好看」都要变成规则**：学员说「太 AI / 不好看 / 哪里不对」时，问清是哪里，修完把原因和偏好写进 `DESIGN.md` 的禁止项和决策记录；第 8 关再沉淀进 `my/rules.md` 或 `my/style-library/`，下个项目开工 AI 先读。
 - **多窗口协作**：第 2 关（做设计和原型）、第 4 关每个模块各开一个新窗口，靠 `DESIGN.md`、`prototype/`、`docs/design-review.md` 和 `.ship/progress.md` 交接，不靠上一个窗口的记忆。
@@ -275,7 +275,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **学员做**：挑风格；点原型、在手机上看一遍；直接说哪里好看、哪里别扭、哪里不像自己想要的。✋② 确认设计。
 - **产出**：`DESIGN.md`、`docs/design-review.md`、`prototype/`（含 `_styles/` 样张和 `_shots/` 截图）或 Figma 链接、`assets/_refs/`。
 - **通关标准**：P0 页面在原型里都能点到并操作；学员在手机上看过一遍；视觉自检平均 ≥ 80 且没有单项 ≤ 6；学员确认「这就是我想要的感觉」。
-- **工具**：`ship-design`、`ship-style`、`ship-ui`、`ship-polish`、`ship-motion`、`ship-media`；项目里装好的 impeccable、Emil 动效 Skill、make-interfaces-feel-better；内置资料 `.agents/design-kit/`（品牌规范库 brands、ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines）；Figma 官方插件（写入画布，可选）、gstack 设计包（可选，`design-shotgun` 出图要付费）。
+- **工具**：`ship-design`、`ship-style`、`ship-ui`、`ship-polish`、`ship-motion`、`ship-media`；项目里装好的 impeccable、Emil 动效 Skill、make-interfaces-feel-better、frontend-ui-engineering；dembrandt（网址提取设计数值）、tweakcn（拖滑块调主题）、Claude Design / Google Stitch（多出几版草稿，可选）；内置资料 `.agents/design-kit/`（品牌规范库 brands、ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines）；Figma 官方插件（写入画布，可选）、gstack 设计包（可选，`design-shotgun` 出图要付费）。
 
 ### 第 3 关 · 拆得开（方案与计划）
 
@@ -400,6 +400,11 @@ flowchart LR
 | 视觉打磨与评分 | `ship-polish` | 2、4、5 | 检测器清零 + 100 分制，80 及格、90 目标 |
 | 设计指令与 AI 味检测 | impeccable（项目级安装） | 2、4、5 | critique / audit / polish / bolder 等 24 个指令，改完自动检测 |
 | 交互手感与动效 | `ship-motion` + Emil 的 animate / review-animations | 2、4 | 默认 L1/L2，少依赖 |
+| 从喜欢的网站取设计数值 | dembrandt（`npx dembrandt <网址> --design-md`） | 2 | 量出来的只当参照，不照搬品牌 |
+| 设计规范校验与导出 | `@google/design.md`（lint / export） | 2、4 | lint 进 `design-check.sh`；export 生成 Tailwind `@theme` |
+| 生成式出稿（可选） | Claude Design（Claude Pro 及以上）、Google Stitch（免费、限量） | 2 | 草稿只当参照；发出去的需求先去掉隐私 |
+| 学员自己调主题 | tweakcn（网页工具） | 2 | 拖滑块调颜色圆角，导出 CSS 交给 AI |
+| 沉浸体验（L3） | GSAP + 官方 Skill（`design-tools.sh --wow`）、scroll-world（付费出图出视频） | 4 | 花钱的先发确认卡 |
 | 设计稿 | Figma 官方 MCP（可写入画布） | 2 | 官方插件自带 Skill |
 | 页面测试与自动化 | agent-browser | 4、5、6 | 回归测试、截图证据 |
 | 调试 | Chrome 开发者工具 / Chrome DevTools MCP | 4 | |

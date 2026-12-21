@@ -22,7 +22,7 @@ description: Zero Ship 第 2 关「看得见」：先用 ship-style 问清学员
 
 ## 第二步：写完整设计规范
 
-学员选定后，按 `design-template.md`（本 Skill 目录下）在**项目根目录**写 `DESIGN.md`。格式和 Google Stitch、impeccable、134 个品牌规范库通用：开头是设计令牌（颜色、字体、圆角、间距、动效的具体数值），后面按固定标题写说明。设计工具会直接读它，第 4 关原样写成 CSS 变量。字体音阶和中文配对参考 `.agents/design-kit/huashu-design/references/typography.md`，落地页结构和 UX 细则可查 `.agents/design-kit/ui-ux-pro-max` 的 `references/pro-rules.md`、`data/ux-guidelines.csv`。它不是只有几张色卡，必须包含：
+学员选定后，按 `design-template.md`（本 Skill 目录下）在**项目根目录**写 `DESIGN.md`。格式和 Google Stitch、impeccable、134 个品牌规范库通用：开头是设计令牌（颜色、字体、圆角、间距、动效的具体数值），后面按固定标题写说明。设计工具会直接读它，第 4 关原样写成 CSS 变量。中文字体怎么选、怎么加载不拖慢页面，按 `references/cn-fonts.md`（本 Skill 目录下）；字体音阶和中文配对参考 `.agents/design-kit/huashu-design/references/typography.md`，落地页结构和 UX 细则可查 `.agents/design-kit/ui-ux-pro-max` 的 `references/pro-rules.md`、`data/ux-guidelines.csv`。它不是只有几张色卡，必须包含：
 
 - 色板与用途、正文/背景对比度（用 `ship-polish/scripts/check-contrast.mjs` 验证）；
 - 字体与字号层级（中文标题/正文字体、大小、字重、行高、行长）；

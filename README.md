@@ -184,12 +184,12 @@ Zero Ship 把规矩放在 AI 每次都读得到的地方，把进度写进文件
 
 | 步 | 你看到的 | 背后的工具（GitHub 星标，2026-12-21） |
 |---|---|---|
-| ① 说感觉、② 找参照 | 说不出想要什么？直接从真实品牌网站里挑最像的 | 134 个品牌设计规范（[awesome-design-md](https://github.com/VoltAgent/awesome-design-md)，143k） |
-| ③ 看样张 | 2–3 张接近成品、真正不同的样张对比 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（166k）、[花叔Design](https://github.com/alchaincyf/huashu-design)（33k） |
-| ④ 定规范 | 一份通用格式的 `DESIGN.md`，AI 照着写，不再临场乱编颜色 | Google Stitch / impeccable 通用格式 |
-| ⑤ 用好零件 | 弹窗、下拉、提示都好用，空 / 出错 / 成功都有样子 | [shadcn/ui](https://github.com/shadcn-ui/ui)（131k）、[React Bits](https://github.com/DavidHDev/react-bits)（55k）、[Magic UI](https://github.com/magicuidesign/magicui)（24k） |
+| ① 说感觉、② 找参照 | 贴一个喜欢的网址，自动量出它的配色字体；说不出来就从真实品牌网站里挑最像的 | [dembrandt](https://github.com/dembrandt/dembrandt)（4k）、134 个品牌设计规范（[awesome-design-md](https://github.com/VoltAgent/awesome-design-md)，143k） |
+| ③ 看样张 | 2–3 张接近成品、真正不同的样张对比；想自己调，拖滑块就行 | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（166k）、[花叔Design](https://github.com/alchaincyf/huashu-design)（33k）、[tweakcn](https://github.com/jnsahaj/tweakcn)（11k）；可选 Claude Design / Google Stitch 多出几版草稿 |
+| ④ 定规范 | 一份通用格式的 `DESIGN.md`，AI 照着写，不再临场乱编颜色；中文字体选好、不拖慢页面 | [Google DESIGN.md 规范与校验工具](https://github.com/google-labs-code/design.md)（30k）、中文字体指南 |
+| ⑤ 用好零件 | 弹窗、下拉、提示都好用，空 / 出错 / 成功都有样子 | [shadcn/ui](https://github.com/shadcn-ui/ui)（131k）、[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)（126k）、[React Bits](https://github.com/DavidHDev/react-bits)（55k）、[Magic UI](https://github.com/magicuidesign/magicui)（24k）；想要「哇」再加 [GSAP](https://github.com/greensock/gsap-skills) |
 | ⑥ 调手感 | 按下就有反馈，动得克制不廉价 | [Emil Kowalski 的设计工程 Skill](https://github.com/emilkowalski/skills)（67k） |
-| ⑦ 挑毛病 | 两个检测器自动抓「AI 味」，100 分制打分，80 分才给你看 | [impeccable](https://github.com/pbakaus/impeccable)（129k）、[hallmark](https://github.com/Nutlope/hallmark)（72k）、[taste-skill](https://github.com/Leonxlnx/taste-skill)（132k）、[unslop](https://github.com/heydamir/unslop)（32k） |
+| ⑦ 挑毛病 | 三个检测器自动抓「AI 味」和规范错误，100 分制打分，80 分才给你看 | [impeccable](https://github.com/pbakaus/impeccable)（129k）、[hallmark](https://github.com/Nutlope/hallmark)（72k）、[taste-skill](https://github.com/Leonxlnx/taste-skill)（132k）、[unslop](https://github.com/heydamir/unslop)（32k） |
 | + 记口味 | 你说过一次「不好看」，下个项目自动避开 | `my/` 经验库 + learn-taste |
 
 纯资料内置在 `.agents/design-kit/`；工具类的（impeccable、Emil 动效等）在你建新项目时自动用官方安装器装进项目文件夹，跟着上游更新。

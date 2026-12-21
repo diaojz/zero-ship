@@ -10,7 +10,8 @@
 |---|---|---|
 | 学员说不清想要什么感觉 | `brands/INDEX.md`「按感觉找」，截几个官网给他挑 | `../skills/ship-style/references/taste-interview.md` |
 | 要定 2–3 个风格方向 | `brands/<品牌>.md`、`../skills/ship-style/references/style-seeds.md` | `ui-ux-pro-max`（`--design-system`）、`huashu-design/references/design-styles.md`、`directions.md` |
-| 选字体、定字号层级、中文排版 | `huashu-design/references/typography.md`、`unslop/references/cjk.md` | `ui-ux-pro-max --domain typography` |
+| 学员只给了一个喜欢的网址 | `npx -y dembrandt@latest <网址> --design-md`（见 `../skills/ship-style/SKILL.md` 第一步） | `brands/INDEX.md` 里有没有同一家 |
+| 选字体、定字号层级、中文排版 | `../skills/ship-design/references/cn-fonts.md`、`huashu-design/references/typography.md`、`unslop/references/cjk.md` | `ui-ux-pro-max --domain typography` |
 | 配色 | `ui-ux-pro-max --domain color` | `unslop/references/tokens.md`、对比度脚本 `../skills/ship-polish/scripts/check-contrast.mjs` |
 | 写界面文案、去掉「AI 腔」 | `taste-skill/references/writing.md`、`copy-tells.md` | `huashu-design/references/content-guidelines.md` |
 | 页面看着「很 AI」 | 跑 `../skills/ship-polish/scripts/design-check.sh` | `unslop/references/signs.md`、`../skills/ship-polish/references/anti-ai-slop.md` |

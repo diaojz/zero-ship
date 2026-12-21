@@ -25,6 +25,9 @@ Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自
 不要一上来问「你喜欢什么颜色」。按 `references/taste-interview.md` 做三件事：
 
 1. **要参考**：问有没有喜欢的网站、App、海报或截图，发过来放进 `assets/_refs/`，每张写一行「喜欢它哪里」进 `assets/_refs/README.md`。
+   **学员给的是网址**（最省事的一种）：用 [dembrandt](https://github.com/dembrandt/dembrandt)（MIT）把它的颜色、字体、间距、圆角、动效直接量出来：
+   `npx -y dembrandt@latest <网址> --design-md --screenshot assets/_refs/<站名>.png --no-headed-fallback`，结果在 `output/<域名>/DESIGN.md`，挪到 `assets/_refs/<站名>/DESIGN.md`（`output/` 不入库）。
+   它量的是原始数值，命名可能错位（如把 44px 的标题算成正文），**只当参照素材**：挑出主色关系、字号对比、圆角和留白节奏，不照搬品牌色和专有字体。学员给了 2 个以上网址时，把量出来的数值并排列一张小表，问「你喜欢的是它们的哪一点」。
    学员说不出来时，**给他看图，不让他想词**：按他说的感觉从 `brands/INDEX.md` 挑 4 到 6 个品牌，用 agent-browser 打开官网截首屏（桌面 1440×900），拼成一页 `assets/_refs/brands.html` 给他看，问「哪一两个最接近你想要的？哪个最不想要？」。选中的品牌名记进 `assets/_refs/README.md`。
 2. **做选择题**：给 2 到 4 组二选一的画面感描述（不要配色卡），例如「安静的留白」对「热闹有层次」、「暖一点像手工店」对「冷一点像科技产品」。一次只问一组，让学员指一个，或者选「都一般」。
 3. **翻译口味**：把「高级、干净、温暖、大气、有质感、别太 AI」这类词翻成具体做法（对照表在 `references/taste-interview.md`）。记下「绝对不想要什么」，它和喜欢什么一样重要。
@@ -59,7 +62,11 @@ Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自
 - **手机和电脑都要好看**：按手机 390px 宽先排，再看桌面 1440px；不要出现横向滚动、文字溢出、按钮被遮挡。
 - **克制**：一个页面只放一个记忆点；动效只做一处到位的入场或按压反馈，不要每个卡片都 fade-up（细则见 `../ship-motion/SKILL.md`）。
 - 写完先跑 `bash $ZS/.agents/skills/ship-polish/scripts/design-check.sh prototype/_styles/`，检测器报的问题修完；再用 agent-browser 按桌面 1440×900 和手机 390×844 各截图，存到 `prototype/_shots/styles/`，控制台无报错。至少过一遍 `../ship-polish/SKILL.md` 的快速自检：平均分低于 80 分先修，再拿给学员看。
-- 想让某张样张更有冲击力，可以对它用一次 `impeccable bolder`；太吵就 `impeccable quieter`。学员装了 gstack 设计包（`design-shotgun` 会调用付费的出图接口）时，可以多出几版设计图让学员挑，**花钱前先发确认卡**。
+- 想让某张样张更有冲击力，可以对它用一次 `impeccable bolder`；太吵就 `impeccable quieter`。
+- **方向还定不下来、想一次多看几版**：可以借生成式设计工具快速出 5–10 版草稿，学员挑中一两版后再由你按上面的要求做成正式样张（草稿只当参照，不直接交付）：
+  - 学员有 Claude Pro 及以上订阅：[Claude Design](https://claude.ai/design)（Anthropic，2026-04 推出）。用学员的 `PRODUCT.md` 和参照截图出稿，满意的那版导出「交接包」给 Claude Code 继续做。
+  - 用 Codex / Gemini 或没有 Claude 订阅：[Google Stitch](https://stitch.withgoogle.com)（Google Labs，免费，按月限量；需要 Google 账号，在国内要能访问 Google）。有官方 MCP 和 Skill（[stitch-skills](https://github.com/google-labs-code/stitch-skills)，Apache-2.0）。
+  - 这两个都要学员自己登录账号，先说明会把 `PRODUCT.md` 的内容发给对方服务；里面有手机号、真实姓名等隐私的先删掉。学员装了 gstack 设计包（`design-shotgun` 会调用付费的出图接口）时，可以多出几版设计图让学员挑，**花钱前先发确认卡**。
 
 ## 第四步：做一张对比页（推荐）
 
@@ -81,6 +88,7 @@ Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自
 ```
 
 - 学员说「都不对 / 还是太丑 / 说不清」，不要争辩：请他标出最顺眼的一张，再问「是哪里别扭——颜色、字体、太挤/太空、图片，还是感觉不像我的店？」然后只改最关键的 2 到 3 处，重出该方向样张（不必三张都重做）。
+- **学员想自己动手调**（「颜色再暖一点」「圆角再大点」说了三轮还不对）：打开 [tweakcn](https://tweakcn.com)（10k 星，Apache-2.0，网页工具，不用装），让学员拖滑块调颜色、圆角、阴影、字体，实时看按钮、表单、卡片的效果，调好点「导出」把那段 CSS 发给你，你据此更新色板并重截样张。这一步把审美的方向盘交给学员，常常比来回描述快得多。
 - 学员选好后，把方向名、色板、字体、记忆点和学员原话（如「不要紫色」「字再大点」）记进 `DESIGN.md` 尾部或交给 `ship-design`；选择写进 `.ship/progress.md` 的决策记录。
 
 ## 交接
@@ -90,4 +98,5 @@ Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自
 参考文档：
 - `references/taste-interview.md`：品味访谈问题、模糊词翻译表、参考图拆解方法
 - `references/style-seeds.md`：10 个可直接改用的视觉方向种子
+- `../ship-design/references/cn-fonts.md`：中文字体怎么选、怎么加载不拖慢页面（样张的字体也按它来）
 - `.agents/design-kit/`：七个高星开源设计资料库（总索引 `README.md`，各目录 `SOURCE.md` 写明来源、星标、许可与用法）

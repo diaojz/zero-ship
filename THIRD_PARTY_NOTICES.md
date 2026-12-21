@@ -25,10 +25,22 @@ Zero Ship 的流程、Skill 正文和模板以 MIT 许可发布（见 [LICENSE](
 | [shadcn/ui](https://github.com/shadcn-ui/ui) 官方 Skill | 131,195 | MIT | 网页项目（`--react`）；`ship-ui` 调用 |
 | [Magic UI](https://github.com/magicuidesign/magicui) 官方 Skill | 24,396 | MIT | 网页项目（`--react`）；`ship-ui` 挑亮点零件 |
 
+第三轮（2026-12-22）新增，同样由官方安装器或命令行临时调用，代码不进本仓库：
+
+| 项目 | 星标 | 许可 | 用在哪 |
+|---|---|---|---|
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 126,046 | MIT | 装其中 2 个：frontend-ui-engineering、accessibility-engineering；`design-tools.sh` 默认安装 |
+| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | 30,151 | Apache-2.0 | `design-check.sh` 用 `lint` 校验 DESIGN.md；`ship-build` 用 `export` 生成样式 |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | 20,255 | MIT | `design-tools.sh --wow`，只在 L3 沉浸体验时安装 |
+| [dembrandt](https://github.com/dembrandt/dembrandt) | 4,344 | MIT | `ship-style`：从学员给的网址量出设计数值 |
+| [tweakcn](https://github.com/jnsahaj/tweakcn) | 10,665 | Apache-2.0 | `ship-style`：学员在网页上自己调主题（不安装） |
+| [scroll-world](https://github.com/oso95/scroll-world) | 约 12k | MIT | `ship-ui` 的可选「哇」首屏，需学员自己的付费出图出视频账号 |
+| [cn-font-split](https://github.com/KonghaYao/cn-font-split) | 1,273 | Apache-2.0 | `cn-fonts.md`：自己的中文字体切片 |
+
 `ship-ui` 还会按需从 [React Bits](https://github.com/DavidHDev/react-bits)（54,722 星，MIT + Commons Clause：可以用在自己的网站和产品里，不能把组件本身拿去转卖）安装单个组件到学员项目。可选的 [gstack](https://github.com/garrytan/gstack) 设计包（MIT）由学员自己决定是否安装。
 
 此外，`ship-motion` 与 `ship-polish` 中的交互与动效原则参考了社区公开的设计工程讨论（按压即时反馈、动效时长与缓动、只动画 `transform`/`opacity`、可中断、尊重减少动态等），以原创文字组织成零基础可执行的清单。
 
-另评估但未内置的高星项目：[ibelick/ui-skills](https://github.com/ibelick/ui-skills)（12,494 星，MIT，和 Emil、impeccable 的覆盖面重合）、[LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill)（4,859 星，MIT，`ship-motion` 里作为延伸阅读）、[dembrandt](https://github.com/dembrandt/dembrandt)（4,344 星，从任意网站提取设计规范，需要时单独装）、[google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)（18,609 星，Apache-2.0，依赖 Stitch MCP）、[ConardLi/garden-skills](https://github.com/ConardLi/garden-skills)（17,011 星，MIT）、[dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)（9,137 星，MIT，偏 Apple HIG 审查）、[oil-oil/oil-ui](https://github.com/oil-oil/oil-ui)（4,769 星，MIT）。它们不阻断主流程，需要时可按 `docs/research.md` 的说明单独安装。
+另评估但未内置的高星项目：[ibelick/ui-skills](https://github.com/ibelick/ui-skills)（12,494 星，MIT，和 Emil、impeccable 的覆盖面重合）、[LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill)（4,859 星，MIT，`ship-motion` 里作为延伸阅读）、[google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)（18,609 星，Apache-2.0，依赖 Stitch MCP）、[ConardLi/garden-skills](https://github.com/ConardLi/garden-skills)（17,011 星，MIT）、[dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)（9,137 星，MIT，偏 Apple HIG 审查）、[oil-oil/oil-ui](https://github.com/oil-oil/oil-ui)（4,769 星，MIT）。它们不阻断主流程，需要时可按 `docs/research.md` 的说明单独安装。
 
 如果发现署名或许可标注有遗漏，欢迎提 Issue 指出。

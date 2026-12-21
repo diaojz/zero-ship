@@ -6,6 +6,8 @@
 # 两个检测器：
 #   impeccable detect（pbakaus/impeccable，Apache-2.0）：63 条规则，项目里装了就用项目里的，没装用 npx
 #   hallmark sloplint（Nutlope/hallmark，MIT，Zero Ship 内置在 .agents/design-kit/hallmark）
+# 项目根目录有 DESIGN.md 时，再加一项：
+#   design.md lint（google-labs-code/design.md，Apache-2.0）：查规范本身——格式、引用断了的令牌、令牌里的颜色对比度
 # 报告：.ship/design-check/<时间>.md；最后一行打印「严重问题数」，0 才算过。
 set -uo pipefail
 [ $# -gt 0 ] || { sed -n 2,6p "$0"; exit 2; }
@@ -53,16 +55,26 @@ else
 fi
 echo '```' >> "$report"
 
+lint_n="-"
+if [ -f DESIGN.md ]; then
+  { echo; echo "## 3. design.md lint（规范本身）"; echo; echo '```'; } >> "$report"
+  lint_json=$(npx -y @google/design.md@latest lint DESIGN.md 2>/dev/null)
+  printf '%s\n' "$lint_json" >> "$report"
+  echo '```' >> "$report"
+  lint_n=$(printf '%s' "$lint_json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s).summary;console.log(j.errors+j.warnings)}catch(e){console.log("?")}})')
+fi
+
 {
   echo
   echo "## 小结"
   echo
   echo "- impeccable：${imp_n} 条（退出码 ${imp_rc}：0 没问题，2 有问题，1 有目标没查成）"
   echo "- hallmark：${slop_n} 条 FAIL（不含第 20 条「Hallmark stamp」，那是 hallmark 自家的盖章约定，忽略）"
+  echo "- DESIGN.md：${lint_n} 条错误或警告（「-」表示项目里还没有 DESIGN.md）"
   echo "- 下一步：按 ship-polish 第三步逐条修，修完重跑本脚本，并重新截图对比"
 } >> "$report"
 
 echo "报告：$report"
-echo "impeccable ${imp_n} 条 · hallmark ${slop_n} 条 FAIL"
+echo "impeccable ${imp_n} 条 · hallmark ${slop_n} 条 FAIL · DESIGN.md ${lint_n} 条"
 [ "$imp_rc" = 1 ] && echo "⚠️ 有目标没查成（网址打不开或文件不存在），看报告第 1 节"
 exit 0
