@@ -82,7 +82,7 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 | 7 守得住 | `ship-ops` | 可用 |
 | 8 沉淀 | `ship-learn` | 可用 |
 
-任何关卡要批量生成图片、视频、配音、文案时，调用 `ship-media`（先样后批）。确认卡的写法和五个固定卡点模板见 `$ZS/docs/standards/confirm-card.md`。
+任何关卡要批量生成图片、视频、配音、文案时，调用 `ship-media`（先样后批）。设计相关有三件辅助 Skill：`ship-style`（第 2 关挑风格、出样张）、`ship-polish`（第 2/4/5 关视觉打分与打磨，80 分才交付）、`ship-motion`（交互手感与动效）。确认卡的写法和五个固定卡点模板见 `$ZS/docs/standards/confirm-card.md`。
 
 ## C. 更新 Zero Ship
 

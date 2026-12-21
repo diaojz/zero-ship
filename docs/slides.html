@@ -823,7 +823,7 @@ window.DECK = {
      "layout": "grid",
      "cols": 3,
      "kicker": "四 · Skill 地图",
-     "title": "<em>11 个 Skill<\/em>，各管一段",
+     "title": "<em>14 个 Skill<\/em>，各管一段",
      "cards": [
       {
        "tag": "总入口",
@@ -854,6 +854,11 @@ window.DECK = {
        "tag": "按需",
        "title": "ship-media",
        "desc": "出图、视频、配音、批量数据：先出 1 个样，确认再批量。"
+      },
+      {
+       "tag": "设计",
+       "title": "ship-style · ship-polish · ship-motion",
+       "desc": "品味访谈与高完成度样张；100 分制视觉验收（80 及格、90 目标）；交互手感与动效。"
       }
      ],
      "read": {
@@ -1303,7 +1308,7 @@ window.DECK = {
      "title": "你决定<em>做什么<\/em>，AI 负责<em>做出来<\/em>。",
      "sub": "说一句「继续」，从第 0 关开始。",
      "read": {
-      "lead": "回顾整件事：一套手册（0–8 关 + 11 个 Skill），一张接口（确认卡），一份记忆（进度文件），一个飞轮（my/ 经验库）。",
+      "lead": "回顾整件事：一套手册（0–8 关 + 14 个 Skill），一张接口（确认卡），一份记忆（进度文件），一个飞轮（my/ 经验库）。",
       "bullets": [
        "仓库：github.com/diaojz/zero-ship",
        "介绍页：ship.diaoye.org"
@@ -1366,7 +1371,7 @@ window.DECK = {
     return '<div class="ch-l"><div class="kicker">' + esc(p.kicker) + '</div>' +
       '<h1 class="ch-t">' + ttl(p.title) + '</h1>' +
       '<p class="ch-s">' + esc(p.sub) + '</p>' +
-      '<div class="ch-meta"><span class="pill">0–8 关</span><span class="pill">11 个 Skill</span><span class="pill">5 个确认点</span><span class="pill">' + esc(D.version) + '</span></div></div>' +
+      '<div class="ch-meta"><span class="pill">0–8 关</span><span class="pill">14 个 Skill</span><span class="pill">5 个确认点</span><span class="pill">' + esc(D.version) + '</span></div></div>' +
       '<div class="ch-r" aria-hidden="true">' + LV.map(function (l) {
         return '<div class="lv' + (l[2] ? ' flag' : '') + '"><b>' + l[0] + '</b>' + l[1] + (l[2] ? '<small>✋ 确认</small>' : '') + '</div>';
       }).join('') + '</div>';
