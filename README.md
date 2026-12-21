@@ -10,7 +10,7 @@
 |---|---|---|
 | 懂业务、不会写代码，想亲手把想法做成网站的人 | 一台 Mac + 一个 AI（Claude / Codex / Gemini CLI 任选） | 个人主页或活动页，免费方案就能上线 |
 
-**当前状态（`v0.9`）**：第 0–8 关的流程和 Skill（给 AI 的分关操作手册）已齐备，[首个实战项目](playbook/cases/zero-ship-site.md)已用 Claude Code 跑完全程并上线。用 Codex、Gemini CLI 跑全程的实测还在进行（见[建设路线](docs/roadmap.md)），遇到问题欢迎[反馈](#卡住了怎么办)。
+**当前状态（`v0.10`）**：第 0–8 关的流程和 Skill（给 AI 的分关操作手册）已齐备，[首个实战项目](playbook/cases/zero-ship-site.md)已用 Claude Code 跑完全程并上线。用 Codex、Gemini CLI 跑全程的实测还在进行（见[建设路线](docs/roadmap.md)），遇到问题欢迎[反馈](#卡住了怎么办)。
 
 ---
 
