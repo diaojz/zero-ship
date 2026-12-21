@@ -4,8 +4,7 @@
 .vscode/
 
 # 密钥：只提交 .env.example
-.env
-.env.*
+.env*
 !.env.example
 
 # 依赖与构建产物
@@ -23,6 +22,7 @@ next-env.d.ts
 test-results/
 playwright-report/
 .ship/shots/
+.ship/lighthouse/
 
 # 部署工具的本机配置
 .vercel

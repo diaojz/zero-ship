@@ -1,0 +1,36 @@
+# 网站可用性监控：每小时打开一次正式网址，打不开（不是 200）就让这次运行失败，
+# GitHub 会按账号的通知设置发邮件（Settings → Notifications → Actions，默认「只在失败时」通知）。
+# 演练：Actions 页手动运行，地址填一个不存在的页面（例如 https://<正式域名>/zs-alert-test），应该失败并收到邮件。
+name: uptime
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "临时检查别的地址（演练时填一个不存在的页面；留空就查正式网址）"
+        required: false
+
+permissions: {}
+
+env:
+  SITE_URL: https://<正式域名>/ # 正式网址只写这一处，换成你的
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 检查网站是否能打开
+        env:
+          URL: ${{ inputs.url || env.SITE_URL }}
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "$URL") || true
+            [ "$code" = "000" ] && echo "第 $i 次：$URL 连不上（网络错误或超时）" || echo "第 $i 次：$URL 返回 $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 30
+          done
+          echo "::error::网站打不开：$URL 连续 3 次不是 200（最后一次 $code）"
+          exit 1

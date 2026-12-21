@@ -28,11 +28,16 @@ gh pr merge --squash --delete-branch --subject "<一句话说清这个功能>"
 git switch main && git pull
 ```
 
-前提：第 4 关第一个模块开工前，已经在 Vercel 里导入这个 GitHub 仓库（Add New → Project → 选仓库，Root Directory 设为 `app`），之后每次推送都会自动部署。
+前提：第 4 关模块 1 已经把这个 GitHub 仓库连上 Vercel（Root Directory 设为 `app`，做法见 `ship-build`），之后每次推送都会自动部署。
 
 用 PR 合并而不是本地合并：Vercel 自动给每个 PR 生成预览链接，学员验收看的就是它；合并记录也能在 GitHub 网页上查到。
 
 合并后更新 `.ship/progress.md` 并提交。
+
+**合并的署名**：`gh pr merge --squash` 生成的提交，作者是 GitHub 账号的**主邮箱**（`--author-email` 只认账号里已验证的邮箱）。仓库将来要公开、又不想露出私人邮箱时：
+
+- **标准做法**：GitHub → Settings → Emails，勾选「Keep my email addresses private」，以后网页和命令行合并都用 `…@users.noreply.github.com`，照常用上面的 `gh pr merge`。这是学员自己的账号设置，AI 只提醒不代改。
+- **备用**（学员暂时不想改设置时）：✋④ 已通过、PR 上的检查全绿之后，在本地合并：`git switch main && git merge --squash feat/<功能名> && git commit -m "<一句话>" && git push`，再 `gh pr close <编号> --comment "已在本地 squash 合并：<提交编号>" --delete-branch`。提交作者用本仓库 `git config user.email` 里设的那个。
 
 ## 四、回退
 

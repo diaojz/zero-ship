@@ -49,11 +49,6 @@ Zero Ship 的关卡 Skill 只负责**串流程、定卡点、管进度**，具�
 - **生图**：Codex 自带的生图功能在订阅额度内；需要排版文字的图要逐张检查（AI 写的字常有错字）。
 - **TTS / ASR**：如果是产品功能，在第 3 关按语种、价格、延迟选型；如果只是做素材，用订阅自带的能力。
 
-## 五、待补充
-
-- **非程序员作者的工作流分享**：等维护者提供原始材料后整理进 `playbook/`。
-- **维护者本人的程序员视角工作流**：从历史会话中提炼，计划见 roadmap。
-
 ## 参考来源
 
 - [Claude Code 最佳实践社区汇总 shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)

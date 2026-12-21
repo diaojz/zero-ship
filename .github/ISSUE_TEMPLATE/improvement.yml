@@ -1,0 +1,20 @@
+name: 改进建议
+description: 某一关的步骤不合理、说明看不懂、命令过时了
+title: "[建议] "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 在哪一关或哪个文件
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+    validations:
+      required: true
+  - type: textarea
+    id: suggest
+    attributes:
+      label: 建议怎么改

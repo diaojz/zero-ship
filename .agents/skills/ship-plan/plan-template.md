@@ -4,7 +4,7 @@
 
 ## 人话版（给学员看）
 
-- **用什么做**：网页用 Next.js（目前做网站最常用的工具之一），<数据和登录用 Supabase>，放在 Vercel 上（推送代码就自动更新网站）。
+- **用什么做**：网页用 Next.js（目前做网站最常用的工具之一），<要存数据时：数据存在 Supabase；要登录时也用它>，放在 Vercel 上（推送代码就自动更新网站）。
 - **分几块做**：一共 <N> 块，每做完一块你都能点开看。
   1. <骨架与部署>：做完你能看到 <一个线上的空首页，颜色字体已经是设计稿的样子>
   2. …
@@ -19,7 +19,7 @@
 |---|---|---|---|
 | 网页 | Next.js + TypeScript | <装完填实际版本> | 默认方案 |
 | 样式 | Tailwind CSS + shadcn/ui | | |
-| 数据 / 登录 | <Supabase / 不需要> | | |
+| 数据 / 登录 | <不需要 / Supabase 只存数据 / Supabase 数据 + 登录> | | |
 | 部署 | Vercel，Root Directory `app` | | |
 
 偏离默认方案的地方：<无 / 写清为什么、多花多少、以后好不好迁>
@@ -44,11 +44,18 @@ flowchart LR
 
 ```mermaid
 erDiagram
-  profiles ||--o{ bookings : "预约"
+  submissions {
+    uuid id
+    text name
+    text contact
+    text message
+    timestamptz created_at
+  }
 ```
 
 | 表 | 存什么 | 谁能看 | 谁能改 |
 |---|---|---|---|
+| submissions | 访客提交的报名 / 留言 | 只有你（Supabase 后台） | 只有服务端写入；网页上谁都读不到、改不了 |
 
 ## 模块清单
 

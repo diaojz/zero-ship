@@ -1,0 +1,38 @@
+name: 卡住求助
+description: 跟着 Zero Ship 做项目时卡住了，AI 试了几次也没解决
+title: "[求助] 第 ? 关："
+body:
+  - type: markdown
+    attributes:
+      value: |
+        发之前请检查：不要贴密钥、密码、邮箱、手机号。可以让 AI 帮你整理这一页并去掉个人信息。
+  - type: dropdown
+    id: level
+    attributes:
+      label: 卡在第几关
+      options: [第 0 关 装备, 第 1 关 想清楚, 第 2 关 看得见, 第 3 关 拆得开, 第 4 关 造出来, 第 5 关 验得住, 第 6 关 上线, 第 7 关 守得住, 第 8 关 沉淀, 说不清]
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: 用的哪个 AI
+      options: [Claude 桌面 App, Claude Code 命令行, Codex App, Codex 命令行, Gemini CLI, 其他]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你想做什么、AI 做到哪一步停下了
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 报错原文或截图
+      description: 直接粘贴 AI 给你看的报错；截图可以拖进来
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已经试过的办法

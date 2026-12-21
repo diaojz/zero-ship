@@ -26,8 +26,9 @@ git switch -c feat/<模块英文名>
 ## 第三步：实现
 
 - 颜色、字号、圆角、间距只用 `docs/design.md` 里的值（已经写进全局样式），不临时编新颜色。
+- 从 HTML 原型搬样式时注意：Tailwind 的基础重置会去掉标题加粗、列表圆点和段落间距，要在全局样式里按原型补回，并截图和原型对比。
 - 组件优先用 shadcn/ui，再按 design.md 调样式。
-- 数据相关：新表用迁移文件（`supabase/migrations/`），同一个文件里开 RLS、写权限规则；接口开头检查登录和权限（security.md 第二、三节）。
+- 数据相关：新表用迁移文件（`supabase/migrations/`），同一个文件里开 RLS；第二章默认不给公开角色加任何允许规则，提交走 Next.js 服务端（Route Handler 或 Server Action），先校验必填、长度、格式，再做频率限制和蜜罐字段防刷，通过后用 secret key 写入。有登录的接口开头检查身份和权限（security.md 第二、三节）。
 - 密钥放 `app/.env.local`，新增的密钥名同步写进根目录 `.env.example`，并提醒学员（或用 `npx vercel@latest env add`）在 Vercel 里配好。
 - 小步提交：每做完一个能跑的小段就提交一次。
 
@@ -52,7 +53,7 @@ cd app && npm run lint && npm run build && npx playwright test
 有没有明显的性能问题或多余的复杂度。每条写：文件和位置、问题、建议、严重程度（高/中/低）。
 ```
 
-自己再按这份清单过一遍（借鉴 gstack review 的思路）：浏览器代码里没有服务端密钥；新表开了 RLS；接口检查了登录和权限；用户输入有校验；没有留下调试输出和注释掉的大段代码；没有用不到的新依赖。高、中问题修完再往下走，修完重跑第四步的三项检查。
+自己再按这份清单过一遍（借鉴 gstack review 的思路）：浏览器代码里没有服务端密钥；新表开了 RLS 且没有多余的公开规则；提交接口有校验和防刷；有登录的接口检查了身份和权限；用户输入有校验；没有留下调试输出和注释掉的大段代码；没有用不到的新依赖。高、中问题修完再往下走，修完重跑第四步的三项检查。
 
 ## 第六步：推送，拿预览链接
 
@@ -65,11 +66,29 @@ gh pr view --comments         # Vercel 机器人的评论里有预览链接
 
 用 agent-browser 打开预览链接把主流程再走一遍（线上环境变量、数据库连接只有在这里才测得到），截图。
 
+预览链接开了部署保护，要登录才能看。AI 用本机的 Vercel 登录换一个短期令牌进去（令牌只放环境变量，不打印、不入库）：
+
+```bash
+TOKEN="$(npx vercel@latest project token <项目名>)"   # 需要 Vercel 命令行 53.3 以上；老版本会把令牌打到屏幕上
+agent-browser --session <名> open <预览链接> --headers "{\"x-vercel-trusted-oidc-idp-token\":\"$TOKEN\"}"
+VERCEL_PREVIEW_TOKEN="$TOKEN" PLAYWRIGHT_BASE_URL=<预览链接> npx playwright test
+```
+
+Playwright 用本 Skill 目录下的 `playwright-fixtures.ts`（复制到 `app/tests/e2e/fixtures.ts`，测试从它导入 `test`）：令牌只加在发往预览域名本身的请求上，不会带到别的网站。测试里要取同站文件时，在页面里 `fetch`，不要用独立的 `request`（它不经过这层，拿不到令牌）。这个令牌只对预览部署有效；测正式部署见 `ship-test`。
+
+用 `vercel ls <项目名>` 找到这次提交对应的预览部署，核对提交编号再测，免得测到旧版本。
+
 **模块 1「骨架与部署」的特殊步骤**（只做一次）：
 
-- 建项目：`npx create-next-app@latest app --yes`，确认 TypeScript、Tailwind CSS、ESLint、App Router 都在；`cd app && npx shadcn@latest init`；把 design.md 的颜色字体写进全局样式。
-- 装测试工具：`npm i -D @playwright/test && npx playwright install chromium`，写 `playwright.config.ts`：只用 chromium，桌面和手机（390×844）各一个项目；`baseURL` 读环境变量 `PLAYWRIGHT_BASE_URL`，没设置时用本地地址并由 `webServer` 启动 `npm run dev`，设置了就不启动本地服务（第 5 关用它直接测线上）。
-- 连 Vercel：请学员在 Vercel 网页上点 Add New → Project → 选这个 GitHub 仓库 → **Root Directory 选 `app`** → Deploy。把每一步要点哪里写清楚发给学员，学员做完后 AI 用 `gh pr checks` 确认 PR 上出现了 Vercel 部署。
+- 建项目：`npx create-next-app@latest app --yes`，确认 TypeScript、Tailwind CSS、ESLint、App Router 都在；`cd app && npx shadcn@latest init`（页面只有按钮和卡片时可以不装，见 tech-stack.md）；把 design.md 的颜色字体写进全局样式。第一章静态导出按 tech-stack.md 改 `next.config`。新版 Next.js 的写法以 `app/node_modules/next/dist/docs/` 为准，不凭记忆。
+- 装测试工具：`npm i -D @playwright/test && npx playwright install chromium`，写 `playwright.config.ts`：只用 chromium，桌面和手机（390×844）各一个项目；`baseURL` 读环境变量 `PLAYWRIGHT_BASE_URL`，没设置时用本地地址并由 `webServer` 启动 `npm run dev`，设置了就不启动本地服务（第 5 关用它直接测线上）。第一章静态导出改成测成品：`package.json` 加 `"pretest": "next build"`，`webServer` 用 `npx serve out` 起 `out/`（`npm i -D serve`），本地统一用 `npm test` 跑（它会先构建，不会测到旧页面）。
+- 连 Vercel（AI 用命令行做，学员不用去网页点），**顺序不能反**：
+  1. 在项目根目录 `npx vercel@latest link --yes --project <项目名>` 建项目（这时还没连 Git，不会部署）。`vercel link` 会在根目录生成 `.env.local`（Vercel 的临时令牌），模板的 `.gitignore` 已经忽略，删掉即可。
+  2. 把项目的 Root Directory 设为 `app`，并把部署保护改成「全部部署」：Vercel 项目接口 `PATCH /v9/projects/<项目>`，`{"rootDirectory":"app","framework":"nextjs","ssoProtection":{"deploymentType":"all"}}`（用本机 Vercel 命令行的登录）。命令行做不了时，请学员在 Settings → Build and Deployment 改 Root Directory、在 Settings → Deployment Protection → Vercel Authentication 选 All Deployments。改完读一次项目设置，确认两项都生效。
+  3. 最后 `npx vercel@latest git connect --yes` 连上 GitHub 仓库。
+
+  为什么先改保护：新项目的第一次 Git 部署（哪怕来自 feat 分支）会直接成为正式部署，而默认的 Standard Protection 不保护 `<项目名>.vercel.app`，没上线的页面谁都能打开。第一次部署完成后，用 `curl -s -o /dev/null -w '%{http_code}' https://<项目名>.vercel.app` 匿名访问，要返回 302 或 401。第 6 关学员确认发布后再改回 Standard。
+- 推送后用 `gh pr checks` 确认 PR 上出现了 Vercel 部署。
 - 更新 `README.md`「在自己电脑上运行」一节。
 
 ## 第七步：✋④ 模块验收
@@ -82,7 +101,8 @@ gh pr view --comments         # Vercel 机器人的评论里有预览链接
   gh pr merge --squash --delete-branch --subject "<一句话说清这个功能>"
   git switch main && git pull
   ```
-  等 `main` 自动部署完，打开正式网址（`*.vercel.app` 或已绑定的域名）确认返回 200、首页正常。然后更新 `.ship/progress.md`：「已完成」加 `模块 x/y「<名>」✋④ <日期> 通过（<合并后的提交编号>）`，「当前：」改为下一个模块（全部做完改为 `第 5 关 · 验得住`），提交 `更新进度：模块 x/y 完成` 并推送。
+  （提交作者署名会用 GitHub 账号主邮箱，介意的话见 `docs/standards/git.md`「合并的署名」。）
+  等 `main` 自动部署完，回查正式部署：上线前它受保护，匿名访问 `https://<项目名>.vercel.app` 应返回 302/401（保护还在）；带上 ship-test 说的自动化通行密钥再访问，返回 200、首页正常。上线后直接匿名访问正式域名，返回 200。然后更新 `.ship/progress.md`：「已完成」加 `模块 x/y「<名>」✋④ <日期> 通过（<合并后的提交编号>）`，「当前：」改为下一个模块（全部做完改为 `第 5 关 · 验得住`），提交 `更新进度：模块 x/y 完成` 并推送。
 - 对学员说：「模块 x 已经合进正式版本。请开一个新窗口，说『继续』，做下一个模块。」
 
 ## 出错时
