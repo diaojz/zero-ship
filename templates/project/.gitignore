@@ -22,6 +22,7 @@ next-env.d.ts
 test-results/
 playwright-report/
 .ship/shots/
+.ship/design-check/
 .ship/lighthouse/
 
 # 部署工具的本机配置

@@ -81,9 +81,9 @@ LH_HEADERS=<请求头 JSON 文件> npm run lighthouse -- <网址>   # 受保护�
 
 ## 第五步半：视觉与交互验收
 
-调用 `ship-polish` Skill 做一次完整评审，不要只看代码：
+先对每个 P0 页面跑 `design-check.sh <本地网址>`（impeccable + hallmark 检测器，报告进 `.ship/design-check/`），再对核心页面各跑一次 `impeccable audit`（无障碍、性能、主题、响应式按 P0–P3 分级）。然后调用 `ship-polish` Skill 做一次完整评审，不要只看代码：
 
-- 每个 P0 页面桌面 1440×900、手机 390×844 各截图，含空 / 加载 / 出错 / 成功等关键状态；对照 `docs/design.md`、原型和 `docs/design-review.md` 看还原度和一致性。
+- 每个 P0 页面桌面 1440×900、手机 390×844 各截图，含空 / 加载 / 出错 / 成功等关键状态；对照 `DESIGN.md`、原型和 `docs/design-review.md` 看还原度和一致性。
 - 按 10 个维度打分，证据和分数写进 `docs/test-report.md` 的「视觉与交互验收」一节。门槛：平均 ≥ 80、核心页面 ≥ 90、没有单项 ≤ 6；不达标按问题清单走（体验明显不好记 P1，主流程受阻/明显破版记 P0）。
 - 对照 `ship-polish/references/anti-ai-slop.md` 逐条排雷；用 `check-contrast.mjs` 抽验正文和按钮对比度；检查所有可交互控件状态齐全、手机可点区域 ≥ 44px、`prefers-reduced-motion` 生效。
 - 修正后重新截图复核并更新分数，别在报告里留旧截图。

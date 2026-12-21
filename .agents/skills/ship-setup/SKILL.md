@@ -48,6 +48,8 @@ mkdir -p "$ZS/.ship" && bash "$S/check.sh" | tee "$ZS/.ship/env-check.md"
 | Fork（看 Git 历史的图形界面，可无限期免费试用；告诉学员弹出购买提示时点关闭即可，不用买） | `brew install --cask fork` | AI |
 | ChatGPT（里面的 Codex 做第二意见、出图） | `brew install --cask chatgpt`，学员登录自己的账号 | 可选，学员登录 |
 | Figma | `brew install --cask figma`；Figma 官方插件到第 2 关需要时再装 | 可选 |
+| 设计工具 | 不在这里装：每个项目建好时由 `scripts/design-tools.sh` 装进项目文件夹（impeccable、emil 动效、make-interfaces-feel-better；网页项目建好后加 `--react` 补 shadcn、Magic UI）。这一关只确认 `npx` 能用 | 自动 |
+| gstack 设计包（可选） | 装了 gstack 后：`~/.claude/skills/gstack/setup --pack design`，多出 `design-consultation`、`design-shotgun`、`design-review` 等。`design-shotgun` 出多版设计图要用 OpenAI 的付费出图接口，用之前先确认费用 | 可选 |
 
 **账号**：GitHub、Vercel 现在就要（第一章就会用到）；Vercel 注册时选「Continue with GitHub」，省一个密码。Supabase 到第二章、Cloudflare 到第 6 关买域名时再注册，用到时再带学员办，现在不催。
 

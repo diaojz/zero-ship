@@ -1,6 +1,6 @@
 ---
 name: ship-motion
-description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单反馈、列表和页面入场设计恰当的动效与交互手感——按下即反馈、过渡利落、只动该动的地方、尊重减少动态。由 ship-design 做原型、ship-build 做模块时调用；学员说「太生硬」「点了没反应」「动画太乱/太慢」「想加点动效」时也用。
+description: Zero Ship 设计辅助 Skill：定动效档位和规矩，调用 Emil Kowalski 的 animate / review-animations / find-animation-opportunities 落地，给按钮、菜单、弹窗、表单反馈、列表、页面入场和成功时刻设计恰当的动效与交互手感——按下即反馈、过渡利落、只动该动的地方、尊重减少动态。由 ship-design 做原型、ship-build 做模块时调用；学员说「太生硬」「点了没反应」「动画太乱/太慢」「想加点动效」时也用。
 ---
 
 # ship-motion · 交互手感与动效
@@ -9,7 +9,21 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 
 动效的职责只有三个：**确认操作**、**说明变化**、**引导注意力**。不服务这三件事的动画，删掉。
 
-开工先读 `docs/design.md` 的「交互与动效」一节；原型在 `prototype/`，正式页面在 `app/`。
+开工先读 `DESIGN.md` 的 `Motion` 和 `Experience Script` 两节；原型在 `prototype/`，正式页面在 `app/`。
+
+## 零、先用装好的专业 Skill
+
+项目建好时 `design-tools.sh` 已经装了 Emil Kowalski（Vercel、Linear 的设计工程师）的动效 Skill（emilkowalski/skills，67k 星，MIT）。本 Skill 定规矩和档位，具体动手交给它们：
+
+| 场景 | 用哪个 |
+|---|---|
+| 先看哪里值得动、哪里不该动 | `find-animation-opportunities`（只出方案和精确数值，不改代码） |
+| 从零做一个动效 | `animate`（按「该不该动 → 为什么动 → 用什么 → 动哪些属性 → 曲线时长 → 能不能打断 → 怎么退出」的顺序做决定） |
+| 审查已有动效 | `review-animations`（默认挑毛病，过关要靠证据） |
+| 组件手感、细节 | `emil-design-eng`、`make-interfaces-feel-better` |
+| 想要更大胆的效果（L3） | `impeccable overdrive`，先在 ✋③ 说明性能和依赖影响 |
+
+它们和本 Skill 的档位冲突时，以 `DESIGN.md` 定的档位为准。
 
 ## 一、三条硬原则
 
@@ -71,7 +85,7 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 
 ## 六、动效档位
 
-在 `docs/design.md` 里定一个档位，全站保持一致：
+在 `DESIGN.md` 里定一个档位，全站保持一致：
 
 | 档位 | 适合 | 内容 |
 |---|---|---|
@@ -93,4 +107,4 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 
 代码片段和可直接复用的例子见 `references/motion-patterns.md`。
 
-需要更多做法时翻 `.agents/design-kit/taste-skill/references/motion.md`、`interactions.md`，`.agents/design-kit/hallmark/references/microinteractions.md`，以及 `.agents/design-kit/unslop/references/tokens.md` 里的动效数值；`.agents/design-kit/huashu-design/references/animation-best-practices.md`、`animation-pitfalls.md` 有动画常见坑。别整包照抄重特效，先满足默认 L1/L2。
+动效原理（时长、缓动、编排、迪士尼 12 条在界面里的用法）还可以看 LottieFiles 的 [motion-design-skill](https://github.com/LottieFiles/motion-design-skill)（4.9k 星，MIT）。需要更多做法时翻 `.agents/design-kit/taste-skill/references/motion.md`、`interactions.md`，`.agents/design-kit/hallmark/references/microinteractions.md`，以及 `.agents/design-kit/unslop/references/tokens.md` 里的动效数值；`.agents/design-kit/huashu-design/references/animation-best-practices.md`、`animation-pitfalls.md` 有动画常见坑。别整包照抄重特效，先满足默认 L1/L2。

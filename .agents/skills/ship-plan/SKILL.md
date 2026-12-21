@@ -7,7 +7,7 @@ description: Zero Ship 第 3 关「拆得开」：按规范选技术栈、算每
 
 目标：定下技术方案，把产品拆成可以独立完成、独立验收的模块。细则见 workflow 第三节「第 3 关」，选型规则见 `docs/standards/tech-stack.md`。
 
-开工：读 `docs/prd.md`、`docs/design.md`、`prototype/` 的页面列表、`.ship/progress.md`。
+开工：读 `docs/prd.md`、`DESIGN.md`、`prototype/` 的页面列表、`.ship/progress.md`。
 
 ## 第一步：选技术栈
 
@@ -49,7 +49,7 @@ description: Zero Ship 第 3 关「拆得开」：按规范选技术栈、算每
 审查指令：
 
 ```
-你是资深工程师，审查这个项目的开发方案。读 docs/prd.md、docs/design.md、docs/plan.md。
+你是资深工程师，审查这个项目的开发方案。读 docs/prd.md、DESIGN.md、docs/plan.md。
 只挑问题，不要改文件。重点看：
 1. PRD 的 P0 有没有漏掉，模块边界是否清楚、顺序是否合理、有没有哪个模块太大
 2. 验收标准能不能直接拿来写测试

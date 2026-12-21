@@ -38,7 +38,7 @@
 
 ## 五、视觉与交互相关默认做法
 
-- **样式**：颜色、字体、圆角、间距全部来自 `docs/design.md` 并写成全局 CSS 变量 / Tailwind 主题；组件里不写死色值。样式类尽量用 Tailwind，复杂组件用 shadcn/ui 并按 design.md 改样式。
+- **样式**：颜色、字体、圆角、间距全部来自 `DESIGN.md` 并写成全局 CSS 变量 / Tailwind 主题；组件里不写死色值。样式类尽量用 Tailwind，控件一律用 shadcn/ui 并按 DESIGN.md 改主题（零件怎么选见 `ship-ui`）。
 - **字体**：优先系统字体（苹方、思源黑体、宋体-简、微软雅黑等），中文加载快、不乱码；需要网络字体时用 Google Fonts 并写好回退，最多 2 套字体族。
 - **图标**：统一用 `lucide-react`（或项目选定的一个 SVG 图标库），线宽和尺寸按 design.md；不用 emoji 当功能图标。
 - **图片**：WebP/AVIF，按显示尺寸生成多档，写明宽高或用 `next/image` 防跳动；真实图片来自 `ship-media` 或合规素材，测试和交付不留占位色块。

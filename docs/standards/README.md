@@ -11,4 +11,4 @@ AI 遇到技术问题按这里的规范自己决定，不问学员（workflow 1.
 | [china-deploy.md](china-deploy.md) | 国内上线：备案、技术方案、和海外的差别 |
 | [confirm-card.md](confirm-card.md) | 确认卡怎么写，五个固定卡点的模板 |
 
-设计规范（配色、字体、组件风格）每个项目不同，在第 2 关写进项目的 `docs/design.md`。
+设计规范（配色、字体、组件风格）每个项目不同，在第 2 关写进项目的 `DESIGN.md`。

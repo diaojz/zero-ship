@@ -1,6 +1,6 @@
 # <产品名> · 开发方案
 
-> 确认日期 <…>　·　依据：docs/prd.md v<…>、docs/design.md
+> 确认日期 <…>　·　依据：docs/prd.md v<…>、DESIGN.md
 
 ## 人话版（给学员看）
 

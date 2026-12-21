@@ -8,15 +8,24 @@
 
 ### 新增
 
-- 第 2 关视觉升级：先聊清你的喜好，出 2–3 张接近成品的高完成度风格样张让你挑，再写完整设计规范和可点击原型。
-- 新增三个设计 Skill：`ship-style`（品味访谈、10 个风格种子、样张与对比页）、`ship-polish`（100 分制视觉验收，80 分及格、核心页面冲 90）、`ship-motion`（交互手感与动效，默认 L1/L2）。
-- 内置六个高星开源设计资料库：ui-ux-pro-max（166k 星）、taste-skill（132k）、hallmark（72k）、Vercel web-design-guidelines（36k）、花叔Design（33k）、unslop（32k），AI 做风格、写作、排版、动效和反 AI 味检查时直接调用。
-- 每个模块和上线前都要过视觉验收：反「AI 味」清单、组件状态、对比度、手机端和减少动态逐项检查，记录在 `docs/design-review.md`。
+- **设计七步**：说感觉 → 找参照 → 看样张 → 定规范 → 用好零件 → 调手感 → 挑毛病，再加「记口味」。每一步都有专门的 Skill 和上游开源工具，写进 workflow 1.8。
+- **134 个真实品牌的设计规范**（awesome-design-md，143k 星）：说不清想要什么感觉时，AI 截几个品牌官网给你挑，选中的直接当参照。
+- **建项目时自动装设计工具**（`design-tools.sh`，用上游官方安装器）：impeccable（129k 星，24 个设计指令 + AI 味检测器 + 改完界面自动检查）、Emil Kowalski 的 6 个设计工程 Skill（67k 星）、make-interfaces-feel-better。网页项目再加 shadcn、Magic UI 的官方 Skill。老项目对 AI 说「装设计工具」即可补装。
+- 新 Skill `ship-ui`：控件一律用 shadcn/ui，亮点效果从 Magic UI / React Bits 里挑 0–2 个；每个页面的空、加载、出错、成功、极端数据五种状态都要设计；「体验剧本」把第一眼、主任务、成功的那一刻做到位。
+- `design-check.sh`：一条命令跑两个检测器（impeccable + hallmark），报告写进 `.ship/design-check/`，清零才进入打分。
+- 第 2 关视觉升级：先聊清你的喜好，出 2–3 张接近成品的风格样张让你挑，再写设计规范和可点击原型；`ship-style`（找风格）、`ship-polish`（检测、打分与打磨，80 分及格、核心页面冲 90）、`ship-motion`（交互手感与动效）。
+- 内置高星开源设计资料库：ui-ux-pro-max（166k 星）、taste-skill（132k）、hallmark（72k）、Vercel web-design-guidelines（36k）、花叔Design（33k）、unslop（32k），总索引 `.agents/design-kit/README.md`。
 
 ### 改进
 
-- 设计规范模板从几张色卡扩成完整规范：字体排版、版式栅格、组件全部状态、图标图片、动效、文案语气、手机规则和禁止项。
-- 第 1 关会问清你希望访客第一眼的感觉和喜欢的参考；第 8 关会把「不好看 / 太 AI」的纠正沉淀成规则和风格库，下个项目开工先读。
+- 设计规范改用业界通用格式：项目根目录 `DESIGN.md`（开头是颜色、字体、圆角、间距、动效的数值），第 1 关另写一份 `PRODUCT.md` 给设计工具读。impeccable、Google Stitch、品牌规范库都认这个格式。
+- 每个模块和上线前的视觉验收改为「检测器清零 → impeccable critique / audit → 100 分制打分 → 前后对比截图」，记录在 `docs/design-review.md`。
+- 第 1 关会问清你希望访客第一眼的感觉和喜欢的参考；第 8 关用 learn-taste 把「不好看 / 太 AI」的纠正整理成规则，能机器检查的登记进检测器，下个项目自动避开。
+
+### 需要你做
+
+- 已有项目想用新的设计工具：在项目里对 AI 说「装设计工具」。原来的 `docs/design.md` 可以让 AI 按新模板迁移到根目录 `DESIGN.md`。
+- 用 Codex 的话，装完设计工具后打开 `/hooks` 批准一次项目钩子。
 
 ## v0.10.0 · 2026-12-21
 

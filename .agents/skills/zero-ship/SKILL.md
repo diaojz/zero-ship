@@ -24,6 +24,7 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 | 「我想做一个 ××」「新建项目」 | A. 新建项目 |
 | 「继续」「现在到哪了」「看进度」 | B. 继续 |
 | 「更新 Zero Ship」 | C. 更新 |
+| 「装设计工具」「设计工具坏了」 | 在项目根目录执行 `bash "$ZS/.agents/skills/ship-setup/scripts/design-tools.sh"`（`--check` 只看装没装） |
 | 「这里不对」「加个功能」「网站打不开了」「回到昨天那版」 | 按 workflow 第五节「常见场景速查」 |
 
 ## A. 新建项目
@@ -36,7 +37,7 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
    ```bash
    bash "$ZS/.agents/skills/zero-ship/scripts/new-project.sh" <项目名> "<一句话想法>" <1|2|3>
    ```
-   脚本会复制 `templates/project/`、填好项目名、装上提交前检查（`.ship/hooks/pre-commit`）、在 `main` 上做第一个提交。
+   脚本会复制 `templates/project/`、填好项目名、装上提交前检查（`.ship/hooks/pre-commit`）、装好项目级设计工具（impeccable、emil 动效等，需要几分钟，看网速，见 `ship-setup/scripts/design-tools.sh`）、在 `main` 上做第一个提交。设计工具没装全不挡建项目，脚本会提示之后补装。用 Codex 的学员要提醒一句：打开 `/hooks` 批准一次项目钩子，改完界面才会自动查「AI 味」。
 4. **建 GitHub 仓库（私有）**：
    ```bash
    cd ~/Documents/projects/<项目名> && gh repo create <项目名> --private --source . --push
