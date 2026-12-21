@@ -58,7 +58,9 @@ echo '```' >> "$report"
 lint_n="-"
 if [ -f DESIGN.md ]; then
   { echo; echo "## 3. design.md lint（规范本身）"; echo; echo '```'; } >> "$report"
-  lint_json=$(npx -y @google/design.md@latest lint DESIGN.md 2>/dev/null)
+  # --prefer-offline：下载过一次就直接用本机缓存，不再每次联网查最新版（@latest 在网络慢时会卡住）
+  lint_json=$(npx --prefer-offline -y @google/design.md lint DESIGN.md 2>/dev/null)
+  [ -n "$lint_json" ] || lint_json="没查成：@google/design.md 下载失败（多半是网络），联网后重跑本脚本"
   printf '%s\n' "$lint_json" >> "$report"
   echo '```' >> "$report"
   lint_n=$(printf '%s' "$lint_json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s).summary;console.log(j.errors+j.warnings)}catch(e){console.log("?")}})')
@@ -72,9 +74,11 @@ fi
   echo "- hallmark：${slop_n} 条 FAIL（不含第 20 条「Hallmark stamp」，那是 hallmark 自家的盖章约定，忽略）"
   echo "- DESIGN.md：${lint_n} 条错误或警告（「-」表示项目里还没有 DESIGN.md）"
   echo "- 下一步：按 ship-polish 第三步逐条修，修完重跑本脚本，并重新截图对比"
+  echo "- ⚠️ 清零 ≠ 没问题：检测器只看颜色、字体、套路，看不出布局——大图撑满首屏把下面内容盖住或挤走、元素叠在一起，它们都报 0。必须打开桌面和手机截图亲眼看一遍"
 } >> "$report"
 
 echo "报告：$report"
 echo "impeccable ${imp_n} 条 · hallmark ${slop_n} 条 FAIL · DESIGN.md ${lint_n} 条"
+echo "清零后还要看截图：检测器看不出布局问题（大图盖住下面内容、元素重叠）"
 [ "$imp_rc" = 1 ] && echo "⚠️ 有目标没查成（网址打不开或文件不存在），看报告第 1 节"
 exit 0
