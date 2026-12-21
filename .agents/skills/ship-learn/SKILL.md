@@ -8,7 +8,7 @@ description: Zero Ship 第 8 关「沉淀」：回顾整个项目的返工、卡
 目标：把这个项目的经验留下来，下一个项目更快、更规范。细则见 workflow 第三节「第 8 关」，`my/` 的结构见 Zero Ship 的 `my/README.md`。
 
 ```bash
-ZS=$(bash <ship Skill 目录>/scripts/zs-home.sh)
+ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
 ```
 
 ## 第一步：回顾（AI 自己做，不问学员）
