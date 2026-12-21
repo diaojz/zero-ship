@@ -5,7 +5,6 @@ Zero Ship 的流程是从真实的工作方式里提炼出来的。这里放「�
 | 位置 | 内容 | 状态 |
 |---|---|---|
 | [programmer-workflow.md](programmer-workflow.md) | 维护者的程序员视角工作流：每天怎么和 AI 协作，以及 Zero Ship 的哪条规定来自哪里 | 可用 |
-| [non-programmer/](non-programmer/) | 非程序员作者的工作流 | 等材料 |
-| [cases/](cases/) | 用 Zero Ship 做成的项目案例 | 等第一个案例 |
+| [cases/](cases/) | 用 Zero Ship 做成的项目案例 | 1 个（zero-ship-site） |
 
 参考库只读，不是规范。和 `docs/workflow.md` 冲突时以 workflow 为准；觉得参考里的做法更好，就提改进建议改 workflow。

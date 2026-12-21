@@ -28,7 +28,11 @@ description: Zero Ship 第 6 关「上线」：准备上线清单、买域名并
 
 ## 第二步：域名
 
-先问学员：有没有已经买好的域名？想用什么名字？给 3 个候选（短、好记、和产品名相关），查能不能注册。
+先问学员：有没有已经买好的域名？想用什么名字？
+
+**已经有域名、用它的二级域名**（例如 `ship.<已有域名>`）：不用买，也没有 www，跳过下面的购买确认卡，直接绑定。
+
+没有域名时，给 3 个候选（短、好记、和产品名相关），查能不能注册。
 
 **买域名是红线动作（花钱）**：
 
@@ -47,18 +51,24 @@ description: Zero Ship 第 6 关「上线」：准备上线清单、买域名并
 
 价格以学员在 Cloudflare 购物车里看到的为准（有的域名首年和续费价格不同，有的是溢价域名），付款由学员自己操作。买好后在 Cloudflare 里确认「自动续费」是开着的。
 
-**绑定到 Vercel**：
+**绑定到 Vercel**（AI 可以全程用命令行：`npx vercel@latest domains add <域名> <项目名>`；要添加的 DNS 记录从接口 `GET /v6/domains/<域名>/config` 的 `recommendedCNAME` / `recommendedIPv4` 取，DNS 托管方有接口或命令行工具时直接添加；没有就按下面让学员在网页上操作）：
 
-1. Vercel 项目 → Settings → Domains → 添加 `<域名>` 和 `www.<域名>`，选其中一个为主，另一个自动跳转过去。
+1. Vercel 项目 → Settings → Domains → 添加 `<域名>`。用的是根域名（如 `example.com`）时再加 `www.<域名>`，选其中一个为主，另一个自动跳转过去；二级域名不需要 www。
 2. Vercel 会显示要添加的 DNS 记录（类型、名称、值）。**照 Vercel 当时显示的值填**，不要用网上查到的旧值。
 3. 在 Cloudflare 的 DNS 页面添加这些记录，代理状态选「仅 DNS」（灰色云朵），HTTPS 证书由 Vercel 签发。
 4. 回到 Vercel，等域名状态变成有效（通常几分钟，最长可能要几小时）。
+
+绑好以后，正式域名暂时也要登录才能看（ship-build 模块 1 开了「全部部署」保护），这是对的：在学员确认发布之前，页面不对外。
+
+**选了 C（先不买域名）**：不用绑定，正式网址就是 `<项目名>.vercel.app`，第四步改保护后它就公开了。
 
 ## 第三步：✋⑤ 发布确认
 
 发 `docs/standards/confirm-card.md` 里的 ✋⑤ 卡片，附上 `docs/launch.md` 的清单和测试报告摘要。没有明确的「A」不发布。
 
 ## 第四步：发布
+
+**先打开访问**：拿到 ✋⑤ 的「A」之后，把部署保护改回 Standard Protection（接口 `{"ssoProtection":{"deploymentType":"all_except_custom_domains"}}`，或 Settings → Deployment Protection 里选 Standard）。改完匿名访问正式网址要返回 200，预览链接仍然要登录。改回后 `<项目名>.vercel.app` 也会公开，内容和正式域名一样。
 
 `main` 的每次推送都会自动部署到正式环境，所以「发布」主要是确认线上就是要发布的版本，并给它打一个版本标签，以后能说清「1.0 是哪一版」：
 
@@ -75,15 +85,17 @@ gh release create v1.0.0 --title "v1.0.0 首次上线" --notes "<用人话写：
 
 ```bash
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://<域名>       # 200
-curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.<域名>   # 301/308 跳到主域名
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.<域名>   # 配了 www 时：301/308 跳到主域名
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://<域名>        # 301/308 跳到 https
 ```
 
-不用 `curl -sI | head -1`：电脑开了代理时，第一行是代理的「200 Connection established」，不是网站的状态码。
+不用 `curl -sI | head -1`：电脑的网络请求经过中转时，第一行是中转返回的「200 Connection established」，不是网站的状态码。
 
 - 用 agent-browser 在正式域名上把主流程走一遍（桌面和手机），截图存到 `.ship/shots/launch/`。
 - 对正式域名重跑 `security.md` 第六节的「敏感文件」和「HTTPS」两项。
-- 第二章起，用测试账号在线上真实提交一次数据，确认能写进数据库，然后删掉这条测试数据。
+- 分享卡片：从正式域名的页面源码里取 `og:image` 的地址，匿名请求一次，确认返回 200 且尺寸对。（Next.js 在 Vercel 上会把分享图地址换成当前部署的域名：预览链接里是分支域名，正式部署才是正式域名，所以这一项只能上线后查。）
+- 用 ship-test 的自动化测试直接跑正式域名：`PLAYWRIGHT_BASE_URL=https://<域名> npx playwright test`。
+- 第二章起，在线上真实提交一次（内容写明「测试」），到 Supabase 后台确认写进去了，然后删掉这条测试数据；收集个人信息的，确认表单旁有用途说明、隐私说明页能打开。
 
 ## 第六步：写 README，收尾
 

@@ -22,11 +22,15 @@ description: Zero Ship 第 7 关「守得住」：接入错误监控（Sentry）
 
 ## 第二步：访问统计
 
-`cd app && npm i @vercel/analytics`，在根布局里加上 `<Analytics />`，再到 Vercel 项目的 Analytics 页打开。学员以后在这里看每天有多少人访问、从哪来、看了哪些页面。
+**先开通**：查项目所在账号的套餐（Hobby 免费；Pro、Enterprise 开通会产生费用，属于花钱，要先发确认卡）。免费的话 AI 直接用命令行开通：`npx vercel@latest project web-analytics enable <项目名>`；也可以请学员在 Vercel 项目的 Analytics 页点 Enable。开通后再 `cd app && npm i @vercel/analytics`，在根布局里加上 `<Analytics />`（Next.js 用 `@vercel/analytics/next`）。顺序反了的话，统计脚本 `/_vercel/insights/script.js` 返回 404，线上每个页面多一条控制台报错。本地构建同样会 404，自动测试检查控制台报错时要排除这个地址。合并前在预览链接上确认这个脚本返回 200。学员暂时开不了，就把代码留在一个 PR 里等着，不合并。学员以后在这里看每天有多少人访问、从哪来、看了哪些页面。
 
 ## 第三步：可用性监控
 
-用一个网站监控服务（如 UptimeRobot、Better Stack，选当时免费方案能满足的），学员注册后由 AI 带着添加：
+用一个网站监控服务（如 UptimeRobot、Better Stack，选当时免费方案能满足的），学员注册后由 AI 带着添加。
+
+**不想多注册一个账号时**（第一章够用）：复制本 Skill 目录下的 `uptime-workflow.yml` 到项目的 `.github/workflows/uptime.yml`，把 `SITE_URL` 一处改成正式网址。GitHub Actions 定时打开网址，不是 200 就让这次运行失败，GitHub 按学员账号的通知设置（Settings → Notifications → Actions，默认失败时发邮件）告警。注意：私有仓库的 Actions 免费分钟数是整个账号共用的（以 GitHub 当时的规则为准，Free 账号每月 2000 分钟），每次检查按 1 分钟算，每 15 分钟一次一个月约 2900 分钟会超，建议每小时一次（约 750 分钟）；仓库公开后不计分钟。GitHub 的定时任务可能晚几分钟到十几分钟才跑。演练时在 Actions 页手动运行，地址填一个不存在的页面。
+
+用监控服务时：
 
 - 监控地址：正式域名首页；第二章起再加一个能检查数据库连接的地址（例如 `app/api/health/route.ts`，查一次数据库并返回 `ok`，不返回任何数据）。
 - 检查间隔：免费方案允许的最短间隔。
@@ -56,6 +60,8 @@ Supabase 免费版能不能自动备份、能不能自己下载备份，以 Supa
 4. 可用性监控：在监控服务里确认首次检查是「正常」，并让学员确认告警邮箱填对了。
 
 **第一章的监控演练**（不改代码）：在可用性监控服务里临时加一个监控，地址填 `https://<正式域名>/zs-alert-test`（一个不存在的页面，会返回 404）→ 等它报「挂了」，学员确认收到告警邮件 → 删掉这个临时监控，确认首页监控仍是「正常」。
+
+用 GitHub Actions 监控的，演练就是手动运行一次 `gh workflow run uptime.yml -f url=https://<正式域名>/zs-alert-test`，确认这次运行失败，学员确认收到「Run failed」邮件。
 
 收到告警才算通过。没收到就排查（邮件进了垃圾箱、告警规则没开），不跳过。
 
