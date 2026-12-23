@@ -10,6 +10,8 @@ row() { # 状态 项 说明 是否必需(1/0)
   fi
   printf '| %s | %s | %s |\n' "$mark" "$2" "$3"
 }
+# 路径里的用户名换成 ~：体检结果可能会贴进求助 Issue。~ 要放进变量，新版 bash 会把直接写的 ~ 又展开回去
+tilde="~"; short() { printf '%s' "${1/#$HOME/$tilde}"; }
 has() { command -v "$1" >/dev/null 2>&1; }
 ver() { "$@" 2>/dev/null | head -1; }
 
@@ -56,13 +58,13 @@ if [ -n "$ais" ]; then row ok "主力 AI" "检测到：$ais" 1; else row no "主
 for ai in $ais; do
   sd=$(ai_skill_dir "$ai"); rf=$(ai_rules_file "$ai"); zs_ok=1
   for s in zero-ship ship-setup; do [ -e "$sd/$s/SKILL.md" ] || zs_ok=0; done
-  if [ $zs_ok = 1 ]; then row ok "关卡 Skill（$ai）" "已链接到 ${sd/#$HOME/~}" 1; else row no "关卡 Skill（$ai）" "未链接：link-skills.sh" 1; fi
-  if grep -q 'zero-ship:begin' "$rf" 2>/dev/null; then row ok "全局规则（$ai）" "已写入 ${rf/#$HOME/~}" 1; else row no "全局规则（$ai）" "未写入：write-global-rules.sh" 1; fi
+  if [ $zs_ok = 1 ]; then row ok "关卡 Skill（${ai}）" "已链接到 $(short "$sd")" 1; else row no "关卡 Skill（${ai}）" "未链接：link-skills.sh" 1; fi
+  if grep -q 'zero-ship:begin' "$rf" 2>/dev/null; then row ok "全局规则（${ai}）" "已写入 $(short "$rf")" 1; else row no "全局规则（${ai}）" "未写入：write-global-rules.sh" 1; fi
 done
 
 gs=""
 for p in "$HOME/.claude/skills/gstack" "$HOME/.agents/skills/gstack" "$HOME/.codex/skills/gstack"; do [ -d "$p" ] && gs=$p; done
-if [ -n "$gs" ]; then row ok "gstack" "已装（${gs/#$HOME/~}）" 0; else row no "gstack" "可选：额外的决策、审查类 Skill，关卡 Skill 不依赖它" 0; fi
+if [ -n "$gs" ]; then row ok "gstack" "已装（$(short "$gs")）" 0; else row no "gstack" "可选：额外的决策、审查类 Skill，关卡 Skill 不依赖它" 0; fi
 
 vauth=""
 for p in "$HOME/Library/Application Support/com.vercel.cli/auth.json" "$HOME/.local/share/com.vercel.cli/auth.json"; do grep -q '"token"' "$p" 2>/dev/null && vauth=1; done   # 退出登录后文件还在，内容是 {}

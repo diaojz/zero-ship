@@ -1,28 +1,73 @@
 #!/bin/bash
-# Zero Ship 提交前检查：拦住密钥文件、疑似密钥、本机绝对路径。
+# Zero Ship 提交前检查：拦住密钥文件、疑似密钥、本机绝对路径。只查这次新增的内容。
 # 只报告文件名，不把疑似密钥打印出来（避免密钥出现在聊天记录里）。
+# 兼容 macOS 自带的 bash 3.2。改规则后在 Zero Ship 仓库跑 bash tests/run.sh。
 fail=0
 report() { echo "✋ $1：$2"; fail=1; }
 
-while IFS= read -r f; do
-  [ -n "$f" ] || continue
+q="[\"'\`]"                       # 引号
+edge='(^|[^A-Za-z0-9_-])'         # 前面不能连着字母数字，避免把 task-…、mask-… 当成 sk-…
+
+# 取出这个文件本次新增的行（去掉 diff 的文件头和行首加号）
+added_lines() {
+  git --literal-pathspecs diff --cached -U0 --no-ext-diff --no-textconv --no-color -- "$1" |
+    awk '/^@@/ {body=1; next} body && /^\+/ {print substr($0, 2)}'
+}
+hit()     { printf '%s\n' "$added" | grep -Eq  -- "$1"; }
+# 匹配到的片段里还要有数字才算：真密钥几乎都有数字，变量名、类名、占位文字通常没有
+hit_num() { printf '%s\n' "$code"  | grep -Eio -- "$1" | grep -Eq "$2"; }
+
+# Supabase 旧版 service_role 密钥是 JWT，解开中间一段才看得出角色（anon 可以公开，不拦）
+has_service_jwt() {
+  local p
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    p=$(printf '%s' "$p" | cut -d. -f2 | tr '_-' '/+')
+    while [ $(( ${#p} % 4 )) -ne 0 ]; do p="$p="; done
+    printf '%s' "$p" | base64 --decode 2>/dev/null | grep -Eq '"role" *: *"service_role"' && return 0
+  done <<< "$(printf '%s\n' "$added" | grep -Eo 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+')"
+  return 1
+}
+
+# 带密码的数据库连接串；占位写法和本机数据库不算
+has_db_url() {
+  printf '%s\n' "$added" | grep -Eio '(postgres(ql)?|mysql|mongodb(\+srv)?|rediss?)://[^:@/[:space:]]*:[^@[:space:]]+@[^/:[:space:]"]*' |
+    grep -Eiv '@(localhost|127\.0\.0\.1)$|://[^:]*:([<{$[]|\*|x{3,}|(your|my)?[-_]?(password|pass|pwd)@)' | grep -q .
+}
+
+while IFS= read -r -d '' f; do
   case "$f" in
     .env.example|*/.env.example) ;;
     .env|.env.*|*/.env|*/.env.*) report "密钥文件不能提交" "$f"; continue ;;
+    *.p12|*.pfx) report "证书文件不能提交" "$f"; continue ;;
     .ship/hooks/*) continue ;;   # 检查脚本本身含有匹配规则，跳过
   esac
-  added=$(git diff --cached -U0 -- "$f" | grep '^+' | grep -v '^+++')
+  added=$(added_lines "$f")
   [ -n "$added" ] || continue
-  hit() { printf '%s\n' "$added" | grep -Eq -- "$1"; }
-  hit '-----BEGIN [A-Z ]*PRIVATE KEY-----'                              && report "疑似私钥" "$f"
-  hit 'sk-[A-Za-z0-9_-]{20,}'                                           && report "疑似 AI 服务密钥（sk-…）" "$f"
-  hit 'gh[pousr]_[A-Za-z0-9]{30,}'                                      && report "疑似 GitHub 令牌" "$f"
-  hit 'AKIA[0-9A-Z]{16}'                                                && report "疑似 AWS 密钥" "$f"
-  hit '(sk|rk)_live_[A-Za-z0-9]{20,}'                                   && report "疑似 Stripe 正式密钥" "$f"
-  hit 'sb_secret_[A-Za-z0-9_-]{10,}'                                    && report "疑似 Supabase 服务端密钥" "$f"
-  hit '(SECRET|SERVICE_ROLE|PRIVATE_KEY|API_KEY)[A-Z_]*[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_./+-]{20,}' && report "疑似把密钥直接写进代码" "$f"
-  hit '/Users/[^/[:space:]]+/'                                          && report "本机绝对路径（含用户名）" "$f"
-done <<< "$(git diff --cached --name-only --diff-filter=ACMR)"
+  # 从环境变量读取是正确写法，先去掉再查「KEY = 值」
+  code=$(printf '%s\n' "$added" | sed -E 's/(process\.env|import\.meta\.env|Deno\.env|os\.environ)[A-Za-z0-9_.]*//g')
+
+  hit '-----BEGIN [A-Z ]*PRIVATE KEY-----'                  && report "疑似私钥" "$f"
+  hit_num "${edge}sk-[A-Za-z0-9_-]{20,}" '[0-9]'            && report "疑似 AI 服务密钥（sk-…）" "$f"
+  hit 'AIza[0-9A-Za-z_-]{35}'                               && report "疑似 Google / Gemini 密钥" "$f"
+  hit 'gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}' && report "疑似 GitHub 令牌" "$f"
+  hit 'AKIA[0-9A-Z]{16}'                                    && report "疑似 AWS 密钥" "$f"
+  hit '(sk|rk)_live_[A-Za-z0-9]{20,}|whsec_[A-Za-z0-9+/=]{24,}' && report "疑似 Stripe 正式密钥" "$f"
+  hit 'sb_secret_[A-Za-z0-9_-]{10,}|sbp_[a-f0-9]{40}'       && report "疑似 Supabase 服务端密钥" "$f"
+  has_service_jwt                                           && report "疑似 Supabase service_role 密钥" "$f"
+  hit 'sntry[su]_[A-Za-z0-9_=+/-]{30,}'                     && report "疑似 Sentry 令牌" "$f"
+  hit "${edge}re_[A-Za-z0-9]{6,}_[A-Za-z0-9]{16,}"          && report "疑似 Resend 密钥" "$f"
+  has_db_url                                                && report "数据库连接串里带着密码" "$f"
+
+  # 通用规则：名字像密钥、等号或冒号后面跟着一长串。值里有数字，或是引号里的纯字母串
+  name='(secret|service_?role|private_?key|api_?key|access_?token|auth_?token|password)[a-z_]*'
+  if hit_num "${name}${q}?[[:space:]]*[:=][[:space:]]*${q}?[A-Za-z0-9_./+=-]{20,}" "[:=][[:space:]]*${q}?[^:=]*[0-9]" ||
+     hit_num "${name}${q}?[[:space:]]*[:=][[:space:]]*${q}[A-Za-z]{20,}${q}" . ||
+     hit_num "^[A-Z_]*${name}=[A-Za-z]{20,}\$" .; then
+    report "疑似把密钥直接写进代码" "$f"
+  fi
+  hit '(^|[^A-Za-z0-9._-])/Users/[^]/[:space:]<>{}$*"'"'"'`…[]+/' && report "本机绝对路径（含用户名）" "$f"
+done < <(git diff --cached --name-only -z --no-renames --diff-filter=ACMT)
 
 if [ $fail = 1 ]; then
   echo
@@ -30,3 +75,4 @@ if [ $fail = 1 ]; then
   echo "如果密钥已经出现在聊天、截图或提交里，立即到对应平台作废并换新的。"
   exit 1
 fi
+exit 0
