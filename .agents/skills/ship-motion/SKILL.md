@@ -5,6 +5,8 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 
 # ship-motion · 交互手感与动效
 
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
 目标：让页面**用起来顺手、有反应、不廉价**，同时不喧宾夺主。零基础用户对「靠谱」的第一感受，很大程度来自点下去有没有恰到好处的回应。
 
 动效的职责只有三个：**确认操作**、**说明变化**、**引导注意力**。不服务这三件事的动画，删掉。
@@ -46,7 +48,7 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 1. 优先纯 CSS `transition` / `@keyframes`，配合 `:active`、`:hover`、`:focus-visible`、`[data-state]`。
 2. Tailwind 项目用 `transition-*`、`active:`、`data-[state=open]:` 等内置类，不额外装库。
 3. 需要命令式播放、打断、错落时用 Web Animations API。
-4. React 项目需要复杂布局动画、退场、手势时才考虑 `motion`（Framer Motion）：先说明多装一个依赖的必要性（见 `docs/standards/tech-stack.md` 第五节），装前确认维护活跃、许可允许、体积可接受。
+4. React 项目需要复杂布局动画、退场、手势时才考虑 `motion`（Framer Motion）：先说明多装一个依赖的必要性（见 `$ZS/docs/standards/tech-stack.md` 第五节），装前确认维护活跃、许可允许、体积可接受。
 5. `gsap`、3D/WebGL 库只在明确选了 L3 沉浸体验、业务特别需要且学员在 ✋③ 确认过费用和性能影响时才用。
 6. 不要引入自动播放的音效；产品有需要时再单独立项。
 
@@ -93,4 +95,4 @@ description: Zero Ship 设计辅助 Skill：给按钮、菜单、弹窗、表单
 
 代码片段和可直接复用的例子见 `references/motion-patterns.md`。
 
-需要更多做法时翻 `.agents/design-kit/taste-skill/references/motion.md`、`interactions.md`，`.agents/design-kit/hallmark/references/microinteractions.md`，以及 `.agents/design-kit/unslop/references/tokens.md` 里的动效数值；`.agents/design-kit/huashu-design/references/animation-best-practices.md`、`animation-pitfalls.md` 有动画常见坑。别整包照抄重特效，先满足默认 L1/L2。
+需要更多做法时翻 `$ZS/.agents/design-kit/taste-skill/references/motion.md`、`interactions.md`，`$ZS/.agents/design-kit/hallmark/references/microinteractions.md`，以及 `$ZS/.agents/design-kit/unslop/references/tokens.md` 里的动效数值；`$ZS/.agents/design-kit/huashu-design/references/animation-best-practices.md`、`animation-pitfalls.md` 有动画常见坑。别整包照抄重特效，先满足默认 L1/L2。
