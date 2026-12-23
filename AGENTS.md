@@ -12,6 +12,7 @@
 
 - 改流程先改 `docs/workflow.md`，再同步对应的 Skill 和 README；里程碑进度记在 `docs/roadmap.md`。
 - Skill 放在 `.agents/skills/<名称>/SKILL.md`（开放标准路径），`.claude/skills` 用符号链接指向它（Codex、Gemini CLI 直接读 `.agents/skills`）；能直接调用上游现成 Skill（gstack、Figma、Anthropic 官方）的，就不要自己重写。
+- 提交前跑自检 `bash tests/run.sh`，全过才提交；跑法见 `docs/maintaining.md` 第三节。
 - `my/` 是学员的私有经验库，更新本仓库时不得覆盖或删除其中的内容。
 - 本仓库会公开：提交前扫描暂存区，不得出现真实姓名、邮箱、手机号、本机绝对路径（`/Users/…`）、服务器 IP、内网地址、私有工具名称；需要时用 `<占位>` 代替。
 - 提交作者「刁爷」，邮箱用维护者 GitHub 主邮箱（2026-12-21 维护者定规，已写进本仓库 `git config`，文件里不写邮箱）；README 作者署名「Diaoye」。commit 和 PR 不加 AI 署名。
