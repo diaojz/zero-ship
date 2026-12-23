@@ -43,7 +43,8 @@ Zero Ship 跟着学员的使用持续迭代：学员卡住或提建议 → 维�
 1. `git switch main && git pull`，开 `feat/<名>` 分支。
 2. 改流程先改 `docs/workflow.md`，再同步 Skill 和 README。
 3. **同一个分支里在 `CHANGELOG.md` 的「未发布」下加一行**，写学员能感受到的变化，不写文件名清单。纯内部改动（维护文档、CI）可以不写。
-4. 开 PR，PR 模板里的检查逐项打勾；维护者确认后在本地 squash 合并、推送，删除分支。
+4. 跑自检：`bash tests/run.sh`，macOS 上再用 `/bin/bash tests/run.sh` 跑一遍（学员电脑自带的是 bash 3.2）。推送后 GitHub 会在 macOS 和 Linux 上各跑一次。
+5. 开 PR，PR 模板里的检查逐项打勾；维护者确认后在本地 squash 合并、推送，删除分支。
 
 ## 四、发版
 

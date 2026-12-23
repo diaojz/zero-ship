@@ -5,7 +5,9 @@ description: Zero Ship 第 3 关「拆得开」：按规范选技术栈、算每
 
 # ship-plan · 第 3 关 拆得开
 
-目标：定下技术方案，把产品拆成可以独立完成、独立验收的模块。细则见 workflow 第三节「第 3 关」，选型规则见 `docs/standards/tech-stack.md`。
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
+目标：定下技术方案，把产品拆成可以独立完成、独立验收的模块。细则见 workflow 第三节「第 3 关」，选型规则见 `$ZS/docs/standards/tech-stack.md`。
 
 开工：读 `docs/prd.md`、`docs/design.md`、`prototype/` 的页面列表、`.ship/progress.md`。
 
@@ -63,7 +65,7 @@ description: Zero Ship 第 3 关「拆得开」：按规范选技术栈、算每
 
 ## 第六步：写人话版，✋③ 方案确认
 
-plan.md 开头的「人话版」给学员看：不出现代码和框架名以外的术语，说清做哪几块、先做什么、每块做完学员能看到什么、每月花多少钱、部署在哪。然后发 `docs/standards/confirm-card.md` 里的 ✋③ 卡片。
+plan.md 开头的「人话版」给学员看：不出现代码和框架名以外的术语，说清做哪几块、先做什么、每块做完学员能看到什么、每月花多少钱、部署在哪。然后发 `$ZS/docs/standards/confirm-card.md` 里的 ✋③ 卡片。
 
 确认后：
 

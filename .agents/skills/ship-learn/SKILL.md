@@ -5,7 +5,7 @@ description: Zero Ship 第 8 关「沉淀」：回顾整个项目的返工、卡
 
 # ship-learn · 第 8 关 沉淀
 
-目标：把这个项目的经验留下来，下一个项目更快、更规范。细则见 workflow 第三节「第 8 关」，`my/` 的结构见 Zero Ship 的 `my/README.md`。
+目标：把这个项目的经验留下来，下一个项目更快、更规范。细则见 workflow 第三节「第 8 关」，`my/` 的结构见 Zero Ship 的 `$ZS/my/README.md`。
 
 ```bash
 ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
@@ -25,19 +25,19 @@ ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
 | `docs/design.md`、`docs/design-review.md`、`prototype/_styles/` | 学员选中的风格、改过几轮视觉、哪些地方被说「太 AI / 不好看」 |
 | 各关的确认卡和交接记录 | 学员纠正过 AI 什么（「不要这样」「我说的是……」） |
 
-再对照 Zero Ship 的 `my/rules.md`：已经有的不重复提，和已有规则冲突的单独标出来。
+再对照 Zero Ship 的 `$ZS/my/rules.md`：已经有的不重复提，和已有规则冲突的单独标出来。
 
 ## 第二步：分三类整理
 
 | 类别 | 写到哪 | 例子 |
 |---|---|---|
 | **项目内** | 项目的 `docs/lessons.md` | 「预约表单的手机号校验漏了带空格的情况」 |
-| **跨项目通用** | `$ZS/my/rules.md`（规则）、`my/style-library/<风格>/`（风格）、`my/prompts/<用途>.md`（提示词）、`my/cases/<项目名>.md`（案例） | 「按钮文字一律用『立即××』」「温暖手作风」 |
+| **跨项目通用** | `$ZS/my/rules.md`（规则）、`$ZS/my/style-library/<风格>/`（风格）、`$ZS/my/prompts/<用途>.md`（提示词）、`$ZS/my/cases/<项目名>.md`（案例） | 「按钮文字一律用『立即××』」「温暖手作风」 |
 | **重复做过 2 次以上的流程** | `$ZS/my/skills/<名称>/SKILL.md` | 「每次都要做的商品图批量处理」 |
 
 规则写成「做什么 / 不做什么 + 为什么」，一条一行；只写学员会认同、下次真用得上的，不写「要认真测试」这类空话。
 
-**审美纠正也要沉淀**：学员每次说「不好看 / 太 AI / 不喜欢这个颜色 / 字再大点」，都是一条品味线索。回顾时把这些纠正单独列出来，转成具体、可执行的规则（优先写成数值、颜色、禁止项或检查项，例如「正文不小于 17px，来访的人多在 45 岁以上」「不要紫色渐变，觉得廉价」「按钮一律说清动作，不用『提交』」）；原因要是学员没说清，先猜一个理由并向学员确认，别自己编。只有学员认可的才写进 `my/rules.md`；一整套可复用的视觉方向（色板 + 字体 + 版式 + 图片风格）存进 `my/style-library/<风格名>/`，下一次第 2 关 `ship-style` 会先读它。
+**审美纠正也要沉淀**：学员每次说「不好看 / 太 AI / 不喜欢这个颜色 / 字再大点」，都是一条品味线索。回顾时把这些纠正单独列出来，转成具体、可执行的规则（优先写成数值、颜色、禁止项或检查项，例如「正文不小于 17px，来访的人多在 45 岁以上」「不要紫色渐变，觉得廉价」「按钮一律说清动作，不用『提交』」）；原因要是学员没说清，先猜一个理由并向学员确认，别自己编。只有学员认可的才写进 `$ZS/my/rules.md`；一整套可复用的视觉方向（色板 + 字体 + 版式 + 图片风格）存进 `$ZS/my/style-library/<风格名>/`，下一次第 2 关 `ship-style` 会先读它。
 
 ## 第三步：✋ 学员勾选
 
@@ -64,10 +64,10 @@ ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
 
 1. 项目内 → 追加到 `docs/lessons.md`（日期、现象、原因、以后怎么避免）。
 2. 案例 → `$ZS/my/cases/<项目名>.md`：一句话介绍、正式网址、章节、用了多少个窗口和模块、最大的三个坑、下次会怎么做。**每个项目都写**，这是通关标准的保底。
-3. 规则、风格、提示词 → 写进 `$ZS/my/` 对应位置；风格库条目至少包含 `README.md`（气质、适合什么、色板、字体、记忆点、用在哪个项目）、`refs/` 参考截图和可选的 `design.md`（从本项目 `docs/design.md` 精简而来）。`my/rules.md` 超过 50 条时，合并相近的、删掉过时的，并告诉学员改了哪些。
-4. Skill → 按 Agent Skills 格式写 `$ZS/my/skills/<名称>/SKILL.md`（`name`、`description` 写清什么时候用），然后重跑 `bash "$ZS/.agents/skills/ship-setup/scripts/link-skills.sh"`，它会把 `my/skills/` 也链接过去。写完在一个新窗口里用一句触发语试一次，确认能被调用。
+3. 规则、风格、提示词 → 写进 `$ZS/my/` 对应位置；风格库条目至少包含 `README.md`（气质、适合什么、色板、字体、记忆点、用在哪个项目）、`refs/` 参考截图和可选的 `design.md`（从本项目 `docs/design.md` 精简而来）。`$ZS/my/rules.md` 超过 50 条时，合并相近的、删掉过时的，并告诉学员改了哪些。
+4. Skill → 按 Agent Skills 格式写 `$ZS/my/skills/<名称>/SKILL.md`（`name`、`description` 写清什么时候用），然后重跑 `bash "$ZS/.agents/skills/ship-setup/scripts/link-skills.sh"`，它会把 `$ZS/my/skills/` 也链接过去。写完在一个新窗口里用一句触发语试一次，确认能被调用。
 
-`my/` 不入 Zero Ship 的库。学员想备份时，建议把 `my/` 单独建成私有 GitHub 仓库（`cd "$ZS/my" && git init && gh repo create <名>-ship-notes --private --source . --push`），这一步问过学员再做。
+`my/` 不入 Zero Ship 的库。学员想备份时，建议把 `my/` 单独建成私有 GitHub 仓库（`cd "$ZS/my" && git init -b main && git add -A && git commit -m "备份经验库" && gh repo create <名>-ship-notes --private --source . --push`），这一步问过学员再做。
 
 ## 第五步：给 Zero Ship 的改进建议
 
@@ -75,6 +75,6 @@ ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
 
 ## 收尾
 
-1. `.ship/progress.md`：「已完成」加 `第 8 关 <日期> 沉淀 <N> 条（my/cases/<项目名>.md 等）`，「当前：」改为 `已完成全部关卡`。
+1. `.ship/progress.md`：「已完成」加 `第 8 关 <日期> 沉淀 <N> 条（$ZS/my/cases/<项目名>.md 等）`，「当前：」改为 `已完成全部关卡`。
 2. 项目里的改动提交并推送：`补充项目经验总结`。
 3. 对学员说：「这个项目走完了全部 8 关。<一句话肯定学员做成了什么>。下次开新项目，说『我想做一个 ××』，我会先读你存下的这些经验。」再根据这次的章节，建议下一个项目可以挑战第几章。

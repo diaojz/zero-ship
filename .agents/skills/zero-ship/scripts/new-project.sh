@@ -4,8 +4,9 @@
 set -euo pipefail
 
 slug=${1:-}; idea=${2:-}; chapter=${3:-}; parent=${4:-$HOME/Documents/projects}
-if ! [[ $slug =~ ^[a-z0-9][a-z0-9-]{1,38}$ ]]; then
-  echo "项目名只能用小写英文字母、数字和连字符（2 到 39 个字符），例如 yoga-booking" >&2; exit 2
+export LC_ALL=en_US.UTF-8
+if ! [[ $slug =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || [ ${#slug} -lt 2 ] || [ ${#slug} -gt 39 ]; then
+  echo "项目名只能用小写英文字母、数字，中间可以用单个连字符隔开（2 到 39 个字符），例如 yoga-booking" >&2; exit 2
 fi
 [ -n "$idea" ] || { echo "缺少一句话想法" >&2; exit 2; }
 case "$chapter" in

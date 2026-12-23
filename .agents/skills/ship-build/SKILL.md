@@ -5,7 +5,9 @@ description: Zero Ship 第 4 关「造出来」：按 docs/plan.md 一个模块�
 
 # ship-build · 第 4 关 造出来
 
-细则见 workflow 第三节「第 4 关」，Git 流程见 `docs/standards/git.md`，安全要求见 `docs/standards/security.md`。**一个模块一个窗口**：本窗口只做 `.ship/progress.md`「当前：」里那一个模块。
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
+细则见 workflow 第三节「第 4 关」，Git 流程见 `$ZS/docs/standards/git.md`，安全要求见 `$ZS/docs/standards/security.md`。**一个模块一个窗口**：本窗口只做 `.ship/progress.md`「当前：」里那一个模块。
 
 开工：读 `.ship/progress.md`、`docs/plan.md`（本模块的条目和验收标准）、`docs/design.md`、`docs/design-review.md`、`prototype/` 里对应页面、`AGENTS.md`「本项目约定」；`git status` 确认在 `main` 上、没有未提交的改动、已经 `git pull`。
 
@@ -19,7 +21,7 @@ description: Zero Ship 第 4 关「造出来」：按 docs/plan.md 一个模块�
 git switch -c feat/<模块英文名>
 ```
 
-- 按验收标准写端到端测试：`app/tests/e2e/<模块>.spec.ts`（Playwright，用 Chromium 无头模式），正常流程和 plan 里列的异常情况各一条以上。
+- 按验收标准写端到端测试：`app/tests/e2e/<模块>.spec.ts`（Playwright，用 Chromium 无头模式），正常流程和 plan 里列的异常情况各一条以上。会往数据库写东西的测试加上标签：`test("提交报名", { tag: "@write" }, …)`，上线后对着正式域名跑时要靠它跳过。
 - 有独立的计算或处理逻辑（价格计算、日期处理、数据校验）时，再写单元测试。
 - 先跑一遍，确认测试是「失败」的（功能还没做），证明测试真的在检查东西。
 
@@ -46,13 +48,13 @@ cd app && npm run lint && npm run build && npx playwright test
 
 ## 第五步：第二意见
 
-用干净的上下文审代码，按能用的顺序选一个：
+用干净的上下文审代码，按能用的顺序选一个（发出去之前把审查指令里的 `$ZS` 换成真实路径，对方不认识这个变量）：
 
 1. 装了 Codex CLI：`codex exec -s read-only "<审查指令>"`
 2. 否则开一个只读子 agent，只给它审查指令，不给你的结论。
 
 ```
-审查当前分支相对 main 的改动（git diff main...HEAD），对照 docs/specs/<模块>.md 和 docs/standards/security.md。
+审查当前分支相对 main 的改动（git diff main...HEAD），对照 docs/specs/<模块>.md 和 $ZS/docs/standards/security.md。
 只挑问题，不改文件。重点：功能是否符合规格、有没有越权或密钥泄露风险、出错和空数据有没有处理、
 与 docs/design.md 的还原度和交互状态是否完整、有没有明显的性能问题或多余的复杂度。每条写：文件和位置、问题、建议、严重程度（高/中/低）。
 ```
@@ -64,7 +66,8 @@ cd app && npm run lint && npm run build && npx playwright test
 ```bash
 git push -u origin feat/<模块英文名>
 gh pr create --base main --title "<模块中文名>" --body "规格：docs/specs/<模块>.md"
-gh pr checks --watch          # 等 Vercel 部署完成
+for i in $(seq 1 30); do gh pr checks --json name --jq '.[].name' 2>/dev/null | grep -q . && break; sleep 5; done   # 等检查出现
+gh pr checks --watch          # 再等 Vercel 部署完成。刚推送就直接运行这句，会因为「还没有检查」立刻退出
 gh pr view --comments         # Vercel 机器人的评论里有预览链接
 ```
 
@@ -97,7 +100,7 @@ Playwright 用本 Skill 目录下的 `playwright-fixtures.ts`（复制到 `app/t
 
 ## 第七步：✋④ 模块验收
 
-发 `docs/standards/confirm-card.md` 里的 ✋④ 卡片：预览链接、按验收标准写的点击步骤、自测截图，以及一句视觉自检结论（如「视觉自检 86 分，手机上也看过了」）。
+发 `$ZS/docs/standards/confirm-card.md` 里的 ✋④ 卡片：预览链接、按验收标准写的点击步骤、自测截图，以及一句视觉自检结论（如「视觉自检 86 分，手机上也看过了」）。
 
 - **要改**：在同一个分支上改，重跑第四步，推送后预览链接会自动更新，再发卡片。
 - **通过**：
@@ -105,7 +108,7 @@ Playwright 用本 Skill 目录下的 `playwright-fixtures.ts`（复制到 `app/t
   gh pr merge --squash --delete-branch --subject "<一句话说清这个功能>"
   git switch main && git pull
   ```
-  （提交作者署名会用 GitHub 账号主邮箱，介意的话见 `docs/standards/git.md`「合并的署名」。）
+  （提交作者署名会用 GitHub 账号主邮箱，介意的话见 `$ZS/docs/standards/git.md`「合并的署名」。）
   等 `main` 自动部署完，回查正式部署：上线前它受保护，匿名访问 `https://<项目名>.vercel.app` 应返回 302/401（保护还在）；带上 ship-test 说的自动化通行密钥再访问，返回 200、首页正常。上线后直接匿名访问正式域名，返回 200。然后更新 `.ship/progress.md`：「已完成」加 `模块 x/y「<名>」✋④ <日期> 通过（<合并后的提交编号>）`，「当前：」改为下一个模块（全部做完改为 `第 5 关 · 验得住`），提交 `更新进度：模块 x/y 完成` 并推送。
 - 对学员说：「模块 x 已经合进正式版本。请开一个新窗口，说『继续』，做下一个模块。」
 

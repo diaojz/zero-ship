@@ -5,7 +5,9 @@ description: Zero Ship 第 6 关「上线」：准备上线清单、买域名并
 
 # ship-launch · 第 6 关 上线
 
-目标：用正式域名把产品发布出去，并且知道出事了怎么退回去。细则见 workflow 第三节「第 6 关」。部署地区在第 3 关已经定了；选了国内的，按 `docs/standards/china-deploy.md` 走，本 Skill 的域名和回查部分照样适用。
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
+目标：用正式域名把产品发布出去，并且知道出事了怎么退回去。细则见 workflow 第三节「第 6 关」。部署地区在第 3 关已经定了；选了国内的，按 `$ZS/docs/standards/china-deploy.md` 走，本 Skill 的域名和回查部分照样适用。
 
 开工：读 `.ship/progress.md`、`docs/test-report.md`（结论必须是「可以上线」）、`docs/plan.md`（费用、部署地区）。
 
@@ -64,7 +66,7 @@ description: Zero Ship 第 6 关「上线」：准备上线清单、买域名并
 
 ## 第三步：✋⑤ 发布确认
 
-发 `docs/standards/confirm-card.md` 里的 ✋⑤ 卡片，附上 `docs/launch.md` 的清单和测试报告摘要。没有明确的「A」不发布。
+发 `$ZS/docs/standards/confirm-card.md` 里的 ✋⑤ 卡片，附上 `docs/launch.md` 的清单和测试报告摘要。没有明确的「A」不发布。
 
 ## 第四步：发布
 
@@ -94,7 +96,7 @@ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' http://<域名>        
 - 用 agent-browser 在正式域名上把主流程走一遍（桌面和手机），截图存到 `.ship/shots/launch/`。
 - 对正式域名重跑 `security.md` 第六节的「敏感文件」和「HTTPS」两项。
 - 分享卡片：从正式域名的页面源码里取 `og:image` 的地址，匿名请求一次，确认返回 200 且尺寸对。（Next.js 在 Vercel 上会把分享图地址换成当前部署的域名：预览链接里是分支域名，正式部署才是正式域名，所以这一项只能上线后查。）
-- 用 ship-test 的自动化测试直接跑正式域名：`PLAYWRIGHT_BASE_URL=https://<域名> npx playwright test`。
+- 用 ship-test 的自动化测试直接跑正式域名：`PLAYWRIGHT_BASE_URL=https://<域名> npx playwright test --grep-invert @write`。`--grep-invert @write` 会跳过所有写数据的测试：正式库里从现在起有真实用户的数据，不能让自动测试往里灌。跑之前先用 `npx playwright test --list --grep-invert @write` 看一眼，确认剩下的都是只读的；有漏标的先补标签。
 - 第二章起，在线上真实提交一次（内容写明「测试」），到 Supabase 后台确认写进去了，然后删掉这条测试数据；收集个人信息的，确认表单旁有用途说明、隐私说明页能打开。
 
 ## 第六步：写 README，收尾

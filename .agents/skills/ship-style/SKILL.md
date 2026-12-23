@@ -5,18 +5,20 @@ description: Zero Ship 设计辅助 Skill：把学员说不清的「想要的感
 
 # ship-style · 找到学员真正想要的样子
 
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
 目标：零基础学员说不出「hex 色值」「无衬线体」，但一眼就知道喜不喜欢。这个 Skill 负责把模糊的感觉翻译成具体的视觉方向，并让样张本身足够好看，学员看到的不是草图，而是接近成品的页面。
 
-开工先读 `docs/prd.md`（用户是谁、页面放什么、要放哪些内容）、`my/style-library/`（学员收藏过的风格）、`assets/_refs/`（学员给的参考）。
+开工先读 `docs/prd.md`（用户是谁、页面放什么、要放哪些内容）、`$ZS/my/style-library/`（学员收藏过的风格）、`assets/_refs/`（学员给的参考）。
 
-Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自动注册成全局 Skill，由这个 Skill 按需读取）：
+Zero Ship 自带一套高星开源设计资料在 `$ZS/.agents/design-kit/`（不自动注册成全局 Skill，由这个 Skill 按需读取）：
 
 - `design-kit/ui-ux-pro-max`（166k 星，MIT）：`python3 <路径>/scripts/search.py "<产品类型 行业 关键词>" --design-system -p "<产品名>"` 生成风格/配色/字体/落地页建议；也能 `--domain style|color|typography|landing|ux` 单项查。
 - `design-kit/huashu-design/references`（32k 星，MIT）：`design-styles.md`（92 种风格与还原度）、`directions.md`（三方向怎么拉开）、`typography.md`（字号音阶与中西文配对）、`content-guidelines.md`（中文文案）。
 - `design-kit/taste-skill/references`（131k 星，MIT）：`writing.md`、`copy-tells.md`、`layouts.md`、`photos.md`、`type-elements.md`、`grounds.md`。
 - `design-kit/hallmark/references`（71k 星，MIT）：`gates.md` 的 Floor 硬底线、`craft.md`、`imagery.md`。
 
-先把 `<路径>` 换成 Zero Ship 仓库里 `.agents/design-kit/...` 的真实路径（在学员项目里可以用 `$ZS` 定位）。这些资料是弹药和下限，**不是照抄的配方**：色值要按业务重新推导，命中「已被用烂」的套路就换掉。
+`<路径>` 就是 `$ZS/.agents/design-kit/<库名>`。这些资料是弹药和下限，**不是照抄的配方**：色值要按业务重新推导，命中「已被用烂」的套路就换掉。
 
 ## 第一步：看懂学员的品味
 
@@ -63,7 +65,7 @@ Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自
 
 ## 第五步：发确认卡，让学员挑
 
-按 `docs/standards/confirm-card.md` 的格式发卡：
+按 `$ZS/docs/standards/confirm-card.md` 的格式发卡：
 
 ```
 ✋ 确认卡 · 第 2 关 · 选风格
@@ -86,4 +88,4 @@ Zero Ship 自带一套高星开源设计资料在 `.agents/design-kit/`（不自
 参考文档：
 - `references/taste-interview.md`：品味访谈问题、模糊词翻译表、参考图拆解方法
 - `references/style-seeds.md`：10 个可直接改用的视觉方向种子
-- `.agents/design-kit/`：六个高星开源设计库（各目录 `SOURCE.md` 写明来源、星标、许可与用法）
+- `$ZS/.agents/design-kit/`：六个高星开源设计库（各目录 `SOURCE.md` 写明来源、星标、许可与用法）

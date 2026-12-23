@@ -5,6 +5,8 @@ description: Zero Ship 设计辅助 Skill：把「能用」的界面打磨到「
 
 # ship-polish · 从 80 分到 90 分的视觉打磨
 
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
 零基础学员判断一个产品靠不靠谱，很大程度看**界面顺不顺眼**。生硬的默认表单、灰扑扑的页面、像模板拼出来的布局，会让他们直接觉得「不专业」。这个 Skill 负责在把页面拿给学员看之前，先自己挑毛病、修到位。
 
 **硬门槛**：
@@ -26,7 +28,7 @@ description: Zero Ship 设计辅助 Skill：把「能用」的界面打磨到「
 
 ## 开工前：用好自带的高星开源检查工具
 
-Zero Ship 在 `.agents/design-kit/` 放了一套开源设计资料，这个 Skill 直接调用（不用学员另外安装）：
+Zero Ship 在 `$ZS/.agents/design-kit/` 放了一套开源设计资料，这个 Skill 直接调用（不用学员另外安装）：
 
 | 工具 | 来源（星标） | 怎么用 |
 |---|---|---|
@@ -37,7 +39,7 @@ Zero Ship 在 `.agents/design-kit/` 放了一套开源设计资料，这个 Skil
 | `taste-skill` | Leonxlnx（132k，MIT） | 读 `references/craft-checklist.json`、`references/copy-tells.md`、`references/interactions.md` 补齐细节 |
 | `huashu-design` | 花叔（33k，MIT） | 读 `references/critique-guide.md`、`references/polish-loop.md` 做评审与打磨轮次 |
 
-`<kit>` 指 Zero Ship 仓库里的 `.agents/design-kit`。这些工具的规则与 Zero Ship 本 Skill 的评分表冲突时，以本 Skill 的 80/90 门槛和学员确认过的 `docs/design.md` 为准。
+`<kit>` 就是 `$ZS/.agents/design-kit`。这些工具的规则与 Zero Ship 本 Skill 的评分表冲突时，以本 Skill 的 80/90 门槛和学员确认过的 `docs/design.md` 为准。
 
 ## 第二步：按 10 个维度打分
 

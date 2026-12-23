@@ -1,6 +1,7 @@
 # 数据库定期备份：每周一次，也可以手动触发（gh workflow run backup.yml）
 # 需要仓库 Secret：SUPABASE_DB_URL（Supabase 后台 Connect 里的 Session pooler 连接串）
 # 备份文件只保存在本仓库的 Actions 产物里，不提交进仓库。
+# 导出失败或文件是空的，这次运行会失败，GitHub 按账号的通知设置发邮件。
 name: 数据库备份
 
 on:
@@ -8,23 +9,40 @@ on:
     - cron: "0 19 * * 0" # 每周日 19:00 UTC，即北京时间周一 3:00
   workflow_dispatch:
 
+permissions: {}
+
+concurrency:
+  group: db-backup
+
 jobs:
   backup:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: latest
       - name: 导出数据库
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::还没有设置仓库 Secret SUPABASE_DB_URL"; exit 1
+          fi
           supabase db dump --db-url "$SUPABASE_DB_URL" -f roles.sql --role-only
           supabase db dump --db-url "$SUPABASE_DB_URL" -f schema.sql
           supabase db dump --db-url "$SUPABASE_DB_URL" -f data.sql --use-copy --data-only
-          ls -lh *.sql
-      - uses: actions/upload-artifact@v4
+          ls -lh ./*.sql
+      - name: 检查备份不是空的
+        run: |
+          for f in roles.sql schema.sql data.sql; do
+            [ -s "$f" ] || { echo "::error::${f} 是空的，这次备份不能用"; exit 1; }
+          done
+          grep -q 'CREATE TABLE' schema.sql || { echo "::error::schema.sql 里一张表都没有，检查连接串是不是连错了项目"; exit 1; }
+          grep -q '^COPY ' data.sql || { echo "::error::data.sql 里没有任何表的数据"; exit 1; }
+      - uses: actions/upload-artifact@v7
         with:
           name: db-backup-${{ github.run_number }}
           path: "*.sql"
+          if-no-files-found: error
           retention-days: 90

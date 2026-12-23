@@ -5,9 +5,11 @@ description: Zero Ship 第 1 关「想清楚」：一次一个问题采访学员
 
 # ship-prd · 第 1 关 想清楚
 
-目标：把零碎的想法变成一份 AI 能照着做、学员也认可的 PRD。细则见 workflow 第三节「第 1 关」，确认卡见 `docs/standards/confirm-card.md`。
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
 
-开工：读 `.ship/progress.md`（想法和章节在「决策记录」里），读 Zero Ship 的 `my/rules.md`、`my/cases/`（有的话，看学员以前做过什么）。
+目标：把零碎的想法变成一份 AI 能照着做、学员也认可的 PRD。细则见 workflow 第三节「第 1 关」，确认卡见 `$ZS/docs/standards/confirm-card.md`。
+
+开工：读 `.ship/progress.md`（想法和章节在「决策记录」里），读 Zero Ship 的 `$ZS/my/rules.md`、`$ZS/my/cases/`（有的话，看学员以前做过什么）。
 
 ## 第一步：采访
 
