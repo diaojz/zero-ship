@@ -5,7 +5,9 @@ description: Zero Ship 第 5 关「验得住」：上线前全量回归（按 PR
 
 # ship-test · 第 5 关 验得住
 
-目标：上线前把能想到的坑都踩一遍。细则见 workflow 第三节「第 5 关」，安全检查见 `docs/standards/security.md`（尤其第六节）。
+> 下文的 `$ZS` 是 Zero Ship 仓库的位置，规范、设计资料和学员的经验库都在那里，不在当前项目里。用之前先取：`ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)`；变量不会带到下一次命令，新开一条命令要重新取。
+
+目标：上线前把能想到的坑都踩一遍。细则见 workflow 第三节「第 5 关」，安全检查见 `$ZS/docs/standards/security.md`（尤其第六节）。
 
 测试对象是 **`main` 的线上部署**（`*.vercel.app` 正式网址），不是本地。
 
@@ -19,6 +21,8 @@ description: Zero Ship 第 5 关「验得住」：上线前全量回归（按 PR
 cd app && npm run build && npx playwright test
 PLAYWRIGHT_BASE_URL=<线上网址> npx playwright test   # 同一套测试直接跑线上（配置见 ship-build 模块 1）
 ```
+
+对线上跑会留下测试数据（上线前还没有真实用户，可以写；测完按第四步末尾的规则清掉）。顺便检查：会写数据的测试都标了 `@write`，第 6 关上线后要靠它跳过。
 
 所有模块的测试一起跑，全过才往下走；有失败的先按 `ship-build`「出错时」修。
 
@@ -67,7 +71,7 @@ PLAYWRIGHT_BASE_URL=<线上网址> npx playwright test   # 同一套测试直接
 
 ## 第五步：性能和体验
 
-把本 Skill 目录下的 `lighthouse.sh` 复制到 `app/scripts/`，在 `package.json` 加 `"lighthouse": "next build && bash scripts/lighthouse.sh"`：
+把本 Skill 目录下的 `lighthouse.sh` 复制到 `app/scripts/`，在 `package.json` 加 `"lighthouse": "bash scripts/lighthouse.sh"`（不用再写 `next build`，脚本查本地成品前会自己构建）：
 
 ```bash
 cd app && npm run lighthouse                 # 第一章：先构建，在本地查 out/ 成品（手机、电脑两种预设）

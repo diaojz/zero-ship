@@ -1,0 +1,22 @@
+# 自检：脚本、提交前检查、文档链接、个人信息。macOS 用自带的 bash 3.2（和学员电脑一致），Linux 用 bash 5。
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: /bin/bash tests/run.sh

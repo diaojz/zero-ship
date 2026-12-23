@@ -5,7 +5,7 @@ description: Zero Ship 第 0 关「装备」：环境体检、安装工具和 Sk
 
 # ship-setup · 第 0 关 装备
 
-目标：工具、账号、Skill 一次配齐，之后不再因为环境问题卡住。细则见 `docs/workflow.md` 第三节「第 0 关」。
+目标：工具、账号、Skill 一次配齐，之后不再因为环境问题卡住。细则见 `$ZS/docs/workflow.md` 第三节「第 0 关」。
 
 ```bash
 ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)      # 在 Zero Ship 仓库里时就是当前目录
@@ -60,6 +60,7 @@ mkdir -p "$ZS/.ship" && bash "$S/check.sh" | tee "$ZS/.ship/env-check.md"
 ```bash
 mkdir -p ~/Documents/projects/ship-hello && cd ~/Documents/projects/ship-hello
 # 写一个最简单的 index.html：标题「Hello, Zero Ship」+ 今天日期
+echo .vercel > .gitignore        # 不带斜杠，否则 Vercel 认不出，会自己再追加一行，多出一处没提交的改动
 git init -q -b main && git add -A && git commit -q -m "Hello 页面"
 gh repo create ship-hello --private --source . --push
 npx vercel@latest login          # 放到后台运行：它会打印一个授权链接，发给学员点「授权」，学员点完它自动结束
@@ -67,7 +68,7 @@ npx vercel@latest deploy --prod --yes
 curl -s -o /dev/null -w '%{http_code}\n' <返回的网址>   # 要看到 200（不用 curl -sI：网络请求经过中转时，第一行可能是中转返回的 200）
 ```
 
-再用 agent-browser 打开这个网址截一张图给学员看。演练项目留着当练习，不要删（删除是红线动作）；`.vercel` 文件夹不入库：部署前先在 `.gitignore` 写一行 `.vercel`（不带斜杠，否则 Vercel 认不出，会自己再追加一行，让工作区多出一处没提交的改动）。
+再用 agent-browser 打开这个网址截一张图给学员看。演练项目留着当练习，不要删（删除是红线动作）。
 
 ## 通关
 
