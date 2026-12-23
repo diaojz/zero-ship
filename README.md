@@ -218,7 +218,8 @@ zero-ship/
 │   ├── research.md        ← 调研依据：为什么这样设计，参考了谁
 │   ├── roadmap.md         ← 本仓库的建设进度
 │   ├── maintaining.md     ← 维护与发版：反馈怎么处理、版本号怎么定
-│   ├── images/            ← README 配图与流程图
+│   ├── slides.html        ← 介绍放映稿：下载后用浏览器打开，← → 翻页
+│   ├── images/            ← README 和放映稿的配图、流程图
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全、国内上线
 ├── .agents/skills/        ← 所有 Skill（开放标准路径，多个 AI 读同一份；.claude/skills 链接到这里）
 │   ├── zero-ship/         ← 总入口：新建项目、说「继续」接着做、更新 Zero Ship、维护进度
@@ -228,7 +229,6 @@ zero-ship/
 │   ├── ship-style/        ← 设计辅助：品味访谈、风格种子、高完成度样张
 │   ├── ship-polish/       ← 设计辅助：100 分制视觉验收与打磨（80 及格 / 90 目标）
 │   ├── ship-motion/       ← 设计辅助：交互手感与动效（默认 L1/L2）
-│   ├── design-kit/        ← 开源设计资料：ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines（各带来源与许可）
 │   ├── ship-plan/         ← 第 3 关 拆得开：技术方案、模块清单、费用
 │   ├── ship-build/        ← 第 4 关 造出来：逐模块开发、自测、提交
 │   ├── ship-test/         ← 第 5 关 验得住：回归测试、安全清单
@@ -237,8 +237,10 @@ zero-ship/
 │   ├── ship-learn/        ← 第 8 关 沉淀：踩坑与经验写回规则和 Skill
 │   ├── ship-media/        ← 素材生成：出图、视频、配音，先做 1 个样再批量
 │   └── _licenses/         ← 第三方设计 Skill 的许可与出处
+├── .agents/design-kit/    ← 开源设计资料：ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines（各带来源与许可）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
 ├── playbook/              ← 参考库：程序员视角工作流、实战案例
+├── tests/                 ← 本仓库的自检，改动后跑 `bash tests/run.sh`
 └── my/                    ← 你自己的经验库，更新本仓库时不会被覆盖
 ```
 
