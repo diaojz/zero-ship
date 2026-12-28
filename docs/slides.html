@@ -569,10 +569,10 @@ window.DECK = {
      "id": "p01",
      "layout": "chapter",
      "kicker": "ZERO SHIP · 开场",
-     "title": "不会写代码，也能<em>从零上线<\/em>",
-     "sub": "你决定做什么、好不好用、什么时候发布；AI 负责写代码和测试。每一关都留下看得见、查得到的成果。",
+     "title": "用 AI 做产品，<em>先有一条主线<\/em>",
+     "sub": "网页也好，带后台的项目也好，走到哪了、下一步做什么、哪里由你拍板，都看得见。",
      "read": {
-      "lead": "Zero Ship 是一套写给 AI 的产品开发手册：带零基础的人，把一个想法走完全程——说清需求、做出设计、开发测试、发布上线，再到维护和复盘。",
+      "lead": "Zero Ship 是一套写给 AI 的产品开发手册：带你沿着一条主线，把一个想法走完全程——说清需求、做出设计、开发测试、发布上线，再到维护和复盘。",
       "bullets": [
        "它不是新的 AI，也不是一键生成网站的工具。",
        "你照常和自己的 AI 聊天，AI 照着手册一关一关带你做，遇到要你拍板的地方就停下来问。",
@@ -583,7 +583,7 @@ window.DECK = {
     {
      "id": "p02",
      "img": "images/hero.webp",
-     "alt": "从一张想法便签，经过一面面小旗，走到做好的网站",
+     "alt": "从一张想法便签，经过一面面小旗，走到做好的产品",
      "layout": "grid",
      "cols": 3,
      "kicker": "一 · 是什么",
@@ -597,7 +597,7 @@ window.DECK = {
       {
        "tag": "不是",
        "title": "新的 AI / 一键建站",
-       "desc": "不换工具：Claude、Codex、Gemini CLI 任选一个，照常对话。"
+       "desc": "不换工具：Claude、Codex、Gemini、OpenCode、Qwen Code 任选一个，照常对话。"
       },
       {
        "tag": "核心",
@@ -619,17 +619,17 @@ window.DECK = {
      "layout": "grid",
      "cols": 3,
      "kicker": "一 · 适合谁",
-     "title": "懂业务、不会写代码，<em>想亲手做出来<\/em>的人",
+     "title": "懂业务、有想法，<em>想自己掌控全程<\/em>的人",
      "cards": [
       {
        "tag": "适合谁",
        "title": "有想法的非程序员",
-       "desc": "想把自己的想法做成网站，不想等外包、不想先学编程。"
+       "desc": "想把想法做成网页或带后台的产品，也想清楚每一步在做什么。"
       },
       {
        "tag": "要准备",
        "title": "一台 Mac + 一个 AI",
-       "desc": "Claude / Codex / Gemini CLI 任选；能打开 github.com 和 vercel.com。暂不支持 Windows、Linux。"
+       "desc": "Claude、Codex、Gemini、OpenCode、Qwen Code 任选；能打开 github.com 和 vercel.com。暂不支持 Windows、Linux。"
       },
       {
        "tag": "第一个项目",
@@ -823,7 +823,7 @@ window.DECK = {
       {
        "key": "先确认再继续",
        "title": "需求、设计、方案、每个模块、正式发布",
-       "desc": "这五处都要你点头，AI 才往下走。"
+       "desc": "这五处都要你确认，AI 才往下走。"
       },
       {
        "key": "先样后批",
@@ -1113,7 +1113,7 @@ window.DECK = {
       }
      ],
      "read": {
-      "lead": "Skill 只放一份在 .agents/skills/，规则只写一份 AGENTS.md；Claude、Codex、Gemini CLI 的入口都指向它们，所以换哪个 AI 读的都是同一套。",
+      "lead": "Skill 只放一份在 .agents/skills/，规则只写一份 AGENTS.md；Claude、Codex、Gemini、OpenCode、Qwen Code 的入口都指向它们，所以换哪个 AI 读的都是同一套。",
       "bullets": [
        "能直接用上游现成 Skill（gstack、Figma、Anthropic 官方）的，就不自己重写。例如 ship-prd 基于 gstack 的 office-hours 改编，ship-plan 基于 plan-eng-review，ship-test 基于 qa。"
       ]
@@ -1130,7 +1130,7 @@ window.DECK = {
       {
        "tag": "主力",
        "title": "规划、写代码、操作电脑",
-       "desc": "Claude、Codex、Gemini CLI 任选一个最顺手的，全程在场。"
+       "desc": "Claude、Codex、Gemini、OpenCode、Qwen Code 任选一个最顺手的，全程在场。"
       },
       {
        "tag": "第二意见",
@@ -1209,7 +1209,7 @@ window.DECK = {
       },
       {
        "title": "用这个文件夹开新会话",
-       "desc": "说「开始第 0 关」。Worktree 开关保持关闭。"
+       "desc": "先说「先试一下」看看效果，再说「开始第 0 关」。Worktree 开关保持关闭。"
       },
       {
        "title": "跟着做环境体检",
@@ -1225,7 +1225,7 @@ window.DECK = {
       }
      ],
      "chat": [
-      { "s": 0, "you": "帮我把 https://github.com/diaojz/zero-ship 克隆到 ~/Documents/zero-ship。克隆好后告诉我怎么用这个文件夹开新会话。" },
+      { "s": 0, "you": "帮我把 https://github.com/diaojz/zero-ship 克隆到 ~/Documents/zero-ship" },
       { "s": 1, "cut": "用 zero-ship 文件夹开新会话" },
       { "s": 1, "you": "开始第 0 关" },
       { "s": 2, "ai": "体检通过，Hello 页面已部署。" },
@@ -1247,7 +1247,7 @@ window.DECK = {
      "id": "p18",
      "layout": "keys",
      "kicker": "五 · 常用说法",
-     "title": "记住这几句话<em>就够了<\/em>",
+     "title": "走到哪一步，<em>都知道该说什么<\/em>",
      "keys": [
       {
        "key": "继续",
@@ -1286,7 +1286,7 @@ window.DECK = {
       }
      ],
      "read": {
-      "lead": "不用记命令，只用记这几句人话。",
+      "lead": "每句话对应主线上的一个动作，AI 会先核对进度再动手。",
       "bullets": [
        "卡住了：把报错原文或截图发给 AI，说「帮我看看」。同一个问题试 2 次不行，它会停下来用人话告诉你卡在哪。",
        "还解决不了，去 GitHub 问题反馈页选「卡住求助」。发出前去掉密钥、邮箱和私有链接。"
@@ -1544,7 +1544,7 @@ window.DECK = {
      "read": {
       "lead": "当前版本 v1.0：第 0–8 关的流程和 Skill 已齐备，首个项目已用 Claude Code 跑完全程。",
       "bullets": [
-       "还没验证的：Codex、Gemini CLI 能用，但没有完整跑过全程。",
+       "还没验证的：第二章、第三章（带后台的项目）流程已写好，还没有真实项目完整跑过。",
        "持续迭代：学员能感受到的改动写进 CHANGELOG；对 AI 说「更新 Zero Ship」就能升级。"
       ]
      }
@@ -1556,7 +1556,7 @@ window.DECK = {
      "layout": "quote",
      "kicker": "ZERO SHIP",
      "title": "你决定<em>做什么<\/em>，AI 负责<em>做出来<\/em>。",
-     "sub": "说一句「继续」，从第 0 关开始。",
+     "sub": "说一句「先试一下」，从这里开始。",
      "read": {
       "lead": "回顾整件事：一套手册（0–8 关 + 14 个 Skill），一张接口（确认卡），一份记忆（进度文件），一个飞轮（my/ 经验库）。",
       "bullets": [
