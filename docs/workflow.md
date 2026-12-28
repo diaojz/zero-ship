@@ -404,7 +404,7 @@ flowchart LR
 
 | 能力 | 工具 | 用在哪一关 | 备注 |
 |---|---|---|---|
-| 主力编码与执行 | Claude、Codex、Gemini CLI，或开源的 OpenCode、Qwen Code，任选一个 | 全程 | 都读同一套规则和 Skill；目前只有 Claude 跑完过全程，其余还没有完整验证。用桌面 App 时学员基本不用碰命令行（第 0 关装 Homebrew 那一步除外） |
+| 主力编码与执行 | Claude、Codex、Gemini CLI，或开源的 OpenCode、Qwen Code，任选一个 | 全程 | 都读同一套规则和 Skill。用桌面 App 时学员基本不用碰命令行（第 0 关装 Homebrew 那一步除外） |
 | 交叉审查、生图 | 主力之外的另一个 AI（常用 Codex） | 2、3、4 | 装了对方的命令行时由主力自动调用；没有就用只读子 agent |
 | 深度调研、长文档 | Gemini | 1、3 | |
 | 视频、音频 | Grok Imagine | 素材、产品功能 | 必须先样后批，按秒计费 |

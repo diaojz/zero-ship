@@ -43,8 +43,6 @@ Zero Ship 自己不是 AI，它需要一个**能在你电脑上动手**的 AI：
 | **Codex**（在 ChatGPT 桌面 App 里） | 按[官方说明](https://learn.chatgpt.com/docs/app)下载 ChatGPT 桌面 App、登录，点侧边栏的 **Codex** | 各档套餐（包括免费版）都带，额度随套餐不同 |
 | **Claude Code、Codex、Gemini CLI**（命令行） | 适合本来就在用「终端」的人，安装方法见各家官网 | 以各家说明为准 |
 
-> 目前只有 Claude 完整跑过 0 到 8 关；其他几个能装上同一套规则和 Skill，但还没有跑完过全程，遇到问题请[反馈](https://github.com/diaojz/zero-ship/issues/new/choose)。
->
 > 费用为 2026-12 核对，以官网为准。Claude 和 ChatGPT 付费前先查你所在的地区能不能用：[Claude 支持的地区](https://www.anthropic.com/legal/supported-regions)、[ChatGPT 支持的地区](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories)。用免费模型时，不要把密码、客户资料这类内容发给它。
 
 ### 怎么用一个文件夹开新会话
