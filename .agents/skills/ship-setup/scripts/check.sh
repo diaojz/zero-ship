@@ -54,7 +54,7 @@ if has agent-browser; then row ok "agent-browser" "$(ver agent-browser --version
 
 . "$(dirname "$0")/ais.sh"
 ais=$(installed_ais)
-if [ -n "$ais" ]; then row ok "主力 AI" "检测到：$ais" 1; else row no "主力 AI" "Claude Code、Codex、Gemini CLI 至少装一个" 1; fi
+if [ -n "$ais" ]; then row ok "主力 AI" "检测到：$ais" 1; else row no "主力 AI" "至少装一个：$AIS_HINT" 1; fi
 skills_root="$(dirname "$0")/../.."   # 本仓库的 .agents/skills：里面每个带 SKILL.md 的文件夹都要链接到，不只查其中两个
 for ai in $ais; do
   sd=$(ai_skill_dir "$ai"); rf=$(ai_rules_file "$ai"); lost=""; total=0

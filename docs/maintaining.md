@@ -4,6 +4,20 @@
 
 Zero Ship 跟着学员的使用持续迭代：学员卡住或提建议 → 维护者分类 → 改流程 → 记进 `CHANGELOG.md` → 攒够一批发一个版本 → 学员说「更新 Zero Ship」拿到新版。
 
+## 维护规则
+
+改这个仓库之前先读（人和 AI 都一样）：
+
+- 改流程先改 `docs/workflow.md`，再同步对应的 Skill 和 README；里程碑进度记在 `docs/roadmap.md`。
+- `AGENTS.md` 是用户的 AI 打开仓库时最先读到的文件，只放「怎么接待和带人」；维护类的规则写在这里，不写回去。README 只放让人想用、马上能用的内容，细节放 `docs/guide.md`。
+- Skill 放在 `.agents/skills/<名称>/SKILL.md`（开放标准路径），`.claude/skills` 用符号链接指向它，Codex、Gemini CLI、OpenCode、Qwen Code 直接读 `.agents/skills`；能直接调用上游现成 Skill（gstack、Figma、Anthropic 官方）的，就不要自己重写。
+- 提交前跑自检 `bash tests/run.sh`，全过才提交，跑法见第三节。
+- `my/` 是学员的私有经验库，更新本仓库时不得覆盖或删除其中的内容。
+- 本仓库是公开的：提交前扫描暂存区，不得出现真实姓名、邮箱、手机号、本机绝对路径（`/Users/…`）、服务器 IP、内网地址、私有工具名称；需要时用 `<占位>` 代替。不要引用或链接维护者的其他课程和站点。
+- 提交作者「刁爷」，邮箱用 GitHub 隐私邮箱（`…@users.noreply.github.com`，写在本机仓库的 `git config` 里，换电脑要重设，文件里不写邮箱）；README 作者署名「Diaoye」。commit 和 PR 不加 AI 署名。
+- 本仓库自己按 `docs/standards/git.md` 管理，给学员当示范：每个里程碑开 `feat/<名>` 分支，分步提交，提交说明中文、动词开头、30 字以内；开 PR，维护者确认后在本地 squash 合并、推送、删除分支，不用网页合并。
+- 学员能感受到的改动，同一个分支里写进 `CHANGELOG.md`「未发布」。`main` 和已推送的标签不改写。
+
 ## 一、反馈从哪来
 
 | 来源 | 怎么进来 | 标签 |
@@ -53,7 +67,7 @@ Zero Ship 跟着学员的使用持续迭代：学员卡住或提建议 → 维�
 ```bash
 git switch main && git pull
 # 1. 把 CHANGELOG.md 的「## 未发布」改成「## vX.Y.Z · <日期>」，上面留一个空的「## 未发布」
-# 2. README 首屏「当前状态（vX.Y）」按需要更新
+# 2. README 里的亮点、动图和支持的 AI 按需要更新
 git commit -am "发布 vX.Y.Z" && git push
 git tag -a vX.Y.Z -m "vX.Y.Z：<一句话>" && git push origin vX.Y.Z
 ```
@@ -64,7 +78,7 @@ git tag -a vX.Y.Z -m "vX.Y.Z：<一句话>" && git push origin vX.Y.Z
 
 - [ ] 改动过的关卡至少用一个 AI 实际跑过一次。
 - [ ] `CHANGELOG.md` 这一版写的都是学员能懂的话；要学员手动处理的写进「需要你做」。
-- [ ] 暂存区没有个人信息、本机路径、内网地址（AGENTS.md「维护本仓库」）。
+- [ ] 暂存区没有个人信息、本机路径、内网地址（见上面的「维护规则」）。
 
 ## 五、规矩
 

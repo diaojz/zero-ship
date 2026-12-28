@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="stage.css">
+<style>
+#chat{left:24px;top:24px;width:430px;height:552px}
+#log{position:absolute;left:0;right:0;bottom:0;padding:16px;display:flex;flex-direction:column;gap:11px}
+#view{position:absolute;top:38px;left:0;right:0;bottom:0;overflow:hidden}
+.m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.5;white-space:pre-line}
+.me{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:#f1f4f9;border-bottom-left-radius:4px}
+#web{left:474px;top:24px;width:502px;height:552px}
+#web img{position:absolute;left:0;top:38px;width:502px;display:block}
+#empty{position:absolute;inset:38px 0 0;display:grid;place-items:center;color:#8a91a0;font-size:17px}
+</style>
+<div class="win" id="chat"><div class="bar"><i></i><i></i><i></i><b>你的 AI + Zero Ship</b></div><div id="view"><div id="log"></div></div></div>
+<div class="win" id="web"><div class="bar"><i></i><i></i><i></i><b id="url">浏览器</b></div><div id="empty">网页会出现在这里</div><img id="a" src="v1.webp"><img id="b" src="v2.webp"></div>
+<script>
+// 对话取自一次真实试做（2026-12-28，OpenCode + 免费模型），有删减，等待时间已剪掉
+const S=[[0,'me','先试一下'],[1.3,'ai','想做个什么网页？\nA. 个人主页\nB. 店铺或活动介绍\nC. 你自己的想法'],[3.1,'me','我开了一家社区面包店，做个介绍页'],[4.7,'ai','给谁看，看完希望他做什么？'],[6,'me','住在附近的上班族，看完能早上顺路来买'],[7.6,'ai','想要什么感觉？\nA. 安静干净　B. 温暖亲切\nC. 活泼有趣　D. 你来定'],[9.2,'me','温暖亲切'],[10.6,'ai','网页已经在你的浏览器里打开。\n哪里最想改？说一句就行。'],[13,'me','标题再大一点，底色换成刚烤好的面包那种暖黄色'],[15,'ai','改好了，再看一眼，还想改哪里？']];
+const DUR=18.5,$=i=>document.getElementById(i),ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+function seek(t){
+  $('log').innerHTML='';
+  S.filter(s=>s[0]<=t).forEach(s=>{const d=document.createElement('div');d.className='m '+s[1];
+    d.textContent=s[1]=='me'?s[2].slice(0,Math.max(1,Math.ceil((t-s[0])*24))):s[2];$('log').append(d)});
+  const p=ease((t-10.6)/.5),q=ease((t-15)/.5);
+  $('a').style.cssText=`clip-path:inset(0 0 ${100-p*100}% 0)`;$('b').style.cssText=`clip-path:inset(0 0 ${100-q*100}% 0)`;
+  $('url').textContent=t>=10.6?'社区面包店 · 只在你的电脑上':'浏览器';
+}
+seek(0)
+</script>
