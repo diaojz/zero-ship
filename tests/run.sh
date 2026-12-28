@@ -143,6 +143,17 @@ out=$("$SH" "$BOX/zs2/$S/check.sh" 2>"$BOX/err")
 if has "$out" "**结论："; then ok; else no "体检没有给出结论"; fi
 if has "$out" secretname; then no "体检结果里出现了用户名"; else ok; fi
 if [ -s "$BOX/err" ]; then no "体检有报错输出：$(head -1 "$BOX/err")"; else ok; fi
+if has "$out" "❌ | 关卡 Skill"; then no "Skill 都链接好了，体检却报缺"; else ok; fi
+rm "$HOME/.claude/skills/ship-style"                                   # 少链接一个：以前只查其中两个，发现不了
+out=$("$SH" "$BOX/zs2/$S/check.sh" 2>/dev/null)
+if has "$out" "❌ | 关卡 Skill（Claude） | 还差 ship-style"; then ok; else no "少链接一个 Skill，体检没有发现"; fi
+check "重跑链接后补齐" "$SH" "$BOX/zs2/$S/link-skills.sh"
+out=$("$SH" "$BOX/zs2/$S/check.sh" 2>/dev/null)
+if has "$out" "❌ | 关卡 Skill"; then no "重跑链接后体检仍报缺"; else ok; fi
+# 只装了 Antigravity CLI（命令 agy）也要认得出：它和 Gemini CLI 读同样的位置
+mkdir -p "$BOX/home2" "$BOX/agy"; printf '#!/bin/sh\necho 1.0\n' > "$BOX/agy/agy"; chmod +x "$BOX/agy/agy"
+out=$(HOME="$BOX/home2" PATH="$BOX/agy:/usr/bin:/bin" "$SH" -c '. "$1"; installed_ais' _ "$BOX/zs2/$S/ais.sh")
+if has "$out" Gemini; then ok; else no "只装了 agy 时没有认出来"; fi
 export HOME=$REAL_HOME PATH=$OLDPATH
 
 # ---------------------------------------------------------------- Lighthouse 脚本（假的 npm / npx / serve）
