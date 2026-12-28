@@ -4,6 +4,7 @@ Zero Ship 的流程是从真实的工作方式里提炼出来的。这里放「�
 
 | 位置 | 内容 | 状态 |
 |---|---|---|
+| [walkthrough.md](walkthrough.md) | 全程示例：一个虚构的瑜伽馆主从一句话做到上线，开工前先看它 | 可用（编写的示例，不是真实记录） |
 | [programmer-workflow.md](programmer-workflow.md) | 维护者的程序员视角工作流：每天怎么和 AI 协作，以及 Zero Ship 的哪条规定来自哪里 | 可用 |
 | [cases/](cases/) | 用 Zero Ship 做成的项目案例 | 1 个（zero-ship-site） |
 

@@ -1,6 +1,6 @@
 # Zero Ship · 从零上线
 
-[在线介绍页](https://ship.diaoye.org) · [快速开始](#快速开始) · [常见问题](#常见问题) · [名词小抄](#名词小抄) · [完整流程](docs/workflow.md) · [实战案例](playbook/cases/zero-ship-site.md) · [建设路线](docs/roadmap.md) · [更新记录](CHANGELOG.md)
+[在线介绍页](https://ship.diaoye.org) · [快速开始](#快速开始) · [常见问题](#常见问题) · [名词小抄](#名词小抄) · [完整流程](docs/workflow.md) · [全程示例](playbook/walkthrough.md) · [实战案例](playbook/cases/zero-ship-site.md) · [学习资源](docs/resources.md) · [建设路线](docs/roadmap.md) · [更新记录](CHANGELOG.md)
 
 ![一个想法沿着关卡走到上线](docs/images/hero.webp)
 
@@ -8,13 +8,13 @@
 
 | 适合谁 | 你需要准备 | 第一个练手项目 |
 |---|---|---|
-| 懂业务、不会写代码，想亲手把想法做成网站的人 | 一台 Mac + 一个能操作电脑的 AI（推荐 Claude 桌面 App，要付费订阅） | 个人主页或活动页，个人用途可以 0 元发布上线 |
+| 懂业务、不会写代码，想亲手把想法做成网站的人 | 一台 Mac + 一个能操作电脑的 AI（推荐 Claude 桌面 App，要付费订阅） | 个人主页或活动页。个人、非商业用途发布免费；店铺等商业用途另有费用，见[要花多少钱](#钱和时间) |
 
 **做出来是什么样**：[在线介绍页](https://ship.diaoye.org)就是用这套流程从零做出来并上线的，经过和踩过的坑记在[实战案例](playbook/cases/zero-ship-site.md)里。
 
 **当前状态（`v1.0`）**：第 0–8 关的流程和 Skill（给 AI 的分关操作手册）已齐备。完整跑通并上线的目前只有一次：作者本人用 Claude Code 做第一章的介绍页，就是上面那个；其余几条路还没有跑完全程，见[先说清楚的局限](#先说清楚的局限)。你走通了或者卡住了，都欢迎[告诉我们](#卡住了怎么办)。
 
-**从哪看起**：零基础，先看[开始之前先知道](#开始之前先知道)，再照[快速开始](#快速开始)做；有顾虑，看[常见问题](#常见问题)；会写代码、想看设计思路，看[完整流程](docs/workflow.md)和[调研依据](docs/research.md)。
+**从哪看起**：零基础，先花几分钟看[全程示例](playbook/walkthrough.md)，知道会发生什么，再看[开始之前先知道](#开始之前先知道)，照[快速开始](#快速开始)做；有顾虑，看[常见问题](#常见问题)；会写代码、想看设计思路，看[完整流程](docs/workflow.md)和[调研依据](docs/research.md)。
 
 ---
 
@@ -28,7 +28,7 @@ Zero Ship 是一套写给 AI 的**产品开发手册**。你把它交给自己�
 - **AI**：写代码、自己测试。每做完一块给你一个预览网址，**请你点开验收**，满意了再做下一块。
 - **你**：点头发布，拿到一个谁都能打开的网址。之后 AI 还会配好监控和备份，把这次的经验存下来，下个项目接着用。
 
-遇到要你拍板的地方，AI 会停下来发一张**确认卡**：用人话说清「做了什么、要你决定什么」，并给出推荐选项。你回复 A、B，或者直接说想法，它才继续；其余的技术活都由它完成。
+遇到要你拍板的地方，AI 会停下来发一张**确认卡**：用人话说清「做了什么、要你决定什么」，并给出推荐选项。你回复选项前的字母（A、B、C……），或者直接说想法，它才继续；其余的技术活都由它完成。
 
 ![确认卡示例：第 2 关设计确认，AI 给出推荐选项 A 和选项 B，你回复 A，它存档后继续](docs/images/confirm-card.svg)
 
@@ -38,13 +38,27 @@ Zero Ship 是一套写给 AI 的**产品开发手册**。你把它交给自己�
 
 ---
 
+### 它能帮到你多少
+
+| 你想要的 | 能帮到吗 |
+|---|---|
+| 不写代码，做出一个能访问的展示页 | 能，这是它最拿手的，也是唯一完整跑通过的一条路 |
+| 学会怎么提需求、挑设计、验收，知道一个产品是怎么做出来的 | 能，每一关都要你亲手做决定，留下的文件也都能回看 |
+| 做收集报名、留言的网站 | 流程写好了，还没有完整实跑过，可能会遇到我们没踩过的坑 |
+| 学会自己写代码 | 不是它的目标，更适合看教程，见[学习资源](docs/resources.md) |
+| 保证有人用、能赚钱 | 不能。上线后它会帮你找人试用、整理反馈，但有没有人需要，要靠真实用户回答 |
+
+要说明的是：目前还没有零基础学员完整走通的记录，上面是按流程设计和作者自己的实跑判断的。
+
+---
+
 ## 开始之前先知道
 
 ### 我想做的东西能做吗
 
 | 你想做的 | 走哪一章 | 现在的情况 |
 |---|---|---|
-| 个人主页、作品集、活动页、店铺或业务介绍页（只展示，不收集访客信息） | 第一章 新手村 | 推荐从这里开始；目前唯一完整跑通过的一条路 |
+| 个人主页、作品集、活动页、店铺或业务介绍页（只展示，不收集访客信息） | 第一章 新手村 | 推荐从这里开始；目前唯一完整跑通过的一条路。给店铺或公司用，先看两件事：Vercel 免费方案不能商用，付费方案每月 20 美元起；客人主要在国内的话，网页不保证打得开（[详细说明](#能做什么)） |
 | 报名表、留言板、问卷（访客填写提交，只有你在后台查看和导出） | 第二章 进阶 | 流程已写好，还没有完整实跑过 |
 | 要登录、会员、收款的产品，或者手机 App | 第三章 毕业 | 难度高出不少，建议先做过前两章 |
 | 微信小程序 | 暂无 | 要国内主体和备案，目前没有专门的流程 |
@@ -86,7 +100,7 @@ Zero Ship 自己不是 AI，它需要一个**能在你电脑上动手**的 AI：
 | **Codex**（在 ChatGPT 桌面 App 里） | 按[官方说明](https://learn.chatgpt.com/docs/app)下载 ChatGPT 桌面 App 并登录，然后点侧边栏的 **Codex** | 各档套餐（包括免费版）都带 Codex，额度随套餐不同 | 能用，还没有跑完全程 |
 | **命令行工具**（Claude Code、Codex、Gemini CLI） | 适合本来就在用「终端」的人，安装方法见各家官网 | 以各家说明为准 | 只有 Claude Code 跑完过全程 |
 
-> 费用为 2026-12 核对，以官网为准。各家 AI 支持的地区和付款方式不同，先确认你能正常注册、付费和使用其中一个。Gemini CLI 面向个人的免费额度和订阅已经转到 Antigravity CLI（命令 `agy`）；体检能认出它，但这条路没有实跑过。
+> 费用为 2026-12 核对，以官网为准。**付费前先查你所在的地区能不能用**：[Claude 支持的地区](https://www.anthropic.com/legal/supported-regions)、[ChatGPT 支持的地区](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories)。2026-12-28 查看时，两份名单里都没有中国大陆和香港。你所在的地区不在名单里，就先别付费；Zero Ship 目前也没有在其他 AI 上完整跑通过，可以先看[学习资源](docs/resources.md)里的教程。Gemini CLI 面向个人的免费额度和订阅已经转到 Antigravity CLI（命令 `agy`）；体检能认出它，但这条路没有实跑过。
 
 ### 怎么用一个文件夹开新会话
 
@@ -100,7 +114,7 @@ Zero Ship 自己不是 AI，它需要一个**能在你电脑上动手**的 AI：
 
 ### 五步跑起来
 
-要发给 AI 的话，也可以到[速查页](https://ship.diaoye.org/cards)点一下复制。
+下面要发给 AI 的句子，都可以到[速查页](https://ship.diaoye.org/cards)点一下复制。
 
 1. **把 Zero Ship 下载到你的电脑。** 用「文稿」文件夹开一个新会话（访达侧边栏里的「文稿」，英文系统叫 Documents，路径写作 `~/Documents`），把下面这句话发给 AI：
    ```
@@ -114,8 +128,14 @@ Zero Ship 自己不是 AI，它需要一个**能在你电脑上动手**的 AI：
    ✅ 做对了会看到：AI 说克隆完成，「文稿」里多了一个 `zero-ship` 文件夹。
 2. **用 `zero-ship` 文件夹开一个新会话，说「开始第 0 关」。** 上一步那个会话不用管了。
 
+   **想先看到点成果？** 可以先说「先试一下」：AI 问你三个问题，做一个网页在你电脑上打开，再按你说的改一处。不用再装软件，也不用注册 GitHub 和 Vercel，只会用掉一点 AI 额度。这个网页别人打不开，做完再说「开始第 0 关」就行。
+
+   <img src="docs/images/try-first.png" width="220" alt="试做出来的瑜伽馆介绍页手机截图：浅绿底色，标题是「没练过瑜伽，也可以来。」">
+
+   上图是我们测试时，AI 照这套步骤问完三个问题、又按「标题柔和一点，换成浅绿色」改过一次的样子（店是虚构的）。你说的不同，做出来也不同。
+
    ✅ 做对了会看到：AI 说要先给这台电脑做体检，开始检查 Git、Node.js、GitHub 账号这些东西。
-3. **跟着 AI 过第 0 关。** 体检完，AI 会发一张确认卡，把要装什么、要改哪些设置、要对外发布什么都列出来（[完整清单](#第-0-关会在你的电脑上做什么)）。你回 A 它才开始装，有疑问就选 C 先问。需要你亲手做的只有两类事，AI 都会提前提醒：
+3. **跟着 AI 过第 0 关。** 体检完，AI 会发一张确认卡，把要装什么、要改哪些设置、要对外发布什么都列出来（[完整清单](#第-0-关会在你的电脑上做什么)）。你回 A 它才开始装，有疑问就选 C 先问。需要你亲手做的主要是下面两类事（另外可能有安装、授权的弹窗要点），AI 都会提前提醒：
    - 在「终端」里装 Homebrew（装软件的工具）：按 ⌘ + 空格 搜「终端」打开，粘贴 AI 给的那一行命令回车，按提示输入开机密码。输入时屏幕上什么都不显示，这是正常的，输完回车就行。
    - 注册或登录 GitHub、Vercel：在弹出的网页里操作，按 AI 说的粘贴验证码、点授权。
 
@@ -154,12 +174,15 @@ Zero Ship 自己不是 AI，它需要一个**能在你电脑上动手**的 AI：
 
 | 你说 | AI 做 |
 |---|---|
+| 「先试一下」 | 装环境之前，先做一个只在你电脑上打开的网页 |
 | 「继续」 | 读进度，核对实际状态，接着做 |
 | 「现在到哪了」 | 汇报进度和下一步 |
 | 「这里不对 / 不好看」 | 问清哪里不对，回到对应的关卡修改 |
+| 「改几个字」「换张图」 | 小改动不用重走流程：改好给你预览，你点头就更新 |
 | 「加个功能」 | 先补需求和计划，再动手，不直接写代码 |
 | 「回到昨天那版」 | 说明回退会影响什么，你确认后回退 |
 | 「网站打不开了」 | 按运维手册排查 |
+| 「上线了然后呢」「没人用怎么办」 | 帮你想先找谁试用、怎么问，再根据反馈建议下一轮做什么 |
 | 「更新 Zero Ship」 | 告诉你这次更新了什么，再拉取最新版本，不动你的 `my/` |
 
 ### 卡住了怎么办
@@ -231,7 +254,7 @@ Zero Ship 自己不是 AI，它需要一个**能在你电脑上动手**的 AI：
 - Zero Ship 只是你电脑上的一个文件夹：没有自己的服务器，不收集任何数据。
 - 你和 AI 的对话、AI 读到的文件，会经过你所用 AI 的服务商，按它的隐私政策处理。
 - 代码存在你自己 GitHub 账号下的**私有**仓库里，默认只有你能看。
-- 发布上线的网站是公开的，拿到网址的人都能打开；还没上线的预览版要登录才能看。
+- 发布上线的网站是公开的，拿到网址的人都能打开；还没上线的预览版要用你自己的 Vercel 账号登录才能看，在手机上验收时，第一次打开也要登录一次。
 - 可选的 gstack 新装时默认开启匿名使用统计，装之前 AI 会告诉你怎么关。
 
 **做坏了能回去吗？**
@@ -377,7 +400,7 @@ zero-ship/
 │   ├── images/            ← README 和放映稿的配图、流程图
 │   └── standards/         ← 规范：技术选型、目录结构、Git、安全、国内上线
 ├── .agents/skills/        ← 所有 Skill（开放标准路径，多个 AI 读同一份；.claude/skills 链接到这里）
-│   ├── zero-ship/         ← 总入口：新建项目、说「继续」接着做、更新 Zero Ship、维护进度
+│   ├── zero-ship/         ← 总入口：先试一下、新建项目、说「继续」接着做、上线后听反馈、更新 Zero Ship
 │   ├── ship-setup/        ← 第 0 关 装备：环境体检、装工具、Hello 部署演练
 │   ├── ship-prd/          ← 第 1 关 想清楚：一问一答写成需求文档
 │   ├── ship-design/       ← 第 2 关 看得见：设计规范 + 高保真原型
@@ -394,7 +417,7 @@ zero-ship/
 │   └── _licenses/         ← 第三方设计 Skill 的许可与出处
 ├── .agents/design-kit/    ← 开源设计资料：ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、web-design-guidelines（各带来源与许可）
 ├── templates/             ← 新项目骨架（project/）和全局规则片段（global/）
-├── playbook/              ← 参考库：程序员视角工作流、实战案例
+├── playbook/              ← 参考库：全程示例、实战案例、程序员视角工作流
 ├── tests/                 ← 本仓库的自检，改动后跑 `bash tests/run.sh`
 └── my/                    ← 你自己的经验库，更新本仓库时不会被覆盖
 ```
@@ -417,6 +440,6 @@ zero-ship/
 
 ## 致谢与许可
 
-设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分吸收了 Anthropic 官方 `frontend-design`（Apache-2.0）与 ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、Vercel web-design-guidelines 等高星开源项目，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+设计参考了 Anthropic 的 Claude Code 最佳实践，以及 [gstack](https://github.com/garrytan/gstack)、[Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)、[Superpowers](https://github.com/obra/superpowers)、[GitHub Spec Kit](https://github.com/github/spec-kit) 等开源项目。「先试一下」、示例演示和「先说坏消息」等想法，受到 [Easy-Vibe](https://github.com/datawhalechina/easy-vibe)、[product-engineering](https://github.com/phuryn/product-engineering)、[founder-coding-skills](https://github.com/lightarktech/founder-coding-skills) 启发，只借鉴思路，没有复制内容。详细依据和取舍见 [docs/research.md](docs/research.md)。视觉设计部分吸收了 Anthropic 官方 `frontend-design`（Apache-2.0）与 ui-ux-pro-max、taste-skill、hallmark、unslop、huashu-design、Vercel web-design-guidelines 等高星开源项目，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 作者：Diaoye · [MIT License](LICENSE)
