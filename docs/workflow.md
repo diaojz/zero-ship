@@ -181,6 +181,8 @@ my-product/
 
 **国内上线分支**（学员在第 3 关选择）：需要 ICP 备案，通常要几周。改用国内云服务器 + Docker + 云数据库 Postgres；Supabase 可以自建，代码基本不用改。**默认推荐海外**：免备案，当天就能上线。国内方案详见 `docs/standards/china-deploy.md`。
 
+**海外部署在中国大陆的访问**要如实告诉学员（依据 [Vercel 官方说明](https://vercel.com/kb/guide/accessing-vercel-hosted-sites-from-mainland-china)，2026-12 核对）：Vercel 在中国大陆没有节点，不保证大陆的可用性和速度；`<项目名>.vercel.app` 这类默认网址在大陆可能打不开，绑自己的域名被拦的可能性小一些，但仍可能受影响。访客主要在大陆时，第 3 关选部署地区、第 6 关选网址，都要把这一点摆出来，由学员决定。
+
 ### 2.3 Git 规范
 
 **分支**：只有两种。
@@ -193,13 +195,13 @@ my-product/
 - 每个功能都能单独回退。
 
 **不用 worktree**：worktree 是给同时开好几个 AI、并行改同一个仓库准备的。新手同一时间只做一个功能，用不上它，反而容易搞不清「我现在在哪个文件夹」。具体做法：
-- Claude 桌面 App 新建会话时，Worktree 开关**保持关闭**（默认就是关）。
-- Codex 里选 **Local** 模式，不选 Worktree 模式。
+- Claude 桌面 App：在 Code 页新建会话，运行环境选 **Local**（本机），Worktree 开关**保持关闭**（默认就是关）。
+- Codex 现在在 ChatGPT 桌面 App 里：运行位置选**「本地」**（界面也可能写「此计算机」，英文是 Local / This computer），不选「工作树」（Worktree）和「云端」（Cloud）。
 - 命令行（Claude Code、Codex、Gemini CLI）直接在项目文件夹里启动，本来就不用 worktree。
-- 不装会强制使用 worktree 的 Skill（例如 Superpowers 的 `using-git-worktrees`）。
+- 别的 Skill 提出要建 worktree 时一律回答不用（例如 Superpowers 的 `using-git-worktrees`，现在会先征求同意，并且遵守规则文件里写明的偏好）。第 0 关写进全局规则的「不用 git worktree」就是为了这个。
 - 需要并行时，让主力 AI 开只读的子 agent 去查资料、做审查，只读不写；写代码始终只在一处进行。
 
-**可视化**：第 0 关安装 **Fork**（Git 图形界面，可无限期免费试用，偶尔弹出购买提示，关掉即可）。学员不用敲命令，在 Fork 里就能看到每次提交改了什么，点一下就能回到任意版本。
+**可视化**：第 0 关安装 **Fork**（Git 图形界面）。它可以免费下载和试用；按[官方许可](https://git-fork.com/license)，长期使用需要购买许可证（一次性 59.99 美元，2026-12 核对，以官网为准）。买不买由学员自己决定，AI 如实说明，不替学员说「不用买」，也不代买。学员不用敲命令，在 Fork 里就能看到每次提交改了什么，点一下就能回到任意版本。
 
 **提交前必查**：暂存区里不能有密钥、`.env` 文件、个人信息、本机绝对路径。
 
@@ -224,13 +226,15 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 
 - **目标**：环境、账号、工具一次配齐，之后不再因为环境问题卡住。
 - **AI 做**：
-  - 体检：检查 macOS、Git、Node.js、GitHub CLI 有没有装、能不能用，缺什么装什么。
+  - 体检：检查 macOS、命令行开发者工具、Homebrew、Git、Node.js、GitHub CLI、agent-browser、Fork 有没有装、能不能用，缺什么装什么。
   - 安装 Skill：本仓库的关卡 Skill（链接到每个已装 AI 读 Skill 的位置）、gstack 官方版核心包（可选）；Figma 官方插件到第 2 关需要时再装。
   - 写全局规则，统一 Codex、Gemini 读取规则和 Skill 的路径。
-- **学员做**：注册或登录 GitHub、Vercel（Supabase 到第二章用数据库时再注册，Cloudflare 到第 6 关再注册）；输入开机密码装 Homebrew；在弹出的授权窗口里点「允许」。
+  - **开装前把「装什么、改哪里、发布什么」说全**，写进开装确认卡。除了装软件，第 0 关还会动这几处：`~/.zprofile` 加一行（让终端找得到 Homebrew）；设置 Git 的全局姓名和邮箱；在每个已装 AI 读 Skill 的目录里加链接；在每个已装 AI 的全局规则文件里加一段带标记的 Zero Ship 规则（此后这个 AI 的每次会话都会读到，删掉标记之间那一段就能撤掉）。选装 gstack 时，它还会往 `~/.claude/settings.json` 加两个钩子，并默认开启匿名使用统计。
+  - Hello 演练：在学员的 GitHub 账号下建一个私有仓库 `ship-hello`，并把一个只有标题和日期的 Hello 页面发布到 Vercel 给的公开网址（拿到网址的人都能打开）。发布属于「对外」动作，所以也写进开装确认卡。
+- **学员做**：注册或登录 GitHub、Vercel（Supabase 到第二章用数据库时再注册，Cloudflare 到第 6 关想买域名时再注册）；输入开机密码装 Homebrew；在弹出的授权窗口里点「允许」。
 - **产出**：Zero Ship 仓库里的 `.ship/env-check.md`（本机体检记录，必需项全部打勾，不入库）。
 - **通关标准**：AI 能自己完成「建一个空项目 → 推到 GitHub → Vercel 部署出一个 Hello 页面」。
-- **工具**：`ship-setup`、Homebrew、gh、Vercel CLI。
+- **工具**：`ship-setup`、Homebrew、gh、Vercel CLI、agent-browser、Fork。
 
 ### 第 1 关 · 想清楚（需求）
 
@@ -316,18 +320,18 @@ flowchart LR
 - **学员做**：看测试报告摘要；可以拉一两个朋友试用。
 - **产出**：`docs/test-report.md`（截图、问题清单、修复情况）。
 - **通关标准**：P0 问题全部修复；适用的安全项全部通过，其余写明不适用的原因；视觉验收平均 ≥ 80、核心页面 ≥ 90。
-- **工具**：`ship-test`（基于 gstack `/qa` 改编）、`ship-polish`、agent-browser、Supabase Security Advisor。
+- **工具**：`ship-test`（最初基于 gstack `/qa` 改编；上游在 v1.114.1.0 之后移除了这个 Skill，`ship-test` 不依赖它，不受影响）、`ship-polish`、agent-browser、Supabase Security Advisor。
 
 ### 第 6 关 · 上线
 
-- **目标**：用正式域名把产品发布出去。
+- **目标**：把产品正式发布出去：用自己的域名，或者先用 Vercel 免费给的 `<项目名>.vercel.app` 网址。
 - **AI 做**：
   1. 准备上线清单：生产环境变量、数据库迁移、域名、HTTPS、错误页面、站点图标、分享卡片。收集个人信息时，检查表单旁的用途说明和简短隐私说明页。
-  2. ✋⑤ 学员确认发布（如果要买域名，买之前先确认价格）。
+  2. ✋⑤ 学员确认发布（如果要买域名，买之前先确认价格；访客主要在中国大陆时，先把 2.2 里「海外部署在中国大陆的访问」那段如实讲一遍）。
   3. 发布，然后回查：线上地址可以访问，关键流程在线上跑一遍，截图留证。
-- **学员做**：确认发布；第一次上线时，在 Cloudflare 里买域名。
+- **学员做**：确认发布；想用自己的域名时，在 Cloudflare 里买（可选，自己付款）。
 - **产出**：线上地址；`docs/launch.md`；版本标签 `v1.0.0`；README 写好部署和回退方式。
-- **通关标准**：用正式域名能打开，关键流程在线上走通；回退方法写进 README。
+- **通关标准**：用正式网址（自己的域名，或 `<项目名>.vercel.app`）能打开，关键流程在线上走通；回退方法写进 README。
 - **工具**：`ship-launch`、Vercel、Cloudflare。
 
 ### 第 7 关 · 守得住（运维）
@@ -372,7 +376,7 @@ flowchart LR
 
 | 能力 | 工具 | 用在哪一关 | 备注 |
 |---|---|---|---|
-| 主力编码与执行 | Claude Code、Codex、Gemini CLI 任选一个 | 全程 | 用桌面 App 时学员不用碰命令行 |
+| 主力编码与执行 | Claude Code、Codex、Gemini CLI 任选一个 | 全程 | 目前只有 Claude 跑完过全程，其余两个还没有完整验证。用桌面 App 时学员基本不用碰命令行（第 0 关装 Homebrew 那一步除外） |
 | 交叉审查、生图 | 主力之外的另一个 AI（常用 Codex） | 2、3、4 | 装了对方的命令行时由主力自动调用；没有就用只读子 agent |
 | 深度调研、长文档 | Gemini | 1、3 | |
 | 视频、音频 | Grok Imagine | 素材、产品功能 | 必须先样后批，按秒计费 |
@@ -385,8 +389,8 @@ flowchart LR
 | 页面测试与自动化 | agent-browser | 4、5、6 | 回归测试、截图证据 |
 | 调试 | Chrome 开发者工具 / Chrome DevTools MCP | 4 | |
 | 操作 App 与桌面 | 主力 AI 自带的电脑操作能力（如 Claude Computer Use） | 0、需要点界面时 | 优先用接口或命令，点界面是最后手段 |
-| 可视化 Git | Fork | 全程 | 免费试用即可，不用购买 |
-| 技能包 | gstack 官方版（核心包）+ Zero Ship 关卡 Skill | 全程 | 见 research.md |
+| 可视化 Git | Fork | 全程 | 可免费试用；按官方许可长期使用需购买，由学员自己决定 |
+| 技能包 | Zero Ship 关卡 Skill；gstack 官方版核心包（可选，关卡 Skill 不依赖它） | 全程 | 见 research.md |
 
 ---
 

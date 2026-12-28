@@ -49,8 +49,8 @@ ls .ship/progress.md 2>/dev/null                 # 当前文件夹是不是一�
 
    | AI | 做法 |
    |---|---|
-   | Claude 桌面 App | Code 页 → 新建会话 → 选这个文件夹（Worktree 开关保持关闭） |
-   | Codex App | 新建任务 → 选这个文件夹 → 选 Local 模式（不选 Worktree） |
+   | Claude 桌面 App | 侧边栏顶部点 Code → 新建会话 → 输入框下面那一排：运行环境选 Local（本机），文件夹选 Open folder…（打开文件夹）后选中这个文件夹；Worktree 开关保持关闭 |
+   | Codex（在 ChatGPT 桌面 App 里） | 侧边栏点 Codex → 打开这个文件夹 → 运行位置选「本地」（也可能写「此计算机」），不选「工作树」和「云端」 |
    | Claude Code / Codex / Gemini CLI（终端） | 打开「终端」，输入 `cd ~/Documents/projects/<项目名>` 回车，再输入 `claude`、`codex` 或 `gemini` 回车 |
 
    一关一窗：第 1 关不在当前窗口做。
