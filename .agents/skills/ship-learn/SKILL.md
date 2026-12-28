@@ -63,9 +63,9 @@ ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
 ## 第四步：写入
 
 1. 项目内 → 追加到 `docs/lessons.md`（日期、现象、原因、以后怎么避免）。
-2. 案例 → `$ZS/my/cases/<项目名>.md`：一句话介绍、正式网址、章节、用了多少个窗口和模块、最大的三个坑、下次会怎么做。**每个项目都写**，这是通关标准的保底。
+2. 案例 → `$ZS/my/cases/<项目名>.md`：一句话介绍、正式网址、章节、用了多少个会话和模块、最大的三个坑、下次会怎么做。**每个项目都写**，这是通关标准的保底。
 3. 规则、风格、提示词 → 写进 `$ZS/my/` 对应位置；风格库条目至少包含 `README.md`（气质、适合什么、色板、字体、记忆点、用在哪个项目）、`refs/` 参考截图和可选的 `design.md`（从本项目 `docs/design.md` 精简而来）。`$ZS/my/rules.md` 超过 50 条时，合并相近的、删掉过时的，并告诉学员改了哪些。
-4. Skill → 按 Agent Skills 格式写 `$ZS/my/skills/<名称>/SKILL.md`（`name`、`description` 写清什么时候用），然后重跑 `bash "$ZS/.agents/skills/ship-setup/scripts/link-skills.sh"`，它会把 `$ZS/my/skills/` 也链接过去。写完在一个新窗口里用一句触发语试一次，确认能被调用。
+4. Skill → 按 Agent Skills 格式写 `$ZS/my/skills/<名称>/SKILL.md`（`name`、`description` 写清什么时候用），然后重跑 `bash "$ZS/.agents/skills/ship-setup/scripts/link-skills.sh"`，它会把 `$ZS/my/skills/` 也链接过去。写完在一个新会话里用一句触发语试一次，确认能被调用。
 
 `my/` 不入 Zero Ship 的库。学员想备份时，建议把 `my/` 单独建成私有 GitHub 仓库（`cd "$ZS/my" && git init -b main && git add -A && git commit -m "备份经验库" && gh repo create <名>-ship-notes --private --source . --push`），这一步问过学员再做。
 
@@ -77,4 +77,4 @@ ZS=$(bash <zero-ship Skill 目录>/scripts/zs-home.sh)
 
 1. `.ship/progress.md`：「已完成」加 `第 8 关 <日期> 沉淀 <N> 条（$ZS/my/cases/<项目名>.md 等）`，「当前：」改为 `已完成全部关卡`。
 2. 项目里的改动提交并推送：`补充项目经验总结`。
-3. 对学员说：「这个项目走完了全部 8 关。<一句话肯定学员做成了什么>。下次开新项目，说『我想做一个 ××』，我会先读你存下的这些经验。」再根据这次的章节，建议下一个项目可以挑战第几章。
+3. 对学员说：「这个项目走完了全部 8 关。<一句话肯定学员做成了什么>。下次开新项目，说『我想做一个 ××』，我会先读你存下的这些经验。」还没请人用过的，提醒一句：「做出来不等于有人用，说『上线了然后呢』，我帮你找第一批人试用。」再根据这次的章节，建议下一个项目可以挑战第几章。

@@ -55,16 +55,21 @@ if has agent-browser; then row ok "agent-browser" "$(ver agent-browser --version
 . "$(dirname "$0")/ais.sh"
 ais=$(installed_ais)
 if [ -n "$ais" ]; then row ok "主力 AI" "检测到：$ais" 1; else row no "主力 AI" "Claude Code、Codex、Gemini CLI 至少装一个" 1; fi
+skills_root="$(dirname "$0")/../.."   # 本仓库的 .agents/skills：里面每个带 SKILL.md 的文件夹都要链接到，不只查其中两个
 for ai in $ais; do
-  sd=$(ai_skill_dir "$ai"); rf=$(ai_rules_file "$ai"); zs_ok=1
-  for s in zero-ship ship-setup; do [ -e "$sd/$s/SKILL.md" ] || zs_ok=0; done
-  if [ $zs_ok = 1 ]; then row ok "关卡 Skill（${ai}）" "已链接到 $(short "$sd")" 1; else row no "关卡 Skill（${ai}）" "未链接：link-skills.sh" 1; fi
+  sd=$(ai_skill_dir "$ai"); rf=$(ai_rules_file "$ai"); lost=""; total=0
+  for d in "$skills_root"/*/; do
+    [ -f "${d}SKILL.md" ] || continue
+    s=$(basename "$d"); total=$((total+1))
+    [ -e "$sd/$s/SKILL.md" ] || lost="$lost $s"
+  done
+  if [ -z "$lost" ]; then row ok "关卡 Skill（${ai}）" "${total} 个都已链接到 $(short "$sd")" 1; else row no "关卡 Skill（${ai}）" "还差${lost}：重跑 link-skills.sh" 1; fi
   if grep -q 'zero-ship:begin' "$rf" 2>/dev/null; then row ok "全局规则（${ai}）" "已写入 $(short "$rf")" 1; else row no "全局规则（${ai}）" "未写入：write-global-rules.sh" 1; fi
 done
 
 gs=""
 for p in "$HOME/.claude/skills/gstack" "$HOME/.agents/skills/gstack" "$HOME/.codex/skills/gstack"; do [ -d "$p" ] && gs=$p; done
-if [ -n "$gs" ]; then row ok "gstack" "已装（$(short "$gs")）" 0; else row no "gstack" "可选：额外的决策、审查类 Skill，关卡 Skill 不依赖它" 0; fi
+if [ -n "$gs" ]; then row ok "gstack" "已装（$(short "$gs")）" 0; else row no "gstack" "可选：额外的规划、审查类 Skill，关卡 Skill 不依赖它" 0; fi
 
 vauth=""
 for p in "$HOME/Library/Application Support/com.vercel.cli/auth.json" "$HOME/.local/share/com.vercel.cli/auth.json"; do grep -q '"token"' "$p" 2>/dev/null && vauth=1; done   # 退出登录后文件还在，内容是 {}

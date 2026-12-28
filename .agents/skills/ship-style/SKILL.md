@@ -13,10 +13,10 @@ description: Zero Ship 设计辅助 Skill：把学员说不清的「想要的感
 
 Zero Ship 自带一套高星开源设计资料在 `$ZS/.agents/design-kit/`（不自动注册成全局 Skill，由这个 Skill 按需读取）：
 
-- `design-kit/ui-ux-pro-max`（166k 星，MIT）：`python3 <路径>/scripts/search.py "<产品类型 行业 关键词>" --design-system -p "<产品名>"` 生成风格/配色/字体/落地页建议；也能 `--domain style|color|typography|landing|ux` 单项查。
-- `design-kit/huashu-design/references`（32k 星，MIT）：`design-styles.md`（92 种风格与还原度）、`directions.md`（三方向怎么拉开）、`typography.md`（字号音阶与中西文配对）、`content-guidelines.md`（中文文案）。
-- `design-kit/taste-skill/references`（131k 星，MIT）：`writing.md`、`copy-tells.md`、`layouts.md`、`photos.md`、`type-elements.md`、`grounds.md`。
-- `design-kit/hallmark/references`（71k 星，MIT）：`gates.md` 的 Floor 硬底线、`craft.md`、`imagery.md`。
+- `design-kit/ui-ux-pro-max`（MIT）：`python3 <路径>/scripts/search.py "<产品类型 行业 关键词>" --design-system -p "<产品名>"` 生成风格/配色/字体/落地页建议；也能 `--domain style|color|typography|landing|ux` 单项查。
+- `design-kit/huashu-design/references`（MIT）：`design-styles.md`（92 种风格与还原度）、`directions.md`（三方向怎么拉开）、`typography.md`（字号音阶与中西文配对）、`content-guidelines.md`（中文文案）。
+- `design-kit/taste-skill/references`（MIT）：`writing.md`、`copy-tells.md`、`layouts.md`、`photos.md`、`type-elements.md`、`grounds.md`。
+- `design-kit/hallmark/references`（MIT）：`gates.md` 的 Floor 硬底线、`craft.md`、`imagery.md`。
 
 `<路径>` 就是 `$ZS/.agents/design-kit/<库名>`。这些资料是弹药和下限，**不是照抄的配方**：色值要按业务重新推导，命中「已被用烂」的套路就换掉。
 
