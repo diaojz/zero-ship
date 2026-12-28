@@ -83,6 +83,22 @@ Zero Ship 的关卡 Skill 只负责**串流程、定卡点、管进度**，具�
 - **生图**：Codex 自带的生图功能在订阅额度内；需要排版文字的图要逐张检查（AI 写的字常有错字）。
 - **TTS / ASR**：如果是产品功能，在第 3 关按语种、价格、延迟选型；如果只是做素材，用订阅自带的能力。
 
+## 六、面向零基础的同类项目（2026-12-28 查看）
+
+只读了各项目的 README，没有逐个实际使用；星标为当日数据。
+
+| 项目 | 星标 | 许可 | 值得学的 | Zero Ship 怎么做 |
+|---|---:|---|---|---|
+| [datawhalechina/easy-vibe](https://github.com/datawhalechina/easy-vibe) | 20.7k | CC BY-NC-SA 4.0 | 先让新手很快成功一次；讲用户调研和需求验证 | 新增「先试一下」和「上线之后」。许可限制商用，只借鉴思路，不复制内容 |
+| [liyupi/ai-guide](https://github.com/liyupi/ai-guide) | 23.3k | GitHub 未识别出标准许可 | 按人群给学习路径，资源集中 | 新增 `docs/resources.md`，按情况指路，不搬运内容 |
+| [phuryn/product-engineering](https://github.com/phuryn/product-engineering) | 1.3k | MIT | 带示例的全程演示；小改动走轻流程；新人盲读检查；上线后看真实行为 | 新增 `playbook/walkthrough.md`、`ship-build`「小改动走简化流程」 |
+| [lightarktech/founder-coding-skills](https://github.com/lightarktech/founder-coding-skills) | 2 | MIT | 先报坏消息并附证据；用机制代替口头规则 | 「继续」时的汇报把问题和风险放在最前面 |
+| [hjsh200219/novice](https://github.com/hjsh200219/novice) | 1 | MIT | 术语解释随熟悉程度减少 | 暂不做：先保证每个词都讲清楚 |
+
+**差别在哪**：教程类项目教人，学员自己跟着练；Zero Ship 给 AI 立规矩，由 AI 带着学员做自己的项目。所以不去重复写教程，概念和工具大全交给上面这些项目，Zero Ship 只把「带着做完」这件事做扎实。
+
+**还欠的**：没有零基础学员完整走通的记录，这比再加功能更重要，见[建设路线](roadmap.md)待办。
+
 ## 参考来源
 
 - [Claude Code 最佳实践社区汇总 shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)

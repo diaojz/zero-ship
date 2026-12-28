@@ -9,4 +9,5 @@
 - [ ] 改流程的：先改了 `docs/workflow.md`，再同步了对应 Skill 和 README
 - [ ] 学员能感受到的变化，已写进 `CHANGELOG.md` 的「未发布」
 - [ ] 改动过的关卡实际跑过一次（写明用的哪个 AI）：
+- [ ] 自检 `bash tests/run.sh` 全部通过
 - [ ] 没有个人信息、密钥、本机路径、内网地址
