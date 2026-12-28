@@ -7,7 +7,7 @@ ZS=$(bash "$here/../../zero-ship/scripts/zs-home.sh")
 rules="$ZS/templates/global/rules.md"
 B='<!-- zero-ship:begin -->'; E='<!-- zero-ship:end -->'
 ais=$(installed_ais)
-[ -n "$ais" ] || { echo "没检测到 Claude、Codex、Gemini 中的任何一个，先装好一个再来" >&2; exit 1; }
+[ -n "$ais" ] || { echo "没检测到能用的 AI，先装好一个再来：$AIS_HINT" >&2; exit 1; }
 bad=0
 for ai in $ais; do
   f=$(ai_rules_file "$ai")

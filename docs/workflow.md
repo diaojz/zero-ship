@@ -115,6 +115,16 @@ AI 说「完成了」，必须同时给出证据：
 - **每次「不好看」都要变成规则**：学员说「太 AI / 不好看 / 哪里不对」时，问清是哪里，修完把原因和偏好写进 `docs/design.md` 的禁止项和决策记录；第 8 关再沉淀进 `my/rules.md` 或 `my/style-library/`，下个项目开工 AI 先读。
 - **多会话协作**：第 2 关（做设计和原型）、第 4 关每个模块各开一个新会话，靠 `docs/design.md`、`prototype/`、`docs/design-review.md` 和 `.ship/progress.md` 交接，不靠上一个会话的记忆。
 
+### 1.9 让学员看见好处
+
+学员愿意往下走，靠的是每一步都看得见自己多了什么。
+
+- **第一次见面**：三句话说清好处，马上给三个选项（先试一下、直接做正式的、看例子），不让学员先去读文档。
+- **每过一关**：用一句话指出他刚得到的东西，用他自己项目里的内容说，接着给下一步该说的话。
+- **只说已经发生的**：没做到、没验证的不提前夸；每个亮点只说一次，不催促。
+
+开场白和每一关的亮点见 `zero-ship` 的 `references/welcome.md`。
+
 ---
 
 ## 二、项目规范（每个新项目都一样）
@@ -198,7 +208,7 @@ my-product/
 **不用 worktree**：worktree 是给同时开好几个 AI、并行改同一个仓库准备的。新手同一时间只做一个功能，用不上它，反而容易搞不清「我现在在哪个文件夹」。具体做法：
 - Claude 桌面 App：在 Code 页新建会话，运行环境选 **Local**（本机），Worktree 开关**保持关闭**（默认就是关）。
 - Codex 现在在 ChatGPT 桌面 App 里：运行位置选**「本地」**（界面也可能写「此计算机」，英文是 Local / This computer），不选「工作树」（Worktree）和「云端」（Cloud）。
-- 命令行（Claude Code、Codex、Gemini CLI）直接在项目文件夹里启动，本来就不用 worktree。
+- 命令行（Claude Code、Codex、Gemini CLI、OpenCode、Qwen Code）直接在项目文件夹里启动，本来就不用 worktree。
 - 别的 Skill 提出要建 worktree 时一律回答不用（例如 Superpowers 的 `using-git-worktrees`，现在会先征求同意，并且遵守规则文件里写明的偏好）。第 0 关写进全局规则的「不用 git worktree」就是为了这个。
 - 需要并行时，让主力 AI 开只读的子 agent 去查资料、做审查，只读不写；写代码始终只在一处进行。
 
@@ -237,7 +247,7 @@ AI 生成的代码「能跑」不等于「安全」。2025 到 2026 年间，有
 - **AI 做**：
   - 体检：检查 macOS、命令行开发者工具、Homebrew、Git、Node.js、GitHub CLI、agent-browser、Fork 有没有装、能不能用，缺什么装什么。
   - 安装 Skill：本仓库的关卡 Skill（链接到每个已装 AI 读 Skill 的位置）、gstack 官方版核心包（可选）；Figma 官方插件到第 2 关需要时再装。
-  - 写全局规则，统一 Codex、Gemini 读取规则和 Skill 的路径。
+  - 写全局规则，统一各个 AI 读取规则和 Skill 的路径。
   - **开装前把「装什么、改哪里、发布什么」说全**，写进开装确认卡。除了装软件，第 0 关还会动这几处：`~/.zprofile` 加一行（让终端找得到 Homebrew）；设置 Git 的全局姓名和邮箱；在每个已装 AI 读 Skill 的目录里加链接；在每个已装 AI 的全局规则文件里加一段带标记的 Zero Ship 规则（此后这个 AI 的每次会话都会读到，删掉标记之间那一段就能撤掉）。选装 gstack 时，它还会往 `~/.claude/settings.json` 加两个钩子，并默认开启匿名使用统计。
   - Hello 演练：在学员的 GitHub 账号下建一个私有仓库 `ship-hello`，并把一个只有标题和日期的 Hello 页面发布到 Vercel 给的公开网址（拿到网址的人都能打开）。发布属于「对外」动作，所以也写进开装确认卡。
 - **学员做**：注册或登录 GitHub、Vercel（Supabase 到第二章用数据库时再注册，Cloudflare 到第 6 关想买域名时再注册）；输入开机密码装 Homebrew；在弹出的授权窗口里点「允许」。
@@ -394,7 +404,7 @@ flowchart LR
 
 | 能力 | 工具 | 用在哪一关 | 备注 |
 |---|---|---|---|
-| 主力编码与执行 | Claude Code、Codex、Gemini CLI 任选一个 | 全程 | 目前只有 Claude 跑完过全程，其余两个还没有完整验证。用桌面 App 时学员基本不用碰命令行（第 0 关装 Homebrew 那一步除外） |
+| 主力编码与执行 | Claude、Codex、Gemini CLI，或开源的 OpenCode、Qwen Code，任选一个 | 全程 | 都读同一套规则和 Skill；目前只有 Claude 跑完过全程，其余还没有完整验证。用桌面 App 时学员基本不用碰命令行（第 0 关装 Homebrew 那一步除外） |
 | 交叉审查、生图 | 主力之外的另一个 AI（常用 Codex） | 2、3、4 | 装了对方的命令行时由主力自动调用；没有就用只读子 agent |
 | 深度调研、长文档 | Gemini | 1、3 | |
 | 视频、音频 | Grok Imagine | 素材、产品功能 | 必须先样后批，按秒计费 |

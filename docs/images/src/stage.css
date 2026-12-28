@@ -1,0 +1,5 @@
+*{box-sizing:border-box;margin:0}
+body{width:1000px;height:600px;overflow:hidden;background:#f1f4f9;color:#0f1115;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.win{position:absolute;background:#fff;border:1px solid #d9dee7;border-radius:14px;overflow:hidden}
+.bar{height:38px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:14px;color:#5b6170;background:#fbfcfd}
+.bar i{width:10px;height:10px;border-radius:50%;background:#d9dee7}.bar b{margin-left:8px;font-weight:500}

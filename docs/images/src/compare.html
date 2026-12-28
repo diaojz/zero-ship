@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="stage.css">
+<style>
+h1{position:absolute;left:32px;top:22px;font-size:25px;letter-spacing:-.01em}#sub{position:absolute;left:32px;top:58px;font-size:17px;color:#5b6170}
+.shot{position:absolute;border-radius:12px;border:1px solid #d9dee7;object-fit:cover;object-position:top}
+#big{left:100px;top:100px;width:800px;height:480px}
+#wbox{position:absolute;left:100px;top:100px;width:800px;height:480px}#wbox img{position:absolute;inset:0;width:800px;height:480px}
+#line{position:absolute;top:100px;height:480px;width:3px;background:#2563eb}
+.s{width:300px;height:188px;top:220px}.cap{position:absolute;top:424px;width:300px;text-align:center;font-size:18px}
+</style>
+<h1 id="h"></h1><div id="sub"></div>
+<img class="shot" id="big" src="without.webp"><img class="shot s" style="left:32px" src="style-a.webp"><img class="shot s" style="left:350px" src="style-b.webp"><img class="shot s" style="left:668px" src="style-c.webp">
+<div class="cap" style="left:32px">A. 群聊便签</div><div class="cap" style="left:350px">B. 夜色江景</div><div class="cap" id="cc" style="left:668px">C. 明信片</div>
+<div id="wbox"><img class="shot" src="with.webp"></div><div id="line"></div>
+<script>
+const DUR=12,$=i=>document.getElementById(i),ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function seek(t){
+  const st=t<3?0:t<7?1:2,ss=[...document.querySelectorAll('.s,.cap')];
+  const end=t>9.8;$('h').textContent=end?'有 Zero Ship：先挑样子，再往细里打磨':['没有 Zero Ship：一句需求，AI 直接开写','有 Zero Ship：先出三版样子给你挑','同一份需求，同一个 AI'][st];
+  $('sub').textContent=end?'同一份需求，同一个 AI':['做成什么样，全看运气','挑中哪版，再往细里打磨','左边直接写，右边先挑再打磨'][st];
+  ss.forEach(e=>{e.style.display=st==1?'':'none';e.style.outline='';e.style.opacity=1});
+  if(st==1&&t>5){[...document.querySelectorAll('.s')].forEach((e,i)=>{if(i==2)e.style.outline='4px solid #2563eb';else e.style.opacity=.4});$('cc').textContent='✓ 选 C'}else $('cc').textContent='C. 明信片';
+  $('big').style.display=st==1?'none':'';
+  const on=st==2,x=on?(t<8.4?1-.5*ease((t-7.3)/.8):.5-.5*ease((t-9)/.9)):1;
+  $('wbox').style.cssText=`display:${on?'block':'none'};clip-path:inset(0 0 0 ${x*100}%)`;
+  $('line').style.cssText=`display:${on&&x>0.002&&x<.998?'block':'none'};left:${100+x*800-1}px`;
+}
+seek(0)
+</script>
