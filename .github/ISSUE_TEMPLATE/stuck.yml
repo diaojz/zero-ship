@@ -18,7 +18,7 @@ body:
     id: ai
     attributes:
       label: 用的哪个 AI
-      options: [Claude 桌面 App, Claude Code 命令行, Codex（ChatGPT 桌面 App）, Codex 命令行, Gemini CLI 或 Antigravity CLI, 其他]
+      options: [Claude 桌面 App, Claude Code 命令行, Codex（ChatGPT 桌面 App）, Codex 命令行, Gemini CLI 或 Antigravity CLI, OpenCode, Qwen Code, 其他]
     validations:
       required: true
   - type: textarea

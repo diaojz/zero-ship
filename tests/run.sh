@@ -154,6 +154,23 @@ if has "$out" "❌ | 关卡 Skill"; then no "重跑链接后体检仍报缺"; el
 mkdir -p "$BOX/home2" "$BOX/agy"; printf '#!/bin/sh\necho 1.0\n' > "$BOX/agy/agy"; chmod +x "$BOX/agy/agy"
 out=$(HOME="$BOX/home2" PATH="$BOX/agy:/usr/bin:/bin" "$SH" -c '. "$1"; installed_ais' _ "$BOX/zs2/$S/ais.sh")
 if has "$out" Gemini; then ok; else no "只装了 agy 时没有认出来"; fi
+# 开源工具：只装 OpenCode 或 Qwen Code 也能链接 Skill、写规则、通过体检
+for pair in "opencode:OpenCode:.config/opencode/AGENTS.md" "qwen:Qwen:.qwen/QWEN.md"; do
+  cmd=${pair%%:*}; rest=${pair#*:}; ai=${rest%%:*}; rf=${rest#*:}; h="$BOX/home-$cmd"
+  mkdir -p "$h" "$BOX/only-$cmd"; printf '#!/bin/sh\necho 1.0\n' > "$BOX/only-$cmd/$cmd"; chmod +x "$BOX/only-$cmd/$cmd"
+  only() { HOME="$h" PATH="$BOX/only-$cmd:/usr/bin:/bin" "$SH" -c '_x=$1; . "$_x/ais.sh"; has_claude() { false; }; has_codex() { false; }; has_gemini() { false; }; '"$1" _ "$BOX/zs2/$S"; }
+  check "只装 $ai 能认出来" test "$(only installed_ais)" = "$ai"
+  check "$ai 的规则位置" test "$(only "ai_rules_file $ai")" = "$h/$rf"
+  check "$ai 链接 Skill" env HOME="$h" PATH="$BOX/only-$cmd:/usr/bin:/bin" "$SH" "$BOX/zs2/$S/link-skills.sh"
+  check "$ai 能读到总入口" test -f "$h/.agents/skills/zero-ship/SKILL.md"
+done
+# OpenCode 没有自己的规则文件时沿用 Claude 的；硬建一份会让学员原来的规则失效
+mkdir -p "$BOX/home-both/.claude"; : > "$BOX/home-both/.claude/CLAUDE.md"
+out=$(HOME="$BOX/home-both" "$SH" -c '. "$1"; ai_rules_file OpenCode' _ "$BOX/zs2/$S/ais.sh")
+check "OpenCode 沿用 Claude 的规则" test "$out" = "$BOX/home-both/.claude/CLAUDE.md"
+mkdir -p "$BOX/home-both/.config/opencode"; : > "$BOX/home-both/.config/opencode/AGENTS.md"
+out=$(HOME="$BOX/home-both" "$SH" -c '. "$1"; ai_rules_file OpenCode' _ "$BOX/zs2/$S/ais.sh")
+check "OpenCode 有自己的规则就用自己的" test "$out" = "$BOX/home-both/.config/opencode/AGENTS.md"
 export HOME=$REAL_HOME PATH=$OLDPATH
 
 # ---------------------------------------------------------------- Lighthouse 脚本（假的 npm / npx / serve）
